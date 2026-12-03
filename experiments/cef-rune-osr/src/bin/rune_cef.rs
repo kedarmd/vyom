@@ -16,6 +16,7 @@ struct CefFrame {
 struct Shared {
     gpu: Mutex<Option<GpuHandle>>,
     frames: Mutex<Vec<Option<CefFrame>>>,
+    addresses: Mutex<Vec<String>>,
     waker: Mutex<Option<Waker>>,
     dirty: AtomicBool,
     scheduled_pump_ms: AtomicU64,
@@ -37,6 +38,7 @@ struct Shared {
     closing: AtomicBool,
     closed: AtomicU64,
     active_tab: AtomicU64,
+    address_focused: AtomicBool,
 }
 
 thread_local! { static CEF_APP: RefCell<Option<cef::App>> = const { RefCell::new(None) }; }
@@ -230,11 +232,42 @@ wrap_life_span_handler! {
     }
 }
 
+#[derive(Clone)]
+struct PageDisplayHandler {
+    shared: Arc<Shared>,
+    tab: usize,
+}
+
+wrap_display_handler! {
+    struct PageDisplayHandlerBuilder { display: PageDisplayHandler }
+    impl DisplayHandler {
+        fn on_address_change(
+            &self,
+            _browser: Option<&mut cef::Browser>,
+            frame: Option<&mut cef::Frame>,
+            url: Option<&CefString>,
+        ) {
+            if !frame.is_some_and(|frame| frame.is_main() != 0) { return; }
+            let Some(url) = url else { return; };
+            let address = url.to_string();
+            let mut addresses = self.display.shared.addresses.lock().unwrap_or_else(|e| e.into_inner());
+            let Some(current) = addresses.get_mut(self.display.tab) else { return; };
+            if *current == address { return; }
+            *current = address;
+            drop(addresses);
+            if let Some(waker) = self.display.shared.waker.lock().unwrap_or_else(|e| e.into_inner()).clone() {
+                waker();
+            }
+        }
+    }
+}
+
 wrap_client! {
-    struct PageClientBuilder { renderer: RenderHandler, life_span: LifeSpanHandler }
+    struct PageClientBuilder { renderer: RenderHandler, life_span: LifeSpanHandler, display: DisplayHandler }
     impl Client {
         fn render_handler(&self) -> Option<RenderHandler> { Some(self.renderer.clone()) }
         fn life_span_handler(&self) -> Option<LifeSpanHandler> { Some(self.life_span.clone()) }
+        fn display_handler(&self) -> Option<DisplayHandler> { Some(self.display.clone()) }
     }
 }
 
@@ -579,7 +612,8 @@ fn setup(state: &mut State, waker: Waker) {
     for (tab, url) in ["https://example.com", "https://httpbin.org/forms/post"].iter().enumerate() {
         let renderer = PageRendererBuilder::new(PageRenderer { shared: state.shared.clone(), tab });
         let life_span = PageLifeSpanBuilder::new(PageLifeSpan { shared: state.shared.clone() });
-        let mut client = PageClientBuilder::new(renderer, life_span);
+        let display = PageDisplayHandlerBuilder::new(PageDisplayHandler { shared: state.shared.clone(), tab });
+        let mut client = PageClientBuilder::new(renderer, life_span, display);
         let browser = browser_host_create_browser_sync(
             Some(&window), Some(&mut client), Some(&(*url).into()),
             Some(&BrowserSettings { windowless_frame_rate: 30, ..Default::default() }), None, None,
@@ -596,6 +630,18 @@ fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
     if state.shared.resize_requested.swap(false, Ordering::AcqRel) {
         for browser in &state.browsers { if let Some(host) = browser.handle.host() { host.was_resized(); } }
         state.shared.initial_external_frame.store(true, Ordering::Release);
+    }
+    if !state.shared.address_focused.load(Ordering::Acquire) {
+        let active = state.active_tab;
+        let address = state.shared.addresses.lock().unwrap_or_else(|e| e.into_inner()).get(active).cloned();
+        if let Some(address) = address {
+            if let Some(edit) = state.urls.get_mut(active) {
+                if edit.text != address {
+                    edit.text = address;
+                    state.shared.dirty.store(true, Ordering::Release);
+                }
+            }
+        }
     }
     // A visible page receives external frames after navigation/input and while loading.
     // Continuous animation is opt-in; static pages stop requesting frames after load.
@@ -733,7 +779,10 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
         .child(text_input(&state.urls[state.active_tab], tok::type_::BODY).key("address").label("Address").single_line().grow(1.0).h(38.0)
             .on_edit(|s: &mut State| &mut s.urls[s.active_tab])
             .on_submit(|s: &mut State, _| navigate(s))
-            .on_focus_change(|s: &mut State, focused, _| { if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus((!focused) as _); } }));
+            .on_focus_change(|s: &mut State, focused, _| {
+                s.shared.address_focused.store(focused, Ordering::Release);
+                if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus((!focused) as _); }
+            }));
     col().w_full().h_full().padding(8.0).gap(4.0).child(tabs).child(controls).child(
         el().key("page-area").label("Web page").w_full().grow(1.0).hit().focusable(true)
             .on_focus_change(|s: &mut State, focused, _| { if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus(focused as _); } })
@@ -812,6 +861,7 @@ fn main() {
     let cache = std::env::var("VYOM_CEF_PROFILE").expect("run.sh sets VYOM_CEF_PROFILE");
     std::fs::create_dir_all(&cache).expect("create isolated profile");
     let shared = Arc::new(Shared {
+        addresses: Mutex::new(vec!["https://example.com".to_owned(), "https://httpbin.org/forms/post".to_owned()]),
         scheduled_pump_ms: AtomicU64::new(u64::MAX),
         ..Default::default()
     });
