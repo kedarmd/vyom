@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Vyom interaction fixture</title>
+<style>
+  body { font: 18px sans-serif; margin: 24px; background: white; color: #171717; }
+  #animate { width: 80px; height: 24px; background: tomato; animation: slide 2s linear infinite alternate; }
+  @keyframes slide { to { transform: translateX(360px); background: royalblue; } }
+  #selection { user-select: text; width: max-content; padding: 12px; border: 1px solid; }
+  a { display: inline-block; margin: 16px 0; }
+  canvas { border: 1px solid #777; }
+</style>
+<h1>Interactive browser fixture</h1>
+<p id="async">Asynchronous update pending</p>
+<p>rAF ticks: <output id="ticks">0</output></p>
+<div id="animate">Animated CSS element</div>
+<canvas id="canvas" width="240" height="80"></canvas>
+<p id="selection">Drag across this sentence to select words and verify pointer capture.</p>
+<a id="link" href="./interactive.html?followed=1">Fixture link</a>
+<p><label>Unicode input <input id="unicode" value="" placeholder="Type Unicode here"></label></p>
+<p><label>Keyboard shortcuts <input id="clipboard" value="Vyom clipboard text"></label></p>
+<button id="copy-from-page">Write clipboard</button>
+<select id="dropdown"><option>Choose a popup option</option><option>Popup surface rendered</option></select>
+<p>Pointer: <output id="pointer">none</output></p>
+<script>
+  let ticks = 0;
+  function frame() {
+    document.querySelector('#ticks').value = ++ticks;
+    const ctx = document.querySelector('#canvas').getContext('2d');
+    ctx.fillStyle = `hsl(${ticks % 360} 80% 50%)`;
+    ctx.fillRect((ticks * 3) % 240, 0, 20, 80);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  setInterval(() => { document.title = `Vyom fixture tick ${ticks}`; }, 1000);
+  setTimeout(() => document.querySelector('#async').textContent = 'Async DOM update completed', 750);
+  document.addEventListener('pointermove', e => document.querySelector('#pointer').value = `${e.clientX}, ${e.clientY}`);
+  document.querySelector('#copy-from-page').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('copied from web content'); document.querySelector('#async').textContent = 'Clipboard API succeeded'; }
+    catch (error) { document.querySelector('#async').textContent = `Clipboard API blocked: ${error.name}`; }
+  });
+</script>

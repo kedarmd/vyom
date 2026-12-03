@@ -1,0 +1,228 @@
+   Compiling vyom-cef-rune-osr v0.1.0 (/home/kedarmd/dev/vyom/experiments/cef-rune-osr)
+    Finished `dev` profile [unoptimized] target(s) in 6.98s
+     Running `/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef`
+RUNE_CEF_PUMP_SCHEDULED count=1 delay_ms=0
+
+DevTools listening on ws://127.0.0.1:9223/devtools/browser/624a9c2c-18a9-40cb-83e8-5c039e71dc9d
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-stabilization-keys"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-stabilization-keys"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-stabilization-keys"
+rune: first frame took 7999 ms (setup 7783 ms, init 0 ms, first view 29 ms, window and GPU 187 ms); the slowest is setup in `main` before `run`: start slow work from `on_ready`. (debug builds only; RUNE_PERF_WARN=0 silences)
+rune: `poll` blocked 28 ms (CPU 3 ms) on the main thread: move IO off it with `rune::Latest` or a thread. (debug builds only; RUNE_PERF_WARN=0 silences)
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom interaction fixture"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-stabilization-keys"
+rune: GPU "Intel(R) UHD Graphics (ICL GT1)" (wgpu; Vulkan, IntegratedGpu, 0000:00:02.0): the compositor's GPU; compositor on 0000:00:02.0
+[1376136:1376136:1203/224811.053341:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom interaction fixture"
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_VIEWPORT_RESIZE width=1251 height=1282 input_scale=1.000 physical=1267x1386
+RUNE_RENDERER_DEVICE_READY key=DeviceKey(0) external_dmabuf_feature=true
+RUNE_CEF_GPU_IMPORT_OK frame=1 capture_counter=19 modifier=72057594037927937 dimensions=944x496 renderer_device_key=DeviceKey(0) import_us=15652 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 24"
+RUNE_CEF_PAGE_TITLE tab=1 title="httpbin.org/forms/post"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 51"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 79"
+RUNE_CEF_GPU_IMPORT_OK frame=60 capture_counter=78 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6219 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=60
+RUNE_CEF_PUMP_STATS calls=300 avg_pump_us=2371 loading=[false, false] scheduled_callbacks=158 external_begin_frames=88 import_total_us=347053 import_max_us=15652
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 105"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 131"
+RUNE_CEF_GPU_IMPORT_OK frame=120 capture_counter=138 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=11091 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=120 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=120
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 158"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 182"
+RUNE_CEF_PUMP_STATS calls=600 avg_pump_us=2585 loading=[false, false] scheduled_callbacks=282 external_begin_frames=195 import_total_us=1047799 import_max_us=15652
+RUNE_CEF_GPU_IMPORT_OK frame=180 capture_counter=198 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=5658 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=180 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=180 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=180
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 207"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 232"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 258"
+RUNE_CEF_GPU_IMPORT_OK frame=240 capture_counter=258 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=9794 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=240 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=240
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 284"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 309"
+RUNE_CEF_PUMP_STATS calls=900 avg_pump_us=2768 loading=[false, false] scheduled_callbacks=420 external_begin_frames=316 import_total_us=1851744 import_max_us=15652
+RUNE_CEF_GPU_IMPORT_OK frame=300 capture_counter=318 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=3454 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=300 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=300 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=300
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 336"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 363"
+RUNE_CEF_GPU_IMPORT_OK frame=360 capture_counter=378 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6797 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=360 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=360
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_IBEAM) link=false
+Hash Manager Error : 1
+RUNE_CEF_POINTER_CLICK_DOWN tab=0 x=257 y=493
+RUNE_CEF_POINTER_CLICK_UP tab=0 x=257 y=493
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 389"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 414"
+RUNE_CEF_PUMP_STATS calls=1200 avg_pump_us=2866 loading=[false, false] scheduled_callbacks=564 external_begin_frames=442 import_total_us=2683026 import_max_us=15652
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 440"
+RUNE_CEF_GPU_IMPORT_OK frame=420 capture_counter=438 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6816 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=420
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 466"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 492"
+RUNE_CEF_GPU_IMPORT_OK frame=480 capture_counter=498 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7094 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=480 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=480 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=480
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 517"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 543"
+RUNE_CEF_GPU_IMPORT_OK frame=540 capture_counter=558 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6426 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=540 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=1500 avg_pump_us=2935 loading=[false, false] scheduled_callbacks=701 external_begin_frames=567 import_total_us=3538633 import_max_us=15652
+RUNE_COMPOSITOR_FRAME_ENCODED frame=540 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=540
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 569"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 596"
+RUNE_CEF_GPU_IMPORT_OK frame=600 capture_counter=618 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6833 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=600 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 622"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=600
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 647"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 673"
+RUNE_CEF_GPU_IMPORT_OK frame=660 capture_counter=678 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7741 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=660 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=660
+RUNE_CEF_PUMP_STATS calls=1800 avg_pump_us=2966 loading=[false, false] scheduled_callbacks=842 external_begin_frames=692 import_total_us=4369370 import_max_us=15652
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 699"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 724"
+RUNE_CEF_GPU_IMPORT_OK frame=720 capture_counter=738 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7785 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=720 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=720
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 752"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 777"
+RUNE_CEF_GPU_IMPORT_OK frame=780 capture_counter=798 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7944 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=780
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 804"
+RUNE_CEF_PUMP_STATS calls=2100 avg_pump_us=3012 loading=[false, false] scheduled_callbacks=993 external_begin_frames=816 import_total_us=5183310 import_max_us=15652
+RUNE_CEF_PUMP_SCHEDULED count=1000 delay_ms=0
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 830"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 855"
+RUNE_CEF_GPU_IMPORT_OK frame=840 capture_counter=858 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6713 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=840
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 881"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 906"
+RUNE_CEF_GPU_IMPORT_OK frame=900 capture_counter=918 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2853 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=900
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 934"
+RUNE_CEF_PUMP_STATS calls=2400 avg_pump_us=3013 loading=[false, false] scheduled_callbacks=1128 external_begin_frames=941 import_total_us=5986214 import_max_us=15652
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 958"
+RUNE_CEF_GPU_IMPORT_OK frame=960 capture_counter=978 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6588 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=960
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 984"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1010"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1035"
+RUNE_CEF_GPU_IMPORT_OK frame=1020 capture_counter=1038 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6793 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1020
+RUNE_CEF_PUMP_STATS calls=2700 avg_pump_us=3005 loading=[false, false] scheduled_callbacks=1268 external_begin_frames=1061 import_total_us=6766865 import_max_us=15652
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1061"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1086"
+RUNE_CEF_GPU_IMPORT_OK frame=1080 capture_counter=1098 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=5313 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1080
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1113"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1139"
+RUNE_CEF_GPU_IMPORT_OK frame=1140 capture_counter=1158 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7037 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1140
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1164"
+RUNE_CEF_PUMP_STATS calls=3000 avg_pump_us=3014 loading=[false, false] scheduled_callbacks=1413 external_begin_frames=1188 import_total_us=7581128 import_max_us=15652
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1191"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1217"
+RUNE_CEF_GPU_IMPORT_OK frame=1200 capture_counter=1218 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6465 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1200
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1242"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1267"
+RUNE_CEF_GPU_IMPORT_OK frame=1260 capture_counter=1278 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6840 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1260
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1295"
+RUNE_CEF_PUMP_STATS calls=3300 avg_pump_us=3015 loading=[false, false] scheduled_callbacks=1556 external_begin_frames=1312 import_total_us=8381523 import_max_us=15652
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1324"
+RUNE_CEF_GPU_IMPORT_OK frame=1320 capture_counter=1338 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6398 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1320
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1350"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1375"
+RUNE_CEF_GPU_IMPORT_OK frame=1380 capture_counter=1398 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6347 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1402"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1380
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1427"
+RUNE_CEF_PUMP_STATS calls=3600 avg_pump_us=3030 loading=[false, false] scheduled_callbacks=1691 external_begin_frames=1441 import_total_us=9234758 import_max_us=15652
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1452"
+RUNE_CEF_GPU_IMPORT_OK frame=1440 capture_counter=1458 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6711 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1440
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1477"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1504"
+RUNE_CEF_GPU_IMPORT_OK frame=1500 capture_counter=1518 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7903 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1500 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1500
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1529"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1555"
+RUNE_CEF_PUMP_STATS calls=3900 avg_pump_us=3051 loading=[false, false] scheduled_callbacks=1839 external_begin_frames=1562 import_total_us=10078483 import_max_us=15652
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1580"
+RUNE_CEF_GPU_IMPORT_OK frame=1560 capture_counter=1578 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6497 import_max_us=15652 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1560 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1560
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1607"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1632"
+RUNE_CEF_GPU_IMPORT_OK frame=1620 capture_counter=1638 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=16120 import_max_us=16120 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1620 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1620
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1659"
+RUNE_CEF_PUMP_STATS calls=4200 avg_pump_us=3063 loading=[false, false] scheduled_callbacks=1999 external_begin_frames=1681 import_total_us=10892608 import_max_us=16120
+RUNE_CEF_PUMP_SCHEDULED count=2000 delay_ms=0
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1685"
+RUNE_CEF_GPU_IMPORT_OK frame=1680 capture_counter=1698 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6532 import_max_us=16120 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1680 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1680
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1712"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1738"
+RUNE_CEF_GPU_IMPORT_OK frame=1740 capture_counter=1758 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=12140 import_max_us=16120 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1740 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1740
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1763"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom fixture tick 1789"
+RUNE_CEF_PUMP_STATS calls=4500 avg_pump_us=3077 loading=[false, false] scheduled_callbacks=2149 external_begin_frames=1808 import_total_us=11745291 import_max_us=16120

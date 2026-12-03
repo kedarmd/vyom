@@ -1,6 +1,6 @@
 use cef::{self, args::Args, osr_texture_import::shared_texture_handle::SharedTextureHandle, *};
 use rune::compose::{Compositor, Frame, GpuHandle};
-use rune::{AppSpec, Cx, El, TextEdit, Tx, Waker, col, el, row, text, text_input, tok, wgpu};
+use rune::{AppSpec, Cx, Cursor, Drag, El, Phase, TextEdit, Tx, Waker, col, el, row, text, text_input, tok, wgpu};
 use std::cell::RefCell;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
@@ -16,7 +16,9 @@ struct CefFrame {
 struct Shared {
     gpu: Mutex<Option<GpuHandle>>,
     frames: Mutex<Vec<Option<CefFrame>>>,
+    popup_frames: Mutex<Vec<Option<CefFrame>>>,
     addresses: Mutex<Vec<String>>,
+    popup_state: Mutex<Vec<(bool, Rect)>>,
     waker: Mutex<Option<Waker>>,
     dirty: AtomicBool,
     scheduled_pump_ms: AtomicU64,
@@ -39,10 +41,21 @@ struct Shared {
     closed: AtomicU64,
     active_tab: AtomicU64,
     address_focused: AtomicBool,
+    web_focused: AtomicBool,
+    pointer_down: AtomicBool,
+    link_cursor: AtomicBool,
 }
 
 thread_local! { static CEF_APP: RefCell<Option<cef::App>> = const { RefCell::new(None) }; }
 static SHARED: std::sync::OnceLock<Arc<Shared>> = std::sync::OnceLock::new();
+
+// Content-region geometry shared by Rune's page hit target, the CEF view rect,
+// and the GPU compositor. The vertical origin follows the two 8 px window insets,
+// 36 px tab row, 44 px toolbar and their 4 px gaps: 8 + 36 + 4 + 44 + 4 = 96.
+const CONTENT_LEFT: f32 = 8.0;
+const CONTENT_RIGHT: f32 = 8.0;
+const CONTENT_TOP: f32 = 96.0;
+const CONTENT_BOTTOM: f32 = 8.0;
 
 #[derive(Clone)]
 struct BrowserPump(Arc<Shared>);
@@ -146,6 +159,24 @@ wrap_render_handler! {
             }
         }
 
+        fn on_popup_show(&self, _browser: Option<&mut cef::Browser>, show: std::os::raw::c_int) {
+            let mut states = self.renderer.shared.popup_state.lock().unwrap_or_else(|e| e.into_inner());
+            if states.len() <= self.renderer.tab { states.resize_with(self.renderer.tab + 1, || (false, Rect::default())); }
+            states[self.renderer.tab].0 = show != 0;
+            eprintln!("RUNE_CEF_POPUP_SHOW tab={} visible={}", self.renderer.tab, show != 0);
+            self.renderer.shared.dirty.store(true, Ordering::Release);
+            if let Some(waker) = self.renderer.shared.waker.lock().unwrap_or_else(|e| e.into_inner()).clone() { waker(); }
+        }
+
+        fn on_popup_size(&self, _browser: Option<&mut cef::Browser>, rect: Option<&Rect>) {
+            let Some(rect) = rect else { return; };
+            let mut states = self.renderer.shared.popup_state.lock().unwrap_or_else(|e| e.into_inner());
+            if states.len() <= self.renderer.tab { states.resize_with(self.renderer.tab + 1, || (false, Rect::default())); }
+            states[self.renderer.tab].1 = rect.clone();
+            eprintln!("RUNE_CEF_POPUP_SIZE tab={} x={} y={} width={} height={}", self.renderer.tab, rect.x, rect.y, rect.width, rect.height);
+            self.renderer.shared.dirty.store(true, Ordering::Release);
+        }
+
         #[cfg(all(target_os = "linux", feature = "accelerated_osr"))]
         fn on_accelerated_paint(
             &self,
@@ -154,7 +185,7 @@ wrap_render_handler! {
             _dirty_rects: Option<&[Rect]>,
             info: Option<&AcceleratedPaintInfo>,
         ) {
-            if type_ != PaintElementType::default() { return; }
+            let is_popup = type_ == PaintElementType::POPUP;
             let Some(info) = info else { return };
             let Some(gpu) = self.renderer.shared.gpu.lock().unwrap_or_else(|e| e.into_inner()).clone() else {
                 eprintln!("RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE");
@@ -188,7 +219,8 @@ wrap_render_handler! {
                 return;
             }
             let frame = CefFrame { id, device_key: gpu.key(), texture: Arc::new(texture) };
-            let mut frames = self.renderer.shared.frames.lock().unwrap_or_else(|e| e.into_inner());
+            let frames_mutex = if is_popup { &self.renderer.shared.popup_frames } else { &self.renderer.shared.frames };
+            let mut frames = frames_mutex.lock().unwrap_or_else(|e| e.into_inner());
             if frames.len() <= self.renderer.tab { frames.resize_with(self.renderer.tab + 1, || None); }
             frames[self.renderer.tab] = Some(frame);
             drop(frames);
@@ -241,6 +273,24 @@ struct PageDisplayHandler {
 wrap_display_handler! {
     struct PageDisplayHandlerBuilder { display: PageDisplayHandler }
     impl DisplayHandler {
+        fn on_title_change(&self, _browser: Option<&mut cef::Browser>, title: Option<&CefString>) {
+            if let Some(title) = title { eprintln!("RUNE_CEF_PAGE_TITLE tab={} title={:?}", self.display.tab, title.to_string()); }
+        }
+        fn on_cursor_change(
+            &self,
+            _browser: Option<&mut cef::Browser>,
+            _cursor: std::os::raw::c_ulong,
+            type_: CursorType,
+            _custom_cursor_info: Option<&CursorInfo>,
+        ) -> std::os::raw::c_int {
+            let link = type_ == CursorType::HAND;
+            eprintln!("RUNE_CEF_CURSOR tab={} type={type_:?} link={link}", self.display.tab);
+            if self.display.shared.link_cursor.swap(link, Ordering::AcqRel) != link {
+                self.display.shared.dirty.store(true, Ordering::Release);
+                if let Some(waker) = self.display.shared.waker.lock().unwrap_or_else(|e| e.into_inner()).clone() { waker(); }
+            }
+            1
+        }
         fn on_address_change(
             &self,
             _browser: Option<&mut cef::Browser>,
@@ -279,6 +329,8 @@ struct RuneCefCompositor {
     sampler: Option<wgpu::Sampler>,
     bind_group: Option<(u64, wgpu::BindGroup)>,
     bound_texture: Option<Arc<wgpu::Texture>>,
+    popup_bind_group: Option<(u64, wgpu::BindGroup)>,
+    bound_popup_texture: Option<Arc<wgpu::Texture>>,
 }
 
 impl RuneCefCompositor {
@@ -291,6 +343,8 @@ impl RuneCefCompositor {
             sampler: None,
             bind_group: None,
             bound_texture: None,
+            popup_bind_group: None,
+            bound_popup_texture: None,
         }
     }
 
@@ -397,6 +451,8 @@ impl RuneCefCompositor {
         self.sampler = Some(sampler);
         self.bind_group = None;
         self.bound_texture = None;
+        self.popup_bind_group = None;
+        self.bound_popup_texture = None;
     }
 }
 
@@ -414,9 +470,9 @@ impl Compositor<State> for RuneCefCompositor {
 
     fn render(&mut self, frame: &mut Frame<'_, State>) {
         let scale = frame.rt.input_scale().max(0.01);
-        let width = (frame.size.0 as f32 / scale - 16.0).round().max(1.0) as u32;
-        let height = (frame.size.1 as f32 / scale).round().max(1.0) as u32;
-        let page_height = height.saturating_sub(104).max(1);
+        let width = (frame.size.0 as f32 / scale - CONTENT_LEFT - CONTENT_RIGHT).round().max(1.0) as u32;
+        let height = (frame.size.1 as f32 / scale - CONTENT_TOP - CONTENT_BOTTOM).round().max(1.0) as u32;
+        let page_height = height;
         let packed = (u64::from(width) << 32) | u64::from(page_height);
         if self.shared.content_size.swap(packed, Ordering::AcqRel) != packed {
             self.shared.resize_requested.store(true, Ordering::Release);
@@ -490,6 +546,7 @@ impl Compositor<State> for RuneCefCompositor {
             self.bound_texture = Some(texture.clone());
         }
 
+        let current_device_key = frame.device_key();
         let mut pass = frame
             .encoder
             .begin_render_pass(&wgpu::RenderPassDescriptor {
@@ -519,10 +576,10 @@ impl Compositor<State> for RuneCefCompositor {
             &[],
         );
         let source = texture.size();
-        let page_left = 8.0 * frame.rt.input_scale().max(0.01);
-        let page_top = 104.0 * frame.rt.input_scale().max(0.01);
-        let available_width = (frame.size.0 as f32 - 2.0 * page_left).max(1.0);
-        let available_height = (frame.size.1 as f32 - page_top).max(1.0);
+        let page_left = CONTENT_LEFT * frame.rt.input_scale().max(0.01);
+        let page_top = CONTENT_TOP * frame.rt.input_scale().max(0.01);
+        let available_width = (frame.size.0 as f32 - (CONTENT_LEFT + CONTENT_RIGHT) * frame.rt.input_scale().max(0.01)).max(1.0);
+        let available_height = (frame.size.1 as f32 - (CONTENT_TOP + CONTENT_BOTTOM) * frame.rt.input_scale().max(0.01)).max(1.0);
         let scale = (available_width / source.width as f32)
             .min(available_height / source.height as f32);
         let width = source.width as f32 * scale;
@@ -536,6 +593,35 @@ impl Compositor<State> for RuneCefCompositor {
             1.0,
         );
         pass.draw(0..3, 0..1);
+        let popup = self.shared.popup_state.lock().unwrap_or_else(|e| e.into_inner())
+            .get(active_tab).filter(|(visible, _)| *visible).map(|(_, rect)| rect.clone());
+        let popup_frame = self.shared.popup_frames.lock().unwrap_or_else(|e| e.into_inner())
+            .get(active_tab).and_then(Option::as_ref).filter(|f| f.device_key == current_device_key)
+            .map(|f| (f.id, f.texture.clone()));
+        if let (Some(rect), Some((popup_id, popup_texture))) = (popup, popup_frame) {
+            if self.popup_bind_group.as_ref().is_none_or(|(old_id, _)| *old_id != popup_id) {
+                let view = popup_texture.create_view(&Default::default());
+                let bind_group = frame.device.create_bind_group(&wgpu::BindGroupDescriptor {
+                    label: Some("CEF Rune popup"),
+                    layout: self.bind_layout.as_ref().expect("pipeline prepared"),
+                    entries: &[
+                        wgpu::BindGroupEntry { binding: 0, resource: wgpu::BindingResource::TextureView(&view) },
+                        wgpu::BindGroupEntry { binding: 1, resource: wgpu::BindingResource::Sampler(self.sampler.as_ref().unwrap()) },
+                    ],
+                });
+                self.popup_bind_group = Some((popup_id, bind_group));
+                self.bound_popup_texture = Some(popup_texture.clone());
+            }
+            pass.set_viewport(
+                page_left + rect.x.max(0) as f32 * scale,
+                page_top + rect.y.max(0) as f32 * scale,
+                rect.width.max(1) as f32 * scale,
+                rect.height.max(1) as f32 * scale,
+                0.0, 1.0,
+            );
+            pass.set_bind_group(0, &self.popup_bind_group.as_ref().unwrap().1, &[]);
+            pass.draw(0..3, 0..1);
+        }
         drop(pass);
         // Register completion for prior work before Rune submits the commands encoded above.
         let prior = self.shared.last_encoded.load(Ordering::Acquire);
@@ -564,8 +650,11 @@ impl Compositor<State> for RuneCefCompositor {
         self.sampler = None;
         self.bind_group = None;
         self.bound_texture = None;
+        self.popup_bind_group = None;
+        self.bound_popup_texture = None;
         *self.shared.gpu.lock().unwrap_or_else(|e| e.into_inner()) = None;
         for frame in self.shared.frames.lock().unwrap_or_else(|e| e.into_inner()).iter_mut() { *frame = None; }
+        for frame in self.shared.popup_frames.lock().unwrap_or_else(|e| e.into_inner()).iter_mut() { *frame = None; }
     }
 }
 
@@ -598,7 +687,9 @@ fn init() -> State {
 
 fn setup(state: &mut State, waker: Waker) {
     *state.shared.waker.lock().unwrap_or_else(|e| e.into_inner()) = Some(waker);
-    state.shared.content_size.store((960_u64 << 32) | 600, Ordering::Release);
+    let initial_width = 960_u64 - (CONTENT_LEFT + CONTENT_RIGHT) as u64;
+    let initial_height = 600_u64 - (CONTENT_TOP + CONTENT_BOTTOM) as u64;
+    state.shared.content_size.store((initial_width << 32) | initial_height, Ordering::Release);
     state.shared.initial_external_frame.store(true, Ordering::Release);
     let app = CEF_APP
         .with(|slot| slot.borrow_mut().take())
@@ -609,7 +700,8 @@ fn setup(state: &mut State, waker: Waker) {
         external_begin_frame_enabled: true as _,
         ..Default::default()
     };
-    for (tab, url) in ["https://example.com", "https://httpbin.org/forms/post"].iter().enumerate() {
+    let first_url = std::env::var("VYOM_CEF_START_URL").unwrap_or_else(|_| "https://example.com".to_owned());
+    for (tab, url) in [first_url.as_str(), "https://httpbin.org/forms/post"].iter().enumerate() {
         let renderer = PageRendererBuilder::new(PageRenderer { shared: state.shared.clone(), tab });
         let life_span = PageLifeSpanBuilder::new(PageLifeSpan { shared: state.shared.clone() });
         let display = PageDisplayHandlerBuilder::new(PageDisplayHandler { shared: state.shared.clone(), tab });
@@ -643,8 +735,9 @@ fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
             }
         }
     }
-    // A visible page receives external frames after navigation/input and while loading.
-    // Continuous animation is opt-in; static pages stop requesting frames after load.
+    // External begin frames are required by requestAnimationFrame and some accelerated
+    // offscreen CEF paths. Keep the visible page at a bounded 30 fps after load too, so
+    // asynchronous DOM updates, animations, canvas and media do not depend on user input.
     if let Some(host) = state
         .browsers
         .get(state.active_tab)
@@ -652,15 +745,15 @@ fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
     {
         let now = Instant::now();
         let initial = state.shared.initial_external_frame.swap(false, Ordering::AcqRel);
-        let continuous = std::env::var_os("VYOM_CEF_CONTINUOUS_FRAMES").is_some();
+        let continuous = true;
         let loading = state.browsers.get(state.active_tab).is_some_and(|b| b.handle.is_loading() != 0);
         if let Some(previous) = state.loading_state.get_mut(state.active_tab) {
             if *previous && !loading { state.shared.initial_external_frame.store(true, Ordering::Release); }
             *previous = loading;
         }
-        let loading_frame_due = loading && state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner())
+        let frame_due = state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner())
             .is_none_or(|last| now.duration_since(last) >= Duration::from_millis(33));
-        if initial || continuous || loading_frame_due {
+        if initial || (continuous && frame_due) || (loading && frame_due) {
             host.send_external_begin_frame();
             state.shared.external_frames.fetch_add(1, Ordering::Relaxed);
             *state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner()) = Some(now);
@@ -681,14 +774,13 @@ fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
     }
     if !state.shared.closing.load(Ordering::Acquire) {
         let scheduled = state.shared.scheduled_pump_ms.swap(u64::MAX, Ordering::AcqRel);
-        let continuous_delay = (std::env::var_os("VYOM_CEF_CONTINUOUS_FRAMES").is_some() ||
-            state.browsers.get(state.active_tab).is_some_and(|b| b.handle.is_loading() != 0)).then_some(33);
+        let continuous_delay = Some(33);
         let delay = continuous_delay.into_iter()
             .chain((scheduled != u64::MAX).then_some(scheduled))
             .min();
         if let Some(delay) = delay {
-            // CEF schedules drive its message pump. A loading page and an explicit
-            // animation diagnostic get a bounded 30 fps wake-up for external frames.
+            // CEF schedules drive its message pump; the active page also receives
+            // bounded 30 fps begin frames to service ongoing animation and media.
             tx.wake_after(Duration::from_millis(delay.max(1)));
         }
     }
@@ -752,6 +844,92 @@ fn on_close(state: &mut State, _tx: &mut Tx) {
         std::env::var_os("VYOM_CEF_STATIC_PAGE").is_some());
 }
 
+fn cef_key_code(key: &rune::Key) -> i32 {
+    match key {
+        rune::Key::Text(text) => text.chars().next().filter(|ch| ch.is_ascii()).map(|ch| ch.to_ascii_uppercase() as i32).unwrap_or(0),
+        rune::Key::Command(ch) => ch.to_ascii_uppercase() as i32,
+        rune::Key::Enter => 13, rune::Key::Backspace => 8, rune::Key::Tab => 9, rune::Key::Escape => 27,
+        rune::Key::Left => 37, rune::Key::Up => 38, rune::Key::Right => 39, rune::Key::Down => 40,
+        rune::Key::Delete => 46, rune::Key::Home => 36, rune::Key::End => 35,
+        rune::Key::PageUp => 33, rune::Key::PageDown => 34, rune::Key::Insert => 45,
+        _ => 0,
+    }
+}
+
+fn send_browser_key(host: &BrowserHost, event: &rune::KeyEvent) {
+    let code = cef_key_code(&event.key);
+    if code == 0 { return; }
+    let mut modifiers = 0;
+    if event.mods.shift { modifiers |= 1 << 1; }
+    if event.mods.ctrl { modifiers |= 1 << 2; }
+    if event.mods.alt { modifiers |= 1 << 3; }
+    if event.mods.logo { modifiers |= 1 << 7; }
+    let mut key = cef::KeyEvent { windows_key_code: code, native_key_code: code, modifiers, ..Default::default() };
+    key.type_ = KeyEventType::RAWKEYDOWN;
+    host.send_key_event(Some(&key));
+    // Modifier shortcuts (Ctrl+A/C/V etc.) are raw browser commands; do not
+    // follow them with a printable CHAR event. Rune delivers committed layout text
+    // as Key::Text, which we pass as UTF-16 including surrogate pairs.
+    if modifiers & ((1 << 2) | (1 << 7)) == 0 {
+        if let rune::Key::Text(text) = &event.key {
+            for unit in text.encode_utf16() {
+                key.type_ = KeyEventType::CHAR;
+                key.character = unit;
+                key.unmodified_character = unit;
+                host.send_key_event(Some(&key));
+            }
+        }
+    }
+    key.type_ = KeyEventType::KEYUP;
+    key.character = 0;
+    key.unmodified_character = 0;
+    host.send_key_event(Some(&key));
+}
+
+fn capture_browser_key(state: &mut State, event: &rune::KeyEvent, tx: &mut Tx) -> bool {
+    if tx.text_focused() || state.shared.address_focused.load(Ordering::Acquire) { return false; }
+    if event.is_command('l') {
+        state.shared.web_focused.store(false, Ordering::Release);
+        tx.focus("address", true);
+        return true;
+    }
+    if !state.shared.web_focused.load(Ordering::Acquire) { return false; }
+    let Some(host) = state.browsers.get(state.active_tab).and_then(|browser| browser.handle.host()) else { return false; };
+    let code = cef_key_code(&event.key);
+    if code == 0 { return false; }
+    send_browser_key(&host, event);
+    eprintln!("RUNE_CEF_KEY tab={} key={:?} code={} shift={} ctrl={} alt={} logo={}", state.active_tab, event.key, code, event.mods.shift, event.mods.ctrl, event.mods.alt, event.mods.logo);
+    state.shared.initial_external_frame.store(true, Ordering::Release);
+    true
+}
+
+fn utf16_index_at_byte(text: &str, byte: usize) -> u32 {
+    text.get(..byte.min(text.len())).unwrap_or(text).encode_utf16().count().min(u32::MAX as usize) as u32
+}
+
+fn capture_browser_ime(state: &mut State, ime: &rune::Ime, tx: &mut Tx) -> bool {
+    if tx.text_focused() || state.shared.address_focused.load(Ordering::Acquire)
+        || !state.shared.web_focused.load(Ordering::Acquire) { return false; }
+    let Some(host) = state.browsers.get(state.active_tab).and_then(|browser| browser.handle.host()) else { return false; };
+    match ime {
+        rune::Ime::Preedit(text, cursor, _) => {
+            let selection = cursor.map(|(start, end)| Range {
+                from: utf16_index_at_byte(text, start), to: utf16_index_at_byte(text, end),
+            });
+            host.ime_set_composition(Some(&text.as_str().into()), None, None, selection.as_ref());
+            true
+        }
+        rune::Ime::Commit(text) => {
+            host.ime_commit_text(Some(&text.as_str().into()), None, 0);
+            state.shared.initial_external_frame.store(true, Ordering::Release);
+            true
+        }
+        rune::Ime::Enabled => true,
+        rune::Ime::Disabled => { host.ime_finish_composing_text(true as _); true }
+        rune::Ime::Select(_) => false,
+    }
+}
+
 fn navigate(state: &mut State) {
     state.shared.initial_external_frame.store(true, Ordering::Release);
     let value = state.urls[state.active_tab].text.trim().to_owned();
@@ -760,12 +938,25 @@ fn navigate(state: &mut State) {
     } else if value.contains('.') && !value.contains(' ') {
         format!("https://{value}")
     } else {
-        format!("https://www.google.com/search?q={}", value.replace(' ', "+"))
+        format!("https://www.google.com/search?q={}", encode_query_component(&value))
     };
     state.urls[state.active_tab].text = url.clone();
     if let Some(main) = state.browsers.get(state.active_tab).and_then(|b| b.handle.main_frame()) {
         main.load_url(Some(&url.as_str().into()));
     }
+}
+
+fn encode_query_component(value: &str) -> String {
+    let mut encoded = String::with_capacity(value.len());
+    for byte in value.bytes() {
+        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~') {
+            encoded.push(byte as char);
+        } else {
+            use std::fmt::Write;
+            let _ = write!(encoded, "%{byte:02X}");
+        }
+    }
+    encoded
 }
 
 fn view(state: &State, _: &mut Cx<State>) -> El {
@@ -781,66 +972,67 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
             .on_submit(|s: &mut State, _| navigate(s))
             .on_focus_change(|s: &mut State, focused, _| {
                 s.shared.address_focused.store(focused, Ordering::Release);
+                if focused { s.shared.web_focused.store(false, Ordering::Release); }
                 if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus((!focused) as _); }
             }));
     col().w_full().h_full().padding(8.0).gap(4.0).child(tabs).child(controls).child(
         el().key("page-area").label("Web page").w_full().grow(1.0).hit().focusable(true)
-            .on_focus_change(|s: &mut State, focused, _| { if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus(focused as _); } })
+            .cursor(if state.shared.link_cursor.load(Ordering::Acquire) { Cursor::Pointer } else { Cursor::Default })
+            .on_focus_change(|s: &mut State, focused, _| {
+                s.shared.web_focused.store(focused, Ordering::Release);
+                if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus(focused as _); }
+            })
             .on_pointer_move_local(|s: &mut State, p, _| {
                 if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) {
-                    host.send_mouse_move_event(Some(&MouseEvent { x: p.x as i32, y: p.y as i32, ..Default::default() }), false as _);
+                    let buttons = if s.shared.pointer_down.load(Ordering::Acquire) { 1 << 4 } else { 0 };
+                    host.send_mouse_move_event(Some(&MouseEvent { x: p.x as i32, y: p.y as i32, modifiers: buttons }), false as _);
                 }
             })
+            // Rune only calls on_drag after a pointer movement crosses its drag
+            // threshold. Complete an ordinary click here; drag gestures use the
+            // captured Down/Move/Up path below and never trigger this click handler.
             .on_press_tx(|s: &mut State, tx| {
-                if let Some(p) = tx.press_point() {
-                    if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) {
-                        let mouse = MouseEvent { x: p.x as i32, y: p.y as i32, ..Default::default() };
+                let Some(p) = tx.press_point() else { return; };
+                let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) else { return; };
+                tx.focus("page-area", true);
+                s.shared.web_focused.store(true, Ordering::Release);
+                let mouse = MouseEvent { x: p.x.round() as i32, y: p.y.round() as i32, modifiers: 1 << 4 };
+                host.set_focus(true as _);
+                host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, false as _, 1);
+                eprintln!("RUNE_CEF_POINTER_CLICK_DOWN tab={} x={} y={}", s.active_tab, mouse.x, mouse.y);
+                let released = MouseEvent { modifiers: 0, ..mouse };
+                host.send_mouse_click_event(Some(&released), MouseButtonType::LEFT, true as _, 1);
+                eprintln!("RUNE_CEF_POINTER_CLICK_UP tab={} x={} y={}", s.active_tab, released.x, released.y);
+                s.shared.initial_external_frame.store(true, Ordering::Release);
+            })
+            .on_drag(|s: &mut State, drag: &mut Drag, tx| {
+                let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) else { return; };
+                let mouse = MouseEvent {
+                    x: drag.x.round() as i32,
+                    y: drag.y.round() as i32,
+                    modifiers: if matches!(drag.phase, Phase::Move | Phase::Down) { 1 << 4 } else { 0 },
+                };
+                match drag.phase {
+                    Phase::Down => {
+                        tx.focus("page-area", true);
+                        s.shared.web_focused.store(true, Ordering::Release);
                         host.set_focus(true as _);
-                        host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, false as _, 1);
-                        host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, true as _, 1);
-                        s.shared.initial_external_frame.store(true, Ordering::Release);
+                        s.shared.pointer_down.store(true, Ordering::Release);
+                        host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, false as _, drag.clicks.min(i32::MAX as u32) as i32);
+                    }
+                    Phase::Move => host.send_mouse_move_event(Some(&mouse), false as _),
+                    Phase::Up => {
+                        host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, true as _, drag.clicks.min(i32::MAX as u32) as i32);
+                        s.shared.pointer_down.store(false, Ordering::Release);
                     }
                 }
+                s.shared.initial_external_frame.store(true, Ordering::Release);
             })
             .on_wheel(|s: &mut State, e, _| {
                 if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) {
                     host.send_mouse_wheel_event(Some(&MouseEvent { x: e.x as i32, y: e.y as i32, ..Default::default() }), e.dx as i32, e.dy as i32);
                     s.shared.initial_external_frame.store(true, Ordering::Release);
                 }
-                true
-            })
-            .on_key(|s: &mut State, event, tx| {
-                if event.is_command('l') {
-                    tx.focus("address", true);
-                    return true;
-                }
-                let base = tx.key_base();
-                let code = base.map(|c| c.to_ascii_uppercase() as i32).unwrap_or_else(|| match &event.key {
-                    rune::Key::Enter => 13, rune::Key::Backspace => 8, rune::Key::Tab => 9, rune::Key::Escape => 27,
-                    rune::Key::Left => 37, rune::Key::Up => 38, rune::Key::Right => 39, rune::Key::Down => 40,
-                    rune::Key::Delete => 46, rune::Key::Home => 36, rune::Key::End => 35,
-                    rune::Key::PageUp => 33, rune::Key::PageDown => 34,
-                    _ => 0,
-                });
-                let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) else { return false; };
-                if code == 0 { return false; }
-                let mut modifiers = 0;
-                if event.mods.shift { modifiers |= 1 << 1; }
-                if event.mods.ctrl { modifiers |= 1 << 2; }
-                if event.mods.alt { modifiers |= 1 << 3; }
-                if event.mods.logo { modifiers |= 1 << 7; }
-                let mut key = cef::KeyEvent { windows_key_code: code, native_key_code: code, modifiers, ..Default::default() };
-                key.type_ = KeyEventType::RAWKEYDOWN;
-                host.send_key_event(Some(&key));
-                if let Some(ch) = base {
-                    key.type_ = KeyEventType::CHAR;
-                    key.character = ch as u16;
-                    key.unmodified_character = ch as u16;
-                    host.send_key_event(Some(&key));
-                }
-                key.type_ = KeyEventType::KEYUP;
-                host.send_key_event(Some(&key));
-                s.shared.initial_external_frame.store(true, Ordering::Release);
                 true
             })
     )
@@ -890,6 +1082,8 @@ fn main() {
         ..AppSpec::new("Vyom Rune accelerated CEF", (960.0, 600.0), init, view)
     };
     let app = rune::App::new(spec)
+        .on_key_capture(capture_browser_key)
+        .on_ime(capture_browser_ime)
         .compositor(RuneCefCompositor::new(shared))
         .on_close(on_close);
     if let Ok(seconds) = std::env::var("VYOM_CEF_AUTOCLOSE_SECS") {
@@ -905,4 +1099,16 @@ fn main() {
     }
     app.run();
     shutdown();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::encode_query_component;
+
+    #[test]
+    fn query_component_encodes_reserved_and_unicode_bytes() {
+        assert_eq!(encode_query_component("red fox + blue"), "red%20fox%20%2B%20blue");
+        assert_eq!(encode_query_component("café"), "caf%C3%A9");
+        assert_eq!(encode_query_component("a/b?c=d"), "a%2Fb%3Fc%3Dd");
+    }
 }

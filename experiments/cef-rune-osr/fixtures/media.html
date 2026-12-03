@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Vyom media fixture</title>
+<h1>Local video + audio fixture</h1>
+<p>Both tracks are generated locally. Use Play and verify video motion and audible tone.</p>
+<video id="media" controls width="640" src="media-fixture.mp4"></video>
+<p id="status">Not started</p>
+<script>
+  const media = document.querySelector('#media');
+  media.addEventListener('playing', () => document.querySelector('#status').textContent = `Playing; audio=${media.audioTracks?.length ?? 'track count unavailable'}`);
+  media.addEventListener('error', () => document.querySelector('#status').textContent = `Media error ${media.error?.code ?? 'unknown'}`);
+</script>
