@@ -256,7 +256,10 @@ impl ApplicationHandler for App {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         let window = Arc::new(
             event_loop
-                .create_window(WindowAttributes::default())
+                .create_window(
+                    WindowAttributes::default()
+                        .with_inner_size(winit::dpi::LogicalSize::new(640.0, 360.0)),
+                )
                 .unwrap(),
         );
 
@@ -383,6 +386,7 @@ fn main() -> std::process::ExitCode {
     std::fs::create_dir_all(&cache_root).expect("create isolated CEF profile");
     let settings = Settings {
         root_cache_path: cache_root.as_str().into(),
+        no_sandbox: false as _,
         windowless_rendering_enabled: true as _,
         external_message_pump: true as _,
         ..Default::default()

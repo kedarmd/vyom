@@ -10,6 +10,7 @@ accelerated_osr = ["cef/accelerated_osr"]
 
 [dependencies]
 cef = { git = "https://github.com/tauri-apps/cef-rs", rev = "32107920c9e9a4ffcd30a8a9bd7243f40d875122", features = ["sandbox"] }
+rune = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
 wgpu = "30"
 env_logger = "0.11"
 pollster = "0.4"
@@ -19,3 +20,11 @@ bytemuck = "1"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libc = "0.2"
+
+# Rune requires these exact workspace-patched revisions; pin to the same Rune commit.
+[patch.crates-io]
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }

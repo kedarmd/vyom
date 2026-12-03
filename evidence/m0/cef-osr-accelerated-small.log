@@ -1,0 +1,5 @@
+DevTools listening on ws://127.0.0.1:9229/devtools/browser/2802233a-0b67-4b2b-af1f-c60f272a57dd
+[336241:336241:1203/140215.540589:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[336241:336296:1203/140216.524228:ERROR:components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.cc:939] Unable to allocate frame for first frame capture: OOM?
+launch process zygote
+launch process zygote

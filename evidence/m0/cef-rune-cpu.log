@@ -1,0 +1,5 @@
+RUNE_CEF_CPU_PAINT type=PaintElementType(PET_VIEW) size=1280x720 format=BGRA; copying CEF-owned bytes before callback return
+rune: GPU "Intel(R) UHD Graphics (ICL GT1)" (wgpu; Vulkan, IntegratedGpu, 0000:00:02.0): the compositor's GPU; compositor on 0000:00:02.0
+rune: first frame took 2261 ms (setup 1311 ms, init 0 ms, first view 5 ms, window and GPU 945 ms); the slowest is setup in `main` before `run`: start slow work from `on_ready`. (debug builds only; RUNE_PERF_WARN=0 silences)
+CEF_ON_BEFORE_CLOSE observed
+CEF browser close acknowledged before CEF shutdown

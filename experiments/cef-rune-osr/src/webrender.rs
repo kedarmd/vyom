@@ -193,8 +193,10 @@ wrap_render_handler! {
                     return;
                 }
 
-                // SAFETY: CEF keeps this frame valid for the callback. This example
-                // assumes CEF and wgpu use the same GPU/driver.
+                // SAFETY: CEF keeps this frame valid for the callback. The pinned
+                // cef-rs importer copies it into an application-owned texture and waits
+                // for that GPU copy before returning; it does not retain CEF's DMA-BUF.
+                // This assumes CEF and wgpu use the same GPU/driver.
                 match unsafe {
                     shared_handle.import_texture(&self.handler._device, &self.handler._queue)
                 } {
