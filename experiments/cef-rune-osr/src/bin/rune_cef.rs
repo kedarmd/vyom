@@ -1025,6 +1025,52 @@ fn send_browser_text(host: &BrowserHost, text: &str) {
     }
 }
 
+fn cef_wheel_input(event: rune::WheelEvent) -> cef::WheelInputEvent {
+    use rune::GesturePhase;
+
+    let phase = match event.phase {
+        GesturePhase::Began => cef::WheelEventPhase::BEGAN,
+        GesturePhase::Moved if event.precise => cef::WheelEventPhase::CHANGED,
+        GesturePhase::Moved => cef::WheelEventPhase::NONE,
+        GesturePhase::Ended => cef::WheelEventPhase::ENDED,
+    };
+    let momentum_phase = if event.momentum {
+        match event.phase {
+            GesturePhase::Ended => cef::WheelEventPhase::ENDED,
+            _ => cef::WheelEventPhase::CHANGED,
+        }
+    } else {
+        cef::WheelEventPhase::NONE
+    };
+
+    cef::WheelInputEvent {
+        modifiers: cef_keyboard_modifiers(event.mods),
+        x: event.x,
+        y: event.y,
+        // Rune exposes the wheel position in the page-area element, not the
+        // desktop origin. Supply its coordinates in the parent window space;
+        // exact Wayland desktop coordinates are unavailable to this handler.
+        screen_x: CONTENT_LEFT + event.x,
+        screen_y: CONTENT_TOP + event.y,
+        // Rune deltas describe content motion (positive right/down); CEF uses
+        // positive values for page scrolling left/up, which has the same sign.
+        delta_x: event.dx,
+        delta_y: event.dy,
+        // Rune expresses Linux wheel lines as 120 points per notch. Keep the
+        // fractional tick as well as the point delta for high-resolution input.
+        wheel_ticks_x: event.dx / 120.0,
+        wheel_ticks_y: event.dy / 120.0,
+        delta_units: if event.precise {
+            cef::GestureScrollUnits::PRECISE_PIXEL
+        } else {
+            cef::GestureScrollUnits::PIXEL
+        },
+        phase,
+        momentum_phase,
+        ..Default::default()
+    }
+}
+
 fn capture_browser_key(state: &mut State, event: &rune::KeyEvent, tx: &mut Tx) -> bool {
     if tx.text_focused() || state.shared.address_focused.load(Ordering::Acquire) { return false; }
     if event.is_command('l') {
@@ -1186,9 +1232,26 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
                 let count = s.shared.wheel_events.fetch_add(1, Ordering::Relaxed) + 1;
                 if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) {
                     if count <= 20 {
-                        eprintln!("RUNE_CEF_WHEEL_INPUT count={count} tab={} x={:.2} y={:.2} dx={:.2} dy={:.2} precise={} phase={:?}", s.active_tab, e.x, e.y, e.dx, e.dy, e.precise, e.phase);
+                        eprintln!("RUNE_CEF_WHEEL_INPUT count={count} tab={} x={:.2} y={:.2} dx={:.3} dy={:.3} precise={} notch={} phase={:?} momentum={}", s.active_tab, e.x, e.y, e.dx, e.dy, e.precise, e.notch, e.phase, e.momentum);
                     }
-                    host.send_mouse_wheel_event(Some(&MouseEvent { x: e.x as i32, y: e.y as i32, ..Default::default() }), e.dx as i32, e.dy as i32);
+                    if e.notch {
+                        // Keep ordinary notched wheels on the established CEF
+                        // path. It needs no desktop position and retains the
+                        // already verified mouse-wheel behavior.
+                        host.send_mouse_wheel_event(
+                            Some(&MouseEvent { x: e.x as i32, y: e.y as i32, ..Default::default() }),
+                            e.dx.round() as i32,
+                            e.dy.round() as i32,
+                        );
+                    } else {
+                        // Precise touchpads and free-spinning wheels keep their
+                        // fractional deltas and gesture phases in CEF 158's API.
+                        let wheel = cef_wheel_input(e);
+                        if count <= 20 {
+                            eprintln!("RUNE_CEF_WHEEL_EVENT count={count} tab={} delta=({:.3},{:.3}) ticks=({:.3},{:.3}) units={} phase={} momentum_phase={}", s.active_tab, wheel.delta_x, wheel.delta_y, wheel.wheel_ticks_x, wheel.wheel_ticks_y, wheel.delta_units.get_raw(), wheel.phase.get_raw(), wheel.momentum_phase.get_raw());
+                        }
+                        host.send_wheel_event(Some(&wheel));
+                    }
                     s.shared.initial_external_frame.store(true, Ordering::Release);
                 }
                 true
@@ -1261,7 +1324,7 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::{cef_text_key_code, encode_query_component};
+    use super::{cef_text_key_code, cef_wheel_input, encode_query_component};
 
     #[test]
     fn query_component_encodes_reserved_and_unicode_bytes() {
@@ -1278,5 +1341,41 @@ mod tests {
         assert_eq!(cef_text_key_code('9'), 57);
         assert_eq!(cef_text_key_code(' '), 32);
         assert_eq!(cef_text_key_code('é'), 0);
+    }
+
+    #[test]
+    fn precise_wheel_keeps_fractional_deltas_and_phases() {
+        let wheel = cef_wheel_input(
+            rune::WheelEvent::new(0.25, -0.5)
+                .at(12.5, 44.25)
+                .precise(true)
+                .phase(rune::GesturePhase::Began),
+        );
+        assert_eq!((wheel.x, wheel.y), (12.5, 44.25));
+        assert_eq!((wheel.screen_x, wheel.screen_y), (20.5, 140.25));
+        assert_eq!((wheel.delta_x, wheel.delta_y), (0.25, -0.5));
+        assert!((wheel.wheel_ticks_x - 0.25 / 120.0).abs() < 0.000001);
+        assert!((wheel.wheel_ticks_y + 0.5 / 120.0).abs() < 0.000001);
+        assert_eq!(wheel.delta_units.get_raw(), cef::GestureScrollUnits::PRECISE_PIXEL.get_raw());
+        assert_eq!(wheel.phase.get_raw(), cef::WheelEventPhase::BEGAN.get_raw());
+
+        let momentum = cef_wheel_input(
+            rune::WheelEvent::new(0.0, 0.25)
+                .precise(true)
+                .phase(rune::GesturePhase::Moved)
+                .momentum(true),
+        );
+        assert_eq!(momentum.delta_y, 0.25);
+        assert_eq!(momentum.phase.get_raw(), cef::WheelEventPhase::CHANGED.get_raw());
+        assert_eq!(momentum.momentum_phase.get_raw(), cef::WheelEventPhase::CHANGED.get_raw());
+    }
+
+    #[test]
+    fn notched_wheel_maps_rune_content_direction_to_cef_scroll_direction() {
+        let wheel = cef_wheel_input(rune::WheelEvent::new(0.0, -120.0));
+        assert_eq!(wheel.delta_y, -120.0);
+        assert_eq!(wheel.wheel_ticks_y, -1.0);
+        assert_eq!(wheel.delta_units.get_raw(), cef::GestureScrollUnits::PIXEL.get_raw());
+        assert_eq!(wheel.phase.get_raw(), cef::WheelEventPhase::NONE.get_raw());
     }
 }
