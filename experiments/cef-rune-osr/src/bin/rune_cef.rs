@@ -685,6 +685,7 @@ struct State {
     urls: Vec<TextEdit>,
     active_tab: usize,
     loading_state: Vec<bool>,
+    external_begin_frames: bool,
     app: Option<cef::App>,
 }
 
@@ -693,6 +694,8 @@ struct Browser {
 }
 
 fn init() -> State {
+    let frame_mode = std::env::var("VYOM_CEF_FRAME_MODE").unwrap_or_else(|_| "cef".to_owned());
+    assert!(frame_mode == "external" || frame_mode == "cef", "VYOM_CEF_FRAME_MODE must be external or cef");
     State {
         shared: SHARED
             .get()
@@ -702,6 +705,7 @@ fn init() -> State {
         urls: vec![TextEdit::new("https://example.com"), TextEdit::new("https://httpbin.org/forms/post")],
         active_tab: 0,
         loading_state: vec![false, false],
+        external_begin_frames: frame_mode == "external",
         app: None,
     }
 }
@@ -718,9 +722,10 @@ fn setup(state: &mut State, waker: Waker) {
     let window = WindowInfo {
         windowless_rendering_enabled: true as _,
         shared_texture_enabled: true as _,
-        external_begin_frame_enabled: true as _,
+        external_begin_frame_enabled: state.external_begin_frames as _,
         ..Default::default()
     };
+    eprintln!("RUNE_CEF_FRAME_MODE mode={} external_begin_frame_enabled={} windowless_frame_rate=30", if state.external_begin_frames { "external" } else { "cef-managed" }, state.external_begin_frames);
     let first_url = std::env::var("VYOM_CEF_START_URL").unwrap_or_else(|_| "https://example.com".to_owned());
     for (tab, url) in [first_url.as_str(), "https://httpbin.org/forms/post"].iter().enumerate() {
         let renderer = PageRendererBuilder::new(PageRenderer { shared: state.shared.clone(), tab });
@@ -756,28 +761,28 @@ fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
             }
         }
     }
-    // External begin frames are required by requestAnimationFrame and some accelerated
-    // offscreen CEF paths. Keep the visible page at a bounded 30 fps after load too, so
-    // asynchronous DOM updates, animations, canvas and media do not depend on user input.
-    if let Some(host) = state
-        .browsers
-        .get(state.active_tab)
-        .and_then(|browser| browser.handle.host())
-    {
-        let now = Instant::now();
-        let initial = state.shared.initial_external_frame.swap(false, Ordering::AcqRel);
-        let continuous = true;
-        let loading = state.browsers.get(state.active_tab).is_some_and(|b| b.handle.is_loading() != 0);
-        if let Some(previous) = state.loading_state.get_mut(state.active_tab) {
-            if *previous && !loading { state.shared.initial_external_frame.store(true, Ordering::Release); }
-            *previous = loading;
-        }
-        let frame_due = state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner())
-            .is_none_or(|last| now.duration_since(last) >= Duration::from_millis(33));
-        if initial || (continuous && frame_due) || (loading && frame_due) {
-            host.send_external_begin_frame();
-            state.shared.external_frames.fetch_add(1, Ordering::Relaxed);
-            *state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner()) = Some(now);
+    // The opt-in external path requests bounded 30 fps begin frames. The default
+    // CEF-managed mode leaves begin-frame generation to CEF under the same rate cap.
+    if state.external_begin_frames {
+        if let Some(host) = state
+            .browsers
+            .get(state.active_tab)
+            .and_then(|browser| browser.handle.host())
+        {
+            let now = Instant::now();
+            let initial = state.shared.initial_external_frame.swap(false, Ordering::AcqRel);
+            let loading = state.browsers.get(state.active_tab).is_some_and(|b| b.handle.is_loading() != 0);
+            if let Some(previous) = state.loading_state.get_mut(state.active_tab) {
+                if *previous && !loading { state.shared.initial_external_frame.store(true, Ordering::Release); }
+                *previous = loading;
+            }
+            let frame_due = state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner())
+                .is_none_or(|last| now.duration_since(last) >= Duration::from_millis(33));
+            if initial || frame_due {
+                host.send_external_begin_frame();
+                state.shared.external_frames.fetch_add(1, Ordering::Relaxed);
+                *state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner()) = Some(now);
+            }
         }
     }
     do_message_loop_work();

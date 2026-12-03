@@ -1,0 +1,28 @@
+# CEF-managed vs external begin-frame scheduling
+
+Date: 2026-12-04. Agent application-level tests on Rune native Wayland + accelerated CEF OSR, CEF X11 Ozone diagnostic backend, pinned CEF 158.0.6. Both runs used the same 30 fps windowless frame-rate setting and interactive local fixture. No input was sent while the animation ran.
+
+## Pinned API behavior
+
+The pinned cef-rs/CEF bindings define `external_begin_frame_enabled` as enabling client requests through `CefBrowserHost::SendExternalBeginFrame`; that method is only valid when the flag is true. The bindings describe `windowless_frame_rate` as the maximum render-handler callback rate (default 30). The implementation preserves both modes for a reproducible comparison:
+
+- Default: `VYOM_CEF_FRAME_MODE=cef` (or omit the variable), with `external_begin_frame_enabled=false` and `windowless_frame_rate=30`.
+- Diagnostic: `VYOM_CEF_FRAME_MODE=external`, with the flag true and Rune issuing visible-page frames no faster than about 30 Hz.
+
+## Idle animation comparison
+
+At approximately 1,200 CEF message-pump calls, the external mode reported 473 external begin frames and 573 scheduled callbacks; the visible fixture title had advanced to about 477–504 rAF ticks. CEF-managed mode reported zero external begin frames and 770 scheduled callbacks; the title advanced to about 478–508 ticks. Both screenshots show the CSS animation and canvas drawing active; the async DOM status had completed without input. The measurements are short diagnostic runs, not a performance benchmark.
+
+- External: [runtime log](vyom-frame-scheduler-external-runtime.log), [application screenshot](vyom-frame-scheduler-external.png)
+- CEF-managed: [runtime log](vyom-frame-scheduler-cef-managed-runtime.log), [application screenshot](vyom-frame-scheduler-cef-managed.png)
+
+## CEF-managed media check
+
+In CEF-managed mode, the local VP9 + Opus fixture played to 10.01 seconds. A single playback produced 304 total video frames with zero reported dropped frames; replaying the fixture incremented the page's cumulative counters rather than resetting them. The accelerated OSR import log continued receiving frames with zero external begin-frame requests. A 13-second PipeWire monitor capture of the built-in analog-stereo sink contained the generated 440 Hz tone from about 6.0 seconds onward (steady-window RMS 0.08838; mean level -23.9 dB; max -17.9 dB). This confirms the managed mode can present this video fixture and route its audio to the active sink; it is not a subjective listening check or a hardware decoder claim.
+
+- [Media screenshot](vyom-frame-scheduler-cef-media.png)
+- [Runtime log](vyom-frame-scheduler-cef-media-runtime.log)
+
+## Choice
+
+CEF-managed scheduling is now the default because the pinned implementation sustained idle animation, canvas updates, asynchronous DOM updates, and controlled video/audio without client-issued begin frames. The external path remains opt-in and verified for comparison. No engine, toolkit, rendering path, dependency, security setting, or CEF binary changed.
