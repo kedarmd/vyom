@@ -1,0 +1,10 @@
+/target/
+**/*.rs.bk
+.env
+.env.*
+!.env.example
+/local-evidence/
+/profiles/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
