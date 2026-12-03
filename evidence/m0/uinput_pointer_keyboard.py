@@ -55,17 +55,17 @@ try:
         event(fd, EV_KEY, BTN_LEFT, 0); sync(fd)
     elif command == "scroll":
         event(fd, EV_REL, REL_HWHEEL, int(args[0])); event(fd, EV_REL, REL_WHEEL, int(args[1])); sync(fd)
+    elif command == "chord":
+        codes = [KEYS[name.upper()] for name in args]
+        for code in codes: event(fd, EV_KEY, code, 1)
+        sync(fd); time.sleep(.04)
+        for code in reversed(codes): event(fd, EV_KEY, code, 0)
+        sync(fd)
     elif command in ("key", "text"):
         value = args[0] if command == "key" else " ".join(args)
         if command == "key":
             code = KEYS[value.upper()]
             event(fd, EV_KEY, code, 1); sync(fd); time.sleep(.04); event(fd, EV_KEY, code, 0); sync(fd)
-        elif command == "chord":
-            codes = [KEYS[name.upper()] for name in args]
-            for code in codes: event(fd, EV_KEY, code, 1)
-            sync(fd); time.sleep(.04)
-            for code in reversed(codes): event(fd, EV_KEY, code, 0)
-            sync(fd)
         else:
             for char in value:
                 code = KEYS.get(char.upper())

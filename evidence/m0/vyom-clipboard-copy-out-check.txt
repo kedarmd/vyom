@@ -1,0 +1,6 @@
+Agent application-level follow-up, 2026-12-03:
+
+- The local fixture sentence was visibly selected by dragging in the Rune window (see vyom-clipboard-copy-out-check.png).
+- Ctrl+C was sent as a Ctrl+C key chord through the uinput driver.
+- wl-paste remained `native clipboard marker`; the expected selected sentence did not reach the native Wayland clipboard.
+- The runtime log has no clipboard-copy callback. This confirms copy-out remains unresolved; it does not identify whether CEF copy handling, platform clipboard integration, or input focus is the cause.
