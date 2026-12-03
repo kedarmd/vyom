@@ -35,7 +35,7 @@ Owner results below are the pre-change observations in [the preserved owner reco
 | 16 | Typing into Google's search field | Owner manual PARTIAL | Not tested (local fixture only) |
 | 17 | Window resizing | Owner manual PARTIAL | Automated geometry calculation/build PASS; live resize not tested |
 | 18 | Mouse-drag text selection | Owner manual FAIL | Agent manual PASS on local fixture (visible selection capture: [PNG](vyom-stabilization-drag-selection.png)) |
-| 19 | Cursor changes when hovering over links | Owner manual FAIL | Agent manual FAIL / incomplete: CEF cursor callback observed; link hover hand cursor not validated |
+| 19 | Cursor changes when hovering over links | Owner manual FAIL | Agent application-level PASS on local fixture: pointer movement over the link produced CEF `CT_HAND` and moving away produced `CT_POINTER`; Rune selects its pointer cursor for `CT_HAND`. The captured desktop image does not include the compositor cursor glyph ([runtime log](vyom-cursor-hover-check-runtime.log), [desktop capture](vyom-cursor-hover-check.png)) |
 | 20 | Ctrl+A, Ctrl+C and Ctrl+V | Owner manual FAIL | Agent manual PARTIAL: Ctrl+A selected text; Ctrl+V now reads native Wayland clipboard through Rune and inserted/replaced a known marker in the focused web input ([capture](vyom-clipboard-native-paste-pass.png), [runtime log](vyom-clipboard-final-runtime.log)); after visibly selecting fixture text, Ctrl+C still left `wl-paste` unchanged ([capture](vyom-clipboard-copy-out-check.png), [follow-up result](vyom-clipboard-copy-out-check.txt), [runtime log](vyom-clipboard-copy-out-check-runtime.log)) |
 | 21 | YouTube playback | Owner manual FAIL | Agent manual PARTIAL: unsigned Blender Foundation Big Buck Bunny played visibly in CEF for about 38 seconds, then YouTube showed “Something went wrong”; [capture](vyom-youtube-playback-error.png), [runtime log](vyom-youtube-runtime.log) |
 | 22 | Video and audio playback | Owner manual FAIL | Agent manual PARTIAL: PipeWire attributed an uncorked Chromium playback stream to `rune_cef` (PID 1412527) during YouTube playback; local H.264/AAC fixture and F08 remained black, with no app audio established for those local runs |
@@ -61,6 +61,8 @@ Locked build and unit test commands (one compile job, existing cache):
 CEF_PATH="$HOME/.cache/vyom-dev/cef/cef_binary_158.0.6" CARGO_TARGET_DIR="$HOME/.cache/vyom-dev/target/vyom-rune-osr" CARGO_BUILD_JOBS=1 CARGO_PROFILE_DEV_DEBUG=0 cargo test --locked --manifest-path experiments/cef-rune-osr/Cargo.toml --bin rune_cef
 CEF_PATH="$HOME/.cache/vyom-dev/cef/cef_binary_158.0.6" CARGO_TARGET_DIR="$HOME/.cache/vyom-dev/target/vyom-rune-osr" CARGO_BUILD_JOBS=1 CARGO_PROFILE_DEV_DEBUG=0 cargo check --locked --manifest-path experiments/cef-rune-osr/Cargo.toml --bins
 ```
+
+Both locked commands passed after the checkpoint changes (1 unit test passed). `git diff --check` passed. `python -m py_compile evidence/m0/uinput_pointer_keyboard.py` passed. `cargo fmt --check` was attempted and returned nonzero because rustfmt reports formatting changes throughout the existing experiment binary; automatic formatting was not applied to avoid broad unrelated source churn.
 
 Use the short fixture with `VYOM_CEF_START_URL="file://$PWD/experiments/cef-rune-osr/fixtures/interactive.html"`. The reproducible fixture and generator details are in the [experiment README](../../experiments/cef-rune-osr/README.md).
 
