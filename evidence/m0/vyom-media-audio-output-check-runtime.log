@@ -1,0 +1,1597 @@
+   Compiling cef-dll-sys v158.0.0+158.0.6 (https://github.com/tauri-apps/cef-rs?rev=32107920c9e9a4ffcd30a8a9bd7243f40d875122#32107920)
+   Compiling cef v158.0.0+158.0.6 (https://github.com/tauri-apps/cef-rs?rev=32107920c9e9a4ffcd30a8a9bd7243f40d875122#32107920)
+   Compiling vyom-cef-rune-osr v0.1.0 (/home/kedarmd/dev/vyom/experiments/cef-rune-osr)
+    Finished `dev` profile [unoptimized] target(s) in 37.80s
+     Running `/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef`
+RUNE_CEF_PUMP_SCHEDULED count=1 delay_ms=0
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=11 pid_namespace= pid_namespace=unavailableunavailable process_args= process_args=""/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check""
+
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check"
+rune: first frame took 39838 ms (setup 39542 ms, init 0 ms, first view 27 ms, window and GPU 268 ms); the slowest is setup in `main` before `run`: start slow work from `on_ready`. (debug builds only; RUNE_PERF_WARN=0 silences)
+[1563897:1563897:1204/001832.004794:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check"
+rune: GPU "Intel(R) UHD Graphics (ICL GT1)" (wgpu; Vulkan, IntegratedGpu, 0000:00:02.0): the compositor's GPU; compositor on 0000:00:02.0
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media fixture"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=0 frames=0 total=0 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=1 frames=0 total=0 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=4 frames=0 total=4 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=4 frames=0 total=4 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=4 frames=1 total=4 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_PAGE_TITLE tab=1 title="httpbin.org/forms/post"
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_VIEWPORT_RESIZE width=1251 height=1282 input_scale=1.000 physical=1267x1386
+RUNE_RENDERER_DEVICE_READY key=DeviceKey(0) external_dmabuf_feature=true
+RUNE_CEF_GPU_IMPORT_OK frame=1 capture_counter=12 modifier=72057594037927937 dimensions=944x496 renderer_device_key=DeviceKey(0) import_us=16338 import_max_us=16338 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+rune: `poll` blocked 17 ms (CPU 4 ms) on the main thread: move IO off it with `rune::Latest` or a thread. (debug builds only; RUNE_PERF_WARN=0 silences)
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1
+RUNE_CEF_PUMP_STATS calls=300 avg_pump_us=1785 loading=[false, false] scheduled_callbacks=175 external_begin_frames=106 import_total_us=155106 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=600 avg_pump_us=1112 loading=[false, false] scheduled_callbacks=314 external_begin_frames=233 import_total_us=190975 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=900 avg_pump_us=895 loading=[false, false] scheduled_callbacks=445 external_begin_frames=356 import_total_us=248561 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=1200 avg_pump_us=774 loading=[false, false] scheduled_callbacks=580 external_begin_frames=480 import_total_us=311605 import_max_us=16338
+RUNE_CEF_GPU_IMPORT_OK frame=60 capture_counter=71 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6583 import_max_us=16338 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=60
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=1500 avg_pump_us=679 loading=[false, false] scheduled_callbacks=715 external_begin_frames=606 import_total_us=362974 import_max_us=16338
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=1800 avg_pump_us=602 loading=[false, false] scheduled_callbacks=849 external_begin_frames=733 import_total_us=387912 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=2100 avg_pump_us=598 loading=[false, false] scheduled_callbacks=987 external_begin_frames=856 import_total_us=426394 import_max_us=16338
+RUNE_CEF_PUMP_SCHEDULED count=1000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=2400 avg_pump_us=566 loading=[false, false] scheduled_callbacks=1122 external_begin_frames=986 import_total_us=488925 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=2700 avg_pump_us=535 loading=[false, false] scheduled_callbacks=1249 external_begin_frames=1108 import_total_us=525078 import_max_us=16338
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_HAND) link=true
+RUNE_CEF_POINTER_CLICK_DOWN tab=0 x=35 y=427 clicks=1
+RUNE_CEF_POINTER_CLICK_UP tab=0 x=35 y=427 clicks=1
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=4 frames=2 total=5 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.01s ready=4 frames=3 total=10 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.01s ready=4 frames=4 total=11 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.08s ready=4 frames=5 total=12 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=120 capture_counter=131 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6317 import_max_us=16338 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=120 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.12s ready=4 frames=6 total=13 dropped=0 audio=API unavailable error=0"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=120
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.16s ready=4 frames=7 total=14 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PUMP_STATS calls=3000 avg_pump_us=560 loading=[false, false] scheduled_callbacks=1403 external_begin_frames=1236 import_total_us=659411 import_max_us=16338
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.2s ready=4 frames=8 total=15 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.23s ready=4 frames=9 total=16 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.24s ready=4 frames=9 total=16 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.29s ready=4 frames=10 total=19 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.33s ready=4 frames=11 total=20 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.38s ready=4 frames=12 total=21 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.42s ready=4 frames=13 total=22 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.47s ready=4 frames=14 total=23 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.5s ready=4 frames=15 total=24 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.54s ready=4 frames=16 total=25 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.58s ready=4 frames=17 total=26 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.61s ready=4 frames=18 total=27 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.65s ready=4 frames=19 total=28 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.7s ready=4 frames=20 total=31 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.73s ready=4 frames=21 total=32 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.74s ready=4 frames=21 total=32 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.77s ready=4 frames=22 total=33 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.81s ready=4 frames=23 total=34 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.85s ready=4 frames=24 total=35 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.88s ready=4 frames=25 total=36 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.93s ready=4 frames=26 total=37 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.98s ready=4 frames=27 total=38 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.03s ready=4 frames=28 total=40 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.06s ready=4 frames=29 total=42 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.1s ready=4 frames=30 total=43 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.13s ready=4 frames=31 total=44 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.18s ready=4 frames=32 total=45 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.21s ready=4 frames=33 total=46 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.24s ready=4 frames=33 total=46 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.26s ready=4 frames=34 total=47 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.3s ready=4 frames=35 total=48 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.33s ready=4 frames=36 total=49 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.38s ready=4 frames=37 total=50 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.41s ready=4 frames=38 total=51 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.45s ready=4 frames=39 total=52 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.48s ready=4 frames=40 total=53 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.51s ready=4 frames=41 total=54 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.56s ready=4 frames=42 total=56 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.59s ready=4 frames=43 total=58 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.63s ready=4 frames=44 total=59 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.68s ready=4 frames=45 total=60 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.73s ready=4 frames=46 total=61 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.76s ready=4 frames=47 total=62 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.8s ready=4 frames=48 total=63 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.84s ready=4 frames=49 total=64 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.88s ready=4 frames=50 total=65 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.91s ready=4 frames=51 total=66 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.94s ready=4 frames=52 total=67 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.98s ready=4 frames=53 total=68 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.01s ready=4 frames=54 total=69 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.04s ready=4 frames=55 total=70 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.08s ready=4 frames=56 total=71 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.11s ready=4 frames=57 total=72 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.14s ready=4 frames=58 total=73 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.19s ready=4 frames=59 total=76 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.23s ready=4 frames=60 total=77 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.28s ready=4 frames=61 total=78 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.32s ready=4 frames=62 total=79 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.36s ready=4 frames=63 total=80 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.39s ready=4 frames=64 total=81 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.46s ready=4 frames=65 total=84 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=180 capture_counter=191 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7988 import_max_us=16338 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=180 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.49s ready=4 frames=66 total=85 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.52s ready=4 frames=67 total=86 dropped=12 audio=API unavailable error=0"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=180
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.59s ready=4 frames=68 total=87 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.63s ready=4 frames=69 total=88 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.67s ready=4 frames=70 total=89 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.71s ready=4 frames=71 total=90 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.73s ready=4 frames=71 total=90 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.76s ready=4 frames=72 total=93 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.79s ready=4 frames=73 total=94 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.82s ready=4 frames=74 total=95 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.87s ready=4 frames=75 total=96 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.91s ready=4 frames=76 total=97 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.94s ready=4 frames=77 total=98 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.97s ready=4 frames=78 total=99 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.01s ready=4 frames=79 total=100 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.04s ready=4 frames=80 total=101 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.07s ready=4 frames=81 total=102 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.11s ready=4 frames=82 total=103 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.14s ready=4 frames=83 total=104 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.17s ready=4 frames=84 total=105 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.21s ready=4 frames=85 total=106 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.23s ready=4 frames=85 total=106 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.26s ready=4 frames=86 total=107 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.31s ready=4 frames=87 total=108 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.34s ready=4 frames=88 total=109 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.39s ready=4 frames=89 total=112 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.42s ready=4 frames=90 total=113 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.47s ready=4 frames=91 total=114 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.5s ready=4 frames=92 total=115 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.54s ready=4 frames=93 total=116 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.57s ready=4 frames=94 total=117 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.6s ready=4 frames=95 total=118 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.64s ready=4 frames=96 total=119 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.67s ready=4 frames=97 total=120 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.7s ready=4 frames=98 total=121 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.72s ready=4 frames=98 total=121 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.74s ready=4 frames=99 total=122 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.77s ready=4 frames=100 total=123 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.8s ready=4 frames=101 total=124 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.84s ready=4 frames=102 total=125 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.89s ready=4 frames=103 total=126 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.92s ready=4 frames=104 total=127 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.97s ready=4 frames=105 total=128 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4s ready=4 frames=106 total=129 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.04s ready=4 frames=107 total=130 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.08s ready=4 frames=108 total=131 dropped=16 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.12s ready=4 frames=109 total=134 dropped=18 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.16s ready=4 frames=110 total=135 dropped=18 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.19s ready=4 frames=111 total=136 dropped=18 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.23s ready=4 frames=111 total=136 dropped=18 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.23s ready=4 frames=112 total=137 dropped=18 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.27s ready=4 frames=113 total=138 dropped=18 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.31s ready=4 frames=114 total=139 dropped=18 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.36s ready=4 frames=115 total=140 dropped=18 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.39s ready=4 frames=116 total=141 dropped=18 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.46s ready=4 frames=117 total=144 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.49s ready=4 frames=118 total=144 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.54s ready=4 frames=119 total=146 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.59s ready=4 frames=120 total=147 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.63s ready=4 frames=121 total=148 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.67s ready=4 frames=122 total=149 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.7s ready=4 frames=123 total=150 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.72s ready=4 frames=123 total=150 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.74s ready=4 frames=124 total=151 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.77s ready=4 frames=125 total=152 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=240 capture_counter=251 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=4058 import_max_us=16338 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=240 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.8s ready=4 frames=126 total=153 dropped=20 audio=API unavailable error=0"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=240
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.84s ready=4 frames=127 total=154 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.87s ready=4 frames=128 total=155 dropped=20 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.92s ready=4 frames=129 total=158 dropped=22 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.97s ready=4 frames=130 total=159 dropped=22 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.02s ready=4 frames=131 total=160 dropped=22 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.05s ready=4 frames=132 total=161 dropped=22 audio=API unavailable error=0"
+RUNE_CEF_PUMP_STATS calls=3300 avg_pump_us=989 loading=[false, false] scheduled_callbacks=1674 external_begin_frames=1361 import_total_us=1376633 import_max_us=16338
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.09s ready=4 frames=133 total=162 dropped=22 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.12s ready=4 frames=134 total=163 dropped=22 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.17s ready=4 frames=135 total=164 dropped=22 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.22s ready=4 frames=136 total=167 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.25s ready=4 frames=137 total=168 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.29s ready=4 frames=138 total=169 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.32s ready=4 frames=139 total=170 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.37s ready=4 frames=140 total=171 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.41s ready=4 frames=141 total=172 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.44s ready=4 frames=142 total=173 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.47s ready=4 frames=143 total=174 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.52s ready=4 frames=144 total=175 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.57s ready=4 frames=145 total=176 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.61s ready=4 frames=146 total=177 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.64s ready=4 frames=147 total=178 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.68s ready=4 frames=148 total=179 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.71s ready=4 frames=149 total=180 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.73s ready=4 frames=149 total=180 dropped=24 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.76s ready=4 frames=150 total=183 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.79s ready=4 frames=151 total=184 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.83s ready=4 frames=152 total=185 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.87s ready=4 frames=153 total=186 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.91s ready=4 frames=154 total=187 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.94s ready=4 frames=155 total=188 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.97s ready=4 frames=156 total=189 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.01s ready=4 frames=157 total=190 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.04s ready=4 frames=158 total=191 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.09s ready=4 frames=159 total=192 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.12s ready=4 frames=160 total=193 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.16s ready=4 frames=161 total=194 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.19s ready=4 frames=162 total=195 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.23s ready=4 frames=163 total=196 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.27s ready=4 frames=164 total=197 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.31s ready=4 frames=165 total=198 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.34s ready=4 frames=166 total=199 dropped=26 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.39s ready=4 frames=167 total=200 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.42s ready=4 frames=168 total=203 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.48s ready=4 frames=169 total=204 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.51s ready=4 frames=170 total=205 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.54s ready=4 frames=171 total=206 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.57s ready=4 frames=172 total=207 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.62s ready=4 frames=173 total=208 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.69s ready=4 frames=174 total=210 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.72s ready=4 frames=175 total=211 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.76s ready=4 frames=176 total=212 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.79s ready=4 frames=177 total=213 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.82s ready=4 frames=178 total=214 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.86s ready=4 frames=179 total=215 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.9s ready=4 frames=180 total=216 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.97s ready=4 frames=181 total=218 dropped=28 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.03s ready=4 frames=182 total=221 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.06s ready=4 frames=183 total=222 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=300 capture_counter=311 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=12531 import_max_us=16338 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=300 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.1s ready=4 frames=184 total=223 dropped=30 audio=API unavailable error=0"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=300
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.14s ready=4 frames=185 total=224 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.18s ready=4 frames=186 total=225 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.21s ready=4 frames=187 total=226 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.23s ready=4 frames=187 total=226 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.26s ready=4 frames=188 total=227 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.31s ready=4 frames=189 total=228 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.34s ready=4 frames=190 total=229 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.38s ready=4 frames=191 total=230 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.42s ready=4 frames=192 total=231 dropped=30 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.46s ready=4 frames=193 total=234 dropped=32 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.49s ready=4 frames=194 total=235 dropped=32 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.53s ready=4 frames=195 total=236 dropped=32 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.58s ready=4 frames=196 total=237 dropped=32 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.63s ready=4 frames=197 total=238 dropped=32 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.66s ready=4 frames=198 total=239 dropped=32 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.71s ready=4 frames=199 total=240 dropped=32 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.73s ready=4 frames=199 total=240 dropped=32 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.75s ready=4 frames=200 total=241 dropped=32 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.79s ready=4 frames=201 total=244 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.83s ready=4 frames=202 total=245 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.86s ready=4 frames=203 total=246 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.91s ready=4 frames=204 total=247 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.94s ready=4 frames=205 total=248 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.98s ready=4 frames=206 total=249 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.01s ready=4 frames=207 total=250 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.06s ready=4 frames=208 total=251 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.09s ready=4 frames=209 total=252 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.13s ready=4 frames=210 total=253 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.16s ready=4 frames=211 total=254 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.19s ready=4 frames=212 total=255 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.23s ready=4 frames=213 total=256 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.26s ready=4 frames=214 total=257 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.29s ready=4 frames=215 total=258 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.34s ready=4 frames=216 total=259 dropped=34 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.39s ready=4 frames=217 total=262 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.44s ready=4 frames=218 total=263 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.48s ready=4 frames=219 total=264 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.51s ready=4 frames=220 total=265 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.56s ready=4 frames=221 total=266 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.62s ready=4 frames=222 total=267 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.65s ready=4 frames=223 total=268 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.68s ready=4 frames=224 total=269 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.72s ready=4 frames=225 total=270 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.73s ready=4 frames=225 total=270 dropped=36 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.77s ready=4 frames=226 total=273 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.8s ready=4 frames=227 total=274 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.83s ready=4 frames=228 total=275 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.87s ready=4 frames=229 total=276 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.9s ready=4 frames=230 total=277 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.95s ready=4 frames=231 total=278 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.98s ready=4 frames=232 total=279 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.02s ready=4 frames=233 total=280 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.06s ready=4 frames=234 total=281 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.1s ready=4 frames=235 total=282 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.13s ready=4 frames=236 total=283 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.16s ready=4 frames=237 total=284 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.2s ready=4 frames=238 total=285 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.23s ready=4 frames=238 total=285 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.25s ready=4 frames=239 total=286 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.28s ready=4 frames=240 total=287 dropped=38 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.32s ready=4 frames=241 total=288 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.36s ready=4 frames=242 total=291 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.4s ready=4 frames=243 total=292 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=360 capture_counter=371 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7286 import_max_us=16338 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=360 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.43s ready=4 frames=244 total=293 dropped=40 audio=API unavailable error=0"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=360
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.48s ready=4 frames=245 total=294 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.51s ready=4 frames=246 total=295 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.55s ready=4 frames=247 total=296 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.58s ready=4 frames=248 total=297 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.61s ready=4 frames=249 total=298 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.65s ready=4 frames=250 total=299 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.7s ready=4 frames=251 total=300 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.73s ready=4 frames=251 total=300 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.73s ready=4 frames=252 total=301 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.78s ready=4 frames=253 total=302 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.81s ready=4 frames=254 total=303 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.85s ready=4 frames=255 total=304 dropped=40 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.9s ready=4 frames=256 total=304 dropped=42 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.94s ready=4 frames=257 total=304 dropped=42 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 10.01s ready=4 frames=257 total=304 dropped=42 audio=API unavailable error=0"
+RUNE_CEF_PUMP_STATS calls=3600 avg_pump_us=1336 loading=[false, false] scheduled_callbacks=1939 external_begin_frames=1491 import_total_us=2139649 import_max_us=16338
+RUNE_CEF_PUMP_SCHEDULED count=2000 delay_ms=0
+RUNE_CEF_KEY tab=0 key=Command('r') code=82 shift=false ctrl=true alt=false logo=false
+RUNE_CEF_PUMP_STATS calls=3900 avg_pump_us=1258 loading=[false, false] scheduled_callbacks=2077 external_begin_frames=1615 import_total_us=2186807 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=4200 avg_pump_us=1206 loading=[false, false] scheduled_callbacks=2267 external_begin_frames=1712 import_total_us=2227183 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=4500 avg_pump_us=1152 loading=[false, false] scheduled_callbacks=2418 external_begin_frames=1829 import_total_us=2270040 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=4800 avg_pump_us=1108 loading=[false, false] scheduled_callbacks=2575 external_begin_frames=1946 import_total_us=2314030 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=5100 avg_pump_us=1067 loading=[false, false] scheduled_callbacks=2727 external_begin_frames=2076 import_total_us=2376727 import_max_us=16338
+RUNE_CEF_GPU_IMPORT_OK frame=420 capture_counter=431 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2540 import_max_us=16338 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=420
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=5400 avg_pump_us=1021 loading=[false, false] scheduled_callbacks=2868 external_begin_frames=2198 import_total_us=2397509 import_max_us=16338
+RUNE_CEF_PUMP_SCHEDULED count=3000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=5700 avg_pump_us=983 loading=[false, false] scheduled_callbacks=3001 external_begin_frames=2313 import_total_us=2435287 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=6000 avg_pump_us=950 loading=[false, false] scheduled_callbacks=3140 external_begin_frames=2429 import_total_us=2477822 import_max_us=16338
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media fixture"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=0 frames=0 total=0 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=1 frames=0 total=0 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=1 frames=0 total=1 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=4 frames=0 total=4 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=4 frames=0 total=4 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0s ready=4 frames=1 total=4 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=480 capture_counter=31 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6863 import_max_us=16338 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=480 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=480
+RUNE_CEF_PUMP_STATS calls=6300 avg_pump_us=977 loading=[false, false] scheduled_callbacks=3309 external_begin_frames=2523 import_total_us=2731111 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=6600 avg_pump_us=951 loading=[false, false] scheduled_callbacks=3454 external_begin_frames=2636 import_total_us=2759348 import_max_us=16338
+RUNE_CEF_PUMP_STATS calls=6900 avg_pump_us=931 loading=[false, false] scheduled_callbacks=3595 external_begin_frames=2747 import_total_us=2822956 import_max_us=16338
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_HAND) link=true
+RUNE_CEF_POINTER_CLICK_DOWN tab=0 x=35 y=427 clicks=1
+RUNE_CEF_POINTER_CLICK_UP tab=0 x=35 y=427 clicks=1
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.02s ready=4 frames=2 total=7 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.05s ready=4 frames=2 total=7 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.08s ready=4 frames=3 total=8 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.1s ready=4 frames=3 total=8 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.12s ready=4 frames=4 total=9 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.17s ready=4 frames=5 total=10 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.22s ready=4 frames=6 total=11 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.25s ready=4 frames=7 total=12 dropped=0 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.29s ready=4 frames=8 total=15 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.33s ready=4 frames=9 total=16 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.37s ready=4 frames=10 total=17 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.4s ready=4 frames=11 total=18 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.45s ready=4 frames=12 total=19 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.49s ready=4 frames=13 total=20 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.53s ready=4 frames=14 total=21 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.55s ready=4 frames=14 total=21 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.58s ready=4 frames=15 total=22 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.62s ready=4 frames=16 total=23 dropped=2 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.66s ready=4 frames=17 total=25 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.7s ready=4 frames=18 total=27 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.73s ready=4 frames=19 total=28 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.77s ready=4 frames=20 total=29 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.8s ready=4 frames=21 total=30 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.83s ready=4 frames=22 total=31 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.87s ready=4 frames=23 total=32 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.93s ready=4 frames=24 total=33 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 0.96s ready=4 frames=25 total=34 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=540 capture_counter=91 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=5822 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=540 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.01s ready=4 frames=26 total=35 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PUMP_STATS calls=7200 avg_pump_us=956 loading=[false, false] scheduled_callbacks=3760 external_begin_frames=2853 import_total_us=3040110 import_max_us=20137
+RUNE_COMPOSITOR_FRAME_ENCODED frame=540 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=540
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.04s ready=4 frames=27 total=36 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.05s ready=4 frames=27 total=36 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.08s ready=4 frames=28 total=37 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.11s ready=4 frames=29 total=38 dropped=4 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.16s ready=4 frames=30 total=40 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.2s ready=4 frames=31 total=42 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.25s ready=4 frames=32 total=43 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.29s ready=4 frames=33 total=44 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.32s ready=4 frames=34 total=45 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.36s ready=4 frames=35 total=46 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.4s ready=4 frames=36 total=47 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.44s ready=4 frames=37 total=48 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.48s ready=4 frames=38 total=49 dropped=6 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.52s ready=4 frames=39 total=52 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.54s ready=4 frames=39 total=52 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.57s ready=4 frames=40 total=53 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.61s ready=4 frames=41 total=54 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.64s ready=4 frames=42 total=55 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.68s ready=4 frames=43 total=56 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.73s ready=4 frames=44 total=57 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.77s ready=4 frames=45 total=58 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.81s ready=4 frames=46 total=59 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.85s ready=4 frames=47 total=60 dropped=8 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.94s ready=4 frames=48 total=64 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 1.99s ready=4 frames=49 total=65 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.02s ready=4 frames=50 total=66 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.04s ready=4 frames=50 total=66 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.07s ready=4 frames=51 total=67 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.11s ready=4 frames=52 total=68 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.14s ready=4 frames=53 total=69 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.18s ready=4 frames=54 total=70 dropped=10 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.22s ready=4 frames=55 total=72 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.26s ready=4 frames=56 total=74 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.29s ready=4 frames=57 total=75 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.33s ready=4 frames=58 total=76 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.37s ready=4 frames=59 total=77 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.4s ready=4 frames=60 total=78 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.44s ready=4 frames=61 total=79 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.47s ready=4 frames=62 total=80 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.52s ready=4 frames=63 total=81 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.54s ready=4 frames=63 total=81 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.56s ready=4 frames=64 total=82 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.6s ready=4 frames=65 total=83 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.64s ready=4 frames=66 total=84 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.67s ready=4 frames=67 total=85 dropped=12 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.72s ready=4 frames=68 total=88 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.75s ready=4 frames=69 total=89 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.79s ready=4 frames=70 total=90 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.82s ready=4 frames=71 total=91 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.87s ready=4 frames=72 total=92 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.91s ready=4 frames=73 total=93 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.95s ready=4 frames=74 total=94 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 2.99s ready=4 frames=75 total=95 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.03s ready=4 frames=76 total=96 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.04s ready=4 frames=76 total=96 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.07s ready=4 frames=77 total=97 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.1s ready=4 frames=78 total=98 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.14s ready=4 frames=79 total=99 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.17s ready=4 frames=80 total=100 dropped=14 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.22s ready=4 frames=81 total=102 dropped=15 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.25s ready=4 frames=82 total=103 dropped=15 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.28s ready=4 frames=83 total=104 dropped=15 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.32s ready=4 frames=84 total=105 dropped=15 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=600 capture_counter=151 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=3064 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=600 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.35s ready=4 frames=85 total=106 dropped=15 audio=API unavailable error=0"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=600
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.39s ready=4 frames=86 total=107 dropped=15 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.42s ready=4 frames=87 total=108 dropped=15 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.47s ready=4 frames=88 total=109 dropped=15 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.52s ready=4 frames=89 total=110 dropped=15 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.53s ready=4 frames=89 total=110 dropped=15 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.56s ready=4 frames=90 total=113 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.59s ready=4 frames=91 total=114 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.62s ready=4 frames=92 total=115 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.67s ready=4 frames=93 total=116 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.7s ready=4 frames=94 total=117 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.75s ready=4 frames=95 total=118 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.78s ready=4 frames=96 total=119 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.82s ready=4 frames=97 total=120 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.85s ready=4 frames=98 total=121 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.92s ready=4 frames=99 total=122 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.95s ready=4 frames=100 total=123 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 3.98s ready=4 frames=101 total=124 dropped=17 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.02s ready=4 frames=102 total=127 dropped=19 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.04s ready=4 frames=102 total=127 dropped=19 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.07s ready=4 frames=103 total=128 dropped=19 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.12s ready=4 frames=104 total=129 dropped=19 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.17s ready=4 frames=105 total=130 dropped=19 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.21s ready=4 frames=106 total=131 dropped=19 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.24s ready=4 frames=107 total=132 dropped=19 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.28s ready=4 frames=108 total=135 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.32s ready=4 frames=109 total=136 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.36s ready=4 frames=110 total=137 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.4s ready=4 frames=111 total=138 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.43s ready=4 frames=112 total=139 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.47s ready=4 frames=113 total=140 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.5s ready=4 frames=114 total=141 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.53s ready=4 frames=114 total=141 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.55s ready=4 frames=115 total=142 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.58s ready=4 frames=116 total=143 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.62s ready=4 frames=117 total=144 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.65s ready=4 frames=118 total=145 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PUMP_STATS calls=7500 avg_pump_us=1055 loading=[false, false] scheduled_callbacks=3992 external_begin_frames=2946 import_total_us=3478341 import_max_us=20137
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.68s ready=4 frames=119 total=146 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.72s ready=4 frames=120 total=147 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PUMP_SCHEDULED count=4000 delay_ms=0
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.75s ready=4 frames=121 total=148 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.79s ready=4 frames=122 total=149 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.82s ready=4 frames=123 total=150 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.85s ready=4 frames=124 total=151 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.89s ready=4 frames=125 total=152 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.92s ready=4 frames=126 total=153 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 4.96s ready=4 frames=127 total=154 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.01s ready=4 frames=128 total=155 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.03s ready=4 frames=128 total=155 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.04s ready=4 frames=129 total=156 dropped=21 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.09s ready=4 frames=130 total=159 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.12s ready=4 frames=131 total=160 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.17s ready=4 frames=132 total=161 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.2s ready=4 frames=133 total=162 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.24s ready=4 frames=134 total=163 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.29s ready=4 frames=135 total=164 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.32s ready=4 frames=136 total=165 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.37s ready=4 frames=137 total=166 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.4s ready=4 frames=138 total=167 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.44s ready=4 frames=139 total=168 dropped=23 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.49s ready=4 frames=140 total=171 dropped=25 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.53s ready=4 frames=141 total=172 dropped=25 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.54s ready=4 frames=141 total=172 dropped=25 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.58s ready=4 frames=142 total=173 dropped=25 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.63s ready=4 frames=143 total=174 dropped=25 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.66s ready=4 frames=144 total=175 dropped=25 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=660 capture_counter=211 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=5771 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=660 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.73s ready=4 frames=145 total=178 dropped=27 audio=API unavailable error=0"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=660
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.76s ready=4 frames=146 total=179 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.8s ready=4 frames=147 total=180 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.83s ready=4 frames=148 total=181 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.88s ready=4 frames=149 total=182 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.91s ready=4 frames=150 total=183 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.94s ready=4 frames=151 total=184 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 5.98s ready=4 frames=152 total=185 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.01s ready=4 frames=153 total=186 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.04s ready=4 frames=153 total=186 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.05s ready=4 frames=154 total=187 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.09s ready=4 frames=155 total=188 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.13s ready=4 frames=156 total=189 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.16s ready=4 frames=157 total=190 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.19s ready=4 frames=158 total=191 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.23s ready=4 frames=159 total=192 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.26s ready=4 frames=160 total=193 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.32s ready=4 frames=161 total=194 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.35s ready=4 frames=162 total=195 dropped=27 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.39s ready=4 frames=163 total=198 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.43s ready=4 frames=164 total=199 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.46s ready=4 frames=165 total=200 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.49s ready=4 frames=166 total=201 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.53s ready=4 frames=167 total=202 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.54s ready=4 frames=167 total=202 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.58s ready=4 frames=168 total=203 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.61s ready=4 frames=169 total=204 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.65s ready=4 frames=170 total=205 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.69s ready=4 frames=171 total=206 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.74s ready=4 frames=172 total=207 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.78s ready=4 frames=173 total=208 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.81s ready=4 frames=174 total=209 dropped=29 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.86s ready=4 frames=175 total=212 dropped=31 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.91s ready=4 frames=176 total=213 dropped=31 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.94s ready=4 frames=177 total=214 dropped=31 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 6.98s ready=4 frames=178 total=215 dropped=31 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.01s ready=4 frames=179 total=216 dropped=31 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.04s ready=4 frames=179 total=216 dropped=31 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.05s ready=4 frames=180 total=217 dropped=31 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.12s ready=4 frames=181 total=218 dropped=31 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.16s ready=4 frames=182 total=221 dropped=33 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.21s ready=4 frames=183 total=222 dropped=33 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.26s ready=4 frames=184 total=223 dropped=33 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.3s ready=4 frames=185 total=224 dropped=33 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.33s ready=4 frames=186 total=225 dropped=33 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.36s ready=4 frames=187 total=226 dropped=33 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.42s ready=4 frames=188 total=227 dropped=33 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.45s ready=4 frames=189 total=228 dropped=33 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.48s ready=4 frames=190 total=229 dropped=33 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.53s ready=4 frames=191 total=232 dropped=35 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.54s ready=4 frames=191 total=232 dropped=35 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.58s ready=4 frames=192 total=233 dropped=35 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.61s ready=4 frames=193 total=234 dropped=35 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.66s ready=4 frames=194 total=235 dropped=35 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.69s ready=4 frames=195 total=236 dropped=35 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.73s ready=4 frames=196 total=237 dropped=35 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.78s ready=4 frames=197 total=238 dropped=35 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.81s ready=4 frames=198 total=239 dropped=35 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.86s ready=4 frames=199 total=240 dropped=37 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.93s ready=4 frames=200 total=243 dropped=37 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 7.96s ready=4 frames=201 total=244 dropped=37 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.01s ready=4 frames=202 total=245 dropped=37 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.04s ready=4 frames=202 total=245 dropped=37 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.06s ready=4 frames=203 total=248 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.11s ready=4 frames=204 total=249 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=720 capture_counter=271 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=3028 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=720 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.15s ready=4 frames=205 total=250 dropped=39 audio=API unavailable error=0"
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=720
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.19s ready=4 frames=206 total=251 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.23s ready=4 frames=207 total=252 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.28s ready=4 frames=208 total=253 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.31s ready=4 frames=209 total=254 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.35s ready=4 frames=210 total=255 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.38s ready=4 frames=211 total=256 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.41s ready=4 frames=212 total=257 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.45s ready=4 frames=213 total=258 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.48s ready=4 frames=214 total=259 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.51s ready=4 frames=215 total=260 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.54s ready=4 frames=215 total=260 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.55s ready=4 frames=216 total=261 dropped=39 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.6s ready=4 frames=217 total=264 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.63s ready=4 frames=218 total=265 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.67s ready=4 frames=219 total=266 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.7s ready=4 frames=220 total=267 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.75s ready=4 frames=221 total=268 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.78s ready=4 frames=222 total=269 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.82s ready=4 frames=223 total=270 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.85s ready=4 frames=224 total=271 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.9s ready=4 frames=225 total=272 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.95s ready=4 frames=226 total=273 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 8.99s ready=4 frames=227 total=274 dropped=41 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.02s ready=4 frames=228 total=277 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.04s ready=4 frames=228 total=277 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.07s ready=4 frames=229 total=278 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.1s ready=4 frames=230 total=279 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.13s ready=4 frames=231 total=280 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.17s ready=4 frames=232 total=281 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.2s ready=4 frames=233 total=282 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.23s ready=4 frames=234 total=283 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.27s ready=4 frames=235 total=284 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.3s ready=4 frames=236 total=285 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.35s ready=4 frames=237 total=286 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.38s ready=4 frames=238 total=287 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.42s ready=4 frames=239 total=288 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.45s ready=4 frames=240 total=289 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.48s ready=4 frames=241 total=290 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PUMP_STATS calls=7800 avg_pump_us=1212 loading=[false, false] scheduled_callbacks=4268 external_begin_frames=3070 import_total_us=4158490 import_max_us=20137
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.52s ready=4 frames=242 total=291 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.54s ready=4 frames=242 total=291 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.55s ready=4 frames=243 total=292 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.58s ready=4 frames=244 total=293 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.62s ready=4 frames=245 total=294 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.65s ready=4 frames=246 total=295 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.68s ready=4 frames=247 total=296 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.72s ready=4 frames=248 total=297 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.75s ready=4 frames=249 total=298 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.78s ready=4 frames=250 total=299 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.82s ready=4 frames=251 total=300 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.87s ready=4 frames=252 total=300 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.9s ready=4 frames=253 total=300 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.93s ready=4 frames=254 total=300 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 9.97s ready=4 frames=255 total=300 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media 10.01s ready=4 frames=255 total=300 dropped=43 audio=API unavailable error=0"
+RUNE_CEF_GPU_IMPORT_OK frame=780 capture_counter=331 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7682 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=780
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=8100 avg_pump_us=1204 loading=[false, false] scheduled_callbacks=4431 external_begin_frames=3196 import_total_us=4299935 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=8400 avg_pump_us=1176 loading=[false, false] scheduled_callbacks=4566 external_begin_frames=3315 import_total_us=4346782 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=8700 avg_pump_us=1145 loading=[false, false] scheduled_callbacks=4698 external_begin_frames=3436 import_total_us=4393362 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=9000 avg_pump_us=1117 loading=[false, false] scheduled_callbacks=4836 external_begin_frames=3562 import_total_us=4444589 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=9300 avg_pump_us=1093 loading=[false, false] scheduled_callbacks=4976 external_begin_frames=3690 import_total_us=4500799 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=5000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=9600 avg_pump_us=1070 loading=[false, false] scheduled_callbacks=5109 external_begin_frames=3811 import_total_us=4566236 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=9900 avg_pump_us=1046 loading=[false, false] scheduled_callbacks=5237 external_begin_frames=3932 import_total_us=4612526 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=840 capture_counter=391 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6707 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=840
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=10200 avg_pump_us=1024 loading=[false, false] scheduled_callbacks=5375 external_begin_frames=4062 import_total_us=4662436 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=10500 avg_pump_us=1004 loading=[false, false] scheduled_callbacks=5511 external_begin_frames=4183 import_total_us=4717826 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=10800 avg_pump_us=985 loading=[false, false] scheduled_callbacks=5633 external_begin_frames=4300 import_total_us=4776681 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=11100 avg_pump_us=966 loading=[false, false] scheduled_callbacks=5768 external_begin_frames=4427 import_total_us=4825956 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=11400 avg_pump_us=948 loading=[false, false] scheduled_callbacks=5900 external_begin_frames=4551 import_total_us=4863379 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=6000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=11700 avg_pump_us=930 loading=[false, false] scheduled_callbacks=6029 external_begin_frames=4670 import_total_us=4899473 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=12000 avg_pump_us=914 loading=[false, false] scheduled_callbacks=6168 external_begin_frames=4800 import_total_us=4945865 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=900 capture_counter=451 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7685 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=900
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=12300 avg_pump_us=899 loading=[false, false] scheduled_callbacks=6294 external_begin_frames=4917 import_total_us=4995555 import_max_us=20137
+[1571343:1571343:1204/002131.320036:ERROR:services/on_device_model/ml/gpu_blocklist.cc:120] Unable to get gpu adapter
+[1563897:1563897:1204/002131.323594:ERROR:services/on_device_model/public/cpp/service_client.cc:37] Unexpected on_device_model service disconnect; reason: 1, description: Error loading backend.
+RUNE_CEF_PUMP_STATS calls=12600 avg_pump_us=889 loading=[false, false] scheduled_callbacks=6434 external_begin_frames=5047 import_total_us=5065467 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=12900 avg_pump_us=872 loading=[false, false] scheduled_callbacks=6562 external_begin_frames=5164 import_total_us=5086257 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=13200 avg_pump_us=859 loading=[false, false] scheduled_callbacks=6700 external_begin_frames=5291 import_total_us=5131548 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=13500 avg_pump_us=848 loading=[false, false] scheduled_callbacks=6837 external_begin_frames=5417 import_total_us=5191044 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=13800 avg_pump_us=837 loading=[false, false] scheduled_callbacks=6974 external_begin_frames=5549 import_total_us=5248285 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=7000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=14100 avg_pump_us=825 loading=[false, false] scheduled_callbacks=7098 external_begin_frames=5667 import_total_us=5292804 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=960 capture_counter=511 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2327 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=960
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=14400 avg_pump_us=813 loading=[false, false] scheduled_callbacks=7241 external_begin_frames=5796 import_total_us=5321142 import_max_us=20137
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_POINTER) link=false
+RUNE_CEF_PUMP_STATS calls=14700 avg_pump_us=803 loading=[false, false] scheduled_callbacks=7373 external_begin_frames=5922 import_total_us=5358510 import_max_us=20137
+RUNE_CEF_POINTER_CLICK_DOWN tab=0 x=285 y=427 clicks=1
+RUNE_CEF_POINTER_CLICK_UP tab=0 x=285 y=427 clicks=1
+RUNE_CEF_KEY tab=0 key=Command('a') code=65 shift=false ctrl=true alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=707
+RUNE_CEF_KEY tab=0 key=Text("h") code=72 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("t") code=84 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("t") code=84 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("p") code=80 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("s") code=83 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text(":") code=58 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("/") code=47 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("/") code=47 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("w") code=87 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("w") code=87 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("w") code=87 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text(".") code=46 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("w") code=87 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("i") code=73 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("k") code=75 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("i") code=73 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("p") code=80 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("e") code=69 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("d") code=68 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("i") code=73 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("a") code=65 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text(".") code=46 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("o") code=79 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("r") code=82 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("g") code=71 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Enter code=13 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_PUMP_STATS calls=15000 avg_pump_us=798 loading=[false, false] scheduled_callbacks=7513 external_begin_frames=6045 import_total_us=5465332 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=15300 avg_pump_us=789 loading=[false, false] scheduled_callbacks=7647 external_begin_frames=6173 import_total_us=5517390 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=15600 avg_pump_us=782 loading=[false, false] scheduled_callbacks=7762 external_begin_frames=6283 import_total_us=5568490 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=15900 avg_pump_us=774 loading=[false, false] scheduled_callbacks=7899 external_begin_frames=6411 import_total_us=5642732 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1020 capture_counter=571 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6439 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1020
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_SCHEDULED count=8000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=16200 avg_pump_us=766 loading=[false, false] scheduled_callbacks=8032 external_begin_frames=6537 import_total_us=5701481 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=16500 avg_pump_us=760 loading=[false, false] scheduled_callbacks=8159 external_begin_frames=6655 import_total_us=5758186 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=16800 avg_pump_us=753 loading=[false, false] scheduled_callbacks=8293 external_begin_frames=6781 import_total_us=5821100 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=17100 avg_pump_us=746 loading=[false, false] scheduled_callbacks=8434 external_begin_frames=6922 import_total_us=5883372 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=17400 avg_pump_us=741 loading=[false, false] scheduled_callbacks=8585 external_begin_frames=7066 import_total_us=5949933 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1080 capture_counter=631 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=10749 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1080
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=17700 avg_pump_us=736 loading=[false, false] scheduled_callbacks=8730 external_begin_frames=7213 import_total_us=6045269 import_max_us=20137
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=18000 avg_pump_us=732 loading=[false, false] scheduled_callbacks=8875 external_begin_frames=7359 import_total_us=6134727 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=9000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=18300 avg_pump_us=729 loading=[false, false] scheduled_callbacks=9022 external_begin_frames=7506 import_total_us=6212433 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=18600 avg_pump_us=723 loading=[false, false] scheduled_callbacks=9170 external_begin_frames=7649 import_total_us=6275948 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=18900 avg_pump_us=718 loading=[false, false] scheduled_callbacks=9314 external_begin_frames=7796 import_total_us=6364443 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=19200 avg_pump_us=715 loading=[false, false] scheduled_callbacks=9463 external_begin_frames=7943 import_total_us=6455798 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1140 capture_counter=691 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6115 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1140
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1140 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=19500 avg_pump_us=709 loading=[false, false] scheduled_callbacks=9611 external_begin_frames=8083 import_total_us=6525809 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=19800 avg_pump_us=706 loading=[false, false] scheduled_callbacks=9753 external_begin_frames=8223 import_total_us=6597857 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=20100 avg_pump_us=703 loading=[false, false] scheduled_callbacks=9901 external_begin_frames=8368 import_total_us=6681320 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=10000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=20400 avg_pump_us=698 loading=[false, false] scheduled_callbacks=10026 external_begin_frames=8488 import_total_us=6741174 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=20700 avg_pump_us=692 loading=[false, false] scheduled_callbacks=10162 external_begin_frames=8614 import_total_us=6793915 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=21000 avg_pump_us=687 loading=[false, false] scheduled_callbacks=10293 external_begin_frames=8739 import_total_us=6836195 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1200 capture_counter=751 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6648 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1200
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1200 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=21300 avg_pump_us=681 loading=[false, false] scheduled_callbacks=10424 external_begin_frames=8862 import_total_us=6888184 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=21600 avg_pump_us=676 loading=[false, false] scheduled_callbacks=10552 external_begin_frames=8982 import_total_us=6950542 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=21900 avg_pump_us=671 loading=[false, false] scheduled_callbacks=10682 external_begin_frames=9105 import_total_us=6989177 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=22200 avg_pump_us=666 loading=[false, false] scheduled_callbacks=10825 external_begin_frames=9237 import_total_us=7036311 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=22500 avg_pump_us=662 loading=[false, false] scheduled_callbacks=10958 external_begin_frames=9362 import_total_us=7110156 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=11000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=22800 avg_pump_us=657 loading=[false, false] scheduled_callbacks=11084 external_begin_frames=9481 import_total_us=7157221 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=23100 avg_pump_us=652 loading=[false, false] scheduled_callbacks=11225 external_begin_frames=9613 import_total_us=7187256 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1260 capture_counter=811 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2177 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1260
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1260 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=23400 avg_pump_us=648 loading=[false, false] scheduled_callbacks=11373 external_begin_frames=9752 import_total_us=7257419 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=23700 avg_pump_us=646 loading=[false, false] scheduled_callbacks=11512 external_begin_frames=9881 import_total_us=7332204 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=24000 avg_pump_us=642 loading=[false, false] scheduled_callbacks=11648 external_begin_frames=10011 import_total_us=7384430 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=24300 avg_pump_us=637 loading=[false, false] scheduled_callbacks=11776 external_begin_frames=10131 import_total_us=7418154 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=24600 avg_pump_us=632 loading=[false, false] scheduled_callbacks=11908 external_begin_frames=10254 import_total_us=7448229 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=12000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=24900 avg_pump_us=629 loading=[false, false] scheduled_callbacks=12045 external_begin_frames=10383 import_total_us=7491296 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1320 capture_counter=871 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2481 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1320
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1320 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=25200 avg_pump_us=625 loading=[false, false] scheduled_callbacks=12172 external_begin_frames=10504 import_total_us=7554482 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=25500 avg_pump_us=622 loading=[false, false] scheduled_callbacks=12297 external_begin_frames=10623 import_total_us=7622168 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=25800 avg_pump_us=618 loading=[false, false] scheduled_callbacks=12418 external_begin_frames=10736 import_total_us=7663765 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=26100 avg_pump_us=615 loading=[false, false] scheduled_callbacks=12550 external_begin_frames=10862 import_total_us=7719791 import_max_us=20137
+RUNE_CEF_VIEWPORT_RESIZE width=2528 height=1282 input_scale=1.000 physical=2544x1386
+RUNE_CEF_PUMP_STATS calls=26400 avg_pump_us=611 loading=[false, false] scheduled_callbacks=12684 external_begin_frames=10982 import_total_us=7764088 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=26700 avg_pump_us=608 loading=[false, false] scheduled_callbacks=12820 external_begin_frames=11108 import_total_us=7824906 import_max_us=20137
+RUNE_CEF_VIEWPORT_RESIZE width=1251 height=1282 input_scale=1.000 physical=1267x1386
+RUNE_CEF_PUMP_STATS calls=27000 avg_pump_us=606 loading=[false, false] scheduled_callbacks=12951 external_begin_frames=11227 import_total_us=7890982 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=13000 delay_ms=0
+RUNE_CEF_GPU_IMPORT_OK frame=1380 capture_counter=933 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7463 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1380
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1380 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=27300 avg_pump_us=604 loading=[false, false] scheduled_callbacks=13094 external_begin_frames=11361 import_total_us=7954574 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=27600 avg_pump_us=600 loading=[false, false] scheduled_callbacks=13219 external_begin_frames=11481 import_total_us=7979430 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=27900 avg_pump_us=598 loading=[false, false] scheduled_callbacks=13349 external_begin_frames=11603 import_total_us=8039961 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=28200 avg_pump_us=595 loading=[false, false] scheduled_callbacks=13485 external_begin_frames=11730 import_total_us=8096196 import_max_us=20137
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check"
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia"
+RUNE_CEF_PUMP_STATS calls=28500 avg_pump_us=596 loading=[true, false] scheduled_callbacks=13634 external_begin_frames=11865 import_total_us=8165050 import_max_us=20137
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia"
+RUNE_CEF_PUMP_STATS calls=28800 avg_pump_us=596 loading=[false, false] scheduled_callbacks=13795 external_begin_frames=12014 import_total_us=8229957 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=29100 avg_pump_us=594 loading=[false, false] scheduled_callbacks=13937 external_begin_frames=12153 import_total_us=8285936 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1440 capture_counter=20 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6406 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1440
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1440 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_SCHEDULED count=14000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=29400 avg_pump_us=591 loading=[false, false] scheduled_callbacks=14086 external_begin_frames=12299 import_total_us=8346659 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=29700 avg_pump_us=590 loading=[false, false] scheduled_callbacks=14231 external_begin_frames=12443 import_total_us=8419753 import_max_us=20137
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_HAND) link=true
+RUNE_CEF_POINTER_CLICK_DOWN tab=0 x=465 y=151 clicks=1
+RUNE_CEF_POINTER_CLICK_UP tab=0 x=465 y=151 clicks=1
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia, the free encyclopedia"
+RUNE_CEF_PUMP_STATS calls=30000 avg_pump_us=594 loading=[true, false] scheduled_callbacks=14398 external_begin_frames=12575 import_total_us=8537597 import_max_us=20137
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia, the free encyclopedia"
+RUNE_CEF_GPU_IMPORT_OK frame=1500 capture_counter=29 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=3184 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1500 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1500 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1500
+RUNE_CEF_PUMP_STATS calls=30300 avg_pump_us=605 loading=[false, false] scheduled_callbacks=14527 external_begin_frames=12666 import_total_us=8910002 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1560 capture_counter=89 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2249 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1560 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1560 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1560
+RUNE_CEF_PUMP_STATS calls=30600 avg_pump_us=614 loading=[false, false] scheduled_callbacks=14630 external_begin_frames=12760 import_total_us=9258088 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1620 capture_counter=149 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6285 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1620 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1620
+RUNE_CEF_PUMP_STATS calls=30900 avg_pump_us=624 loading=[false, false] scheduled_callbacks=14745 external_begin_frames=12864 import_total_us=9679601 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1680 capture_counter=209 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6805 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1680 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1680
+RUNE_CEF_GPU_IMPORT_OK frame=1740 capture_counter=269 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6263 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1740 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1740
+RUNE_CEF_PUMP_STATS calls=31200 avg_pump_us=639 loading=[false, false] scheduled_callbacks=14872 external_begin_frames=12981 import_total_us=10268285 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1800 capture_counter=329 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6546 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1800 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1800
+RUNE_CEF_PUMP_SCHEDULED count=15000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=31500 avg_pump_us=651 loading=[false, false] scheduled_callbacks=15007 external_begin_frames=13104 import_total_us=10759012 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1860 capture_counter=389 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2372 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1860 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1860 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1860
+RUNE_CEF_GPU_IMPORT_OK frame=1920 capture_counter=449 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6133 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1920 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1920
+RUNE_CEF_PUMP_STATS calls=31800 avg_pump_us=657 loading=[false, false] scheduled_callbacks=15135 external_begin_frames=13194 import_total_us=11032957 import_max_us=20137
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia"
+RUNE_CEF_PUMP_STATS calls=32100 avg_pump_us=656 loading=[false, false] scheduled_callbacks=15278 external_begin_frames=13331 import_total_us=11101079 import_max_us=20137
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia, the free encyclopedia"
+RUNE_CEF_PUMP_STATS calls=32400 avg_pump_us=662 loading=[false, false] scheduled_callbacks=15408 external_begin_frames=13452 import_total_us=11424929 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=1980 capture_counter=509 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7797 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1980 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1980
+RUNE_CEF_GPU_IMPORT_OK frame=2040 capture_counter=569 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7766 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2040 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2040
+RUNE_CEF_PUMP_STATS calls=32700 avg_pump_us=679 loading=[true, false] scheduled_callbacks=15552 external_begin_frames=13573 import_total_us=12047405 import_max_us=20137
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia, the free encyclopedia"
+RUNE_CEF_GPU_IMPORT_OK frame=2100 capture_counter=30 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6180 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2100 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2100
+RUNE_CEF_PUMP_STATS calls=33000 avg_pump_us=692 loading=[false, false] scheduled_callbacks=15711 external_begin_frames=13699 import_total_us=12500501 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2160 capture_counter=90 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7459 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2160 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2160
+RUNE_CEF_GPU_IMPORT_OK frame=2220 capture_counter=150 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6365 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2220 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2220 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2220
+RUNE_CEF_PUMP_STATS calls=33300 avg_pump_us=702 loading=[false, false] scheduled_callbacks=15853 external_begin_frames=13806 import_total_us=12968468 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2280 capture_counter=210 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6487 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2280 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2280 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2280
+RUNE_CEF_PUMP_SCHEDULED count=16000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=33600 avg_pump_us=720 loading=[false, false] scheduled_callbacks=16001 external_begin_frames=13955 import_total_us=13691284 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2340 capture_counter=270 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6720 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2340 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2340 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2340
+RUNE_CEF_GPU_IMPORT_OK frame=2400 capture_counter=330 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7446 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2400 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2400 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2400
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check"
+RUNE_CEF_PAGE_TITLE tab=0 title="Google Search"
+RUNE_CEF_PAGE_TITLE tab=0 title="vyom browser search test - Google Search"
+RUNE_CEF_PUMP_STATS calls=33900 avg_pump_us=741 loading=[true, false] scheduled_callbacks=16156 external_begin_frames=14105 import_total_us=14329805 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2460 capture_counter=31 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6731 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2460 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2460 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2460
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2460 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2460 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2460 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2460 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PAGE_TITLE tab=0 title="vyom browser search test - Google Search"
+RUNE_CEF_PAGE_TITLE tab=0 title="vyom browser search test - Google Search"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check"
+RUNE_CEF_PAGE_TITLE tab=0 title="vyom browser search test - Google Search"
+RUNE_CEF_PAGE_TITLE tab=0 title="vyom browser search test - Google Search"
+RUNE_CEF_PUMP_STATS calls=34200 avg_pump_us=759 loading=[false, false] scheduled_callbacks=16391 external_begin_frames=14266 import_total_us=14805077 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=34500 avg_pump_us=756 loading=[false, false] scheduled_callbacks=16548 external_begin_frames=14410 import_total_us=14805077 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=34800 avg_pump_us=751 loading=[false, false] scheduled_callbacks=16694 external_begin_frames=14553 import_total_us=14805077 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=35100 avg_pump_us=746 loading=[false, false] scheduled_callbacks=16834 external_begin_frames=14693 import_total_us=14805077 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=35400 avg_pump_us=741 loading=[false, false] scheduled_callbacks=16971 external_begin_frames=14833 import_total_us=14805077 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=17000 delay_ms=0
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_IBEAM) link=false
+RUNE_CEF_POINTER_CLICK_DOWN tab=0 x=567 y=51 clicks=1
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_POINTER_CLICK_UP tab=0 x=567 y=51 clicks=1
+RUNE_CEF_PUMP_STATS calls=35700 avg_pump_us=737 loading=[false, false] scheduled_callbacks=17112 external_begin_frames=14966 import_total_us=14818922 import_max_us=20137
+RUNE_CEF_KEY tab=0 key=Command('a') code=65 shift=false ctrl=true alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=24
+RUNE_CEF_KEY tab=0 key=Text("W") code=87 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("i") code=73 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("k") code=75 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("i") code=73 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("p") code=80 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_KEY tab=0 key=Text("e") code=69 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("d") code=68 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("i") code=73 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("a") code=65 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text(" ") code=32 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("b") code=66 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("r") code=82 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_KEY tab=0 key=Text("o") code=79 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("w") code=87 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("s") code=83 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("e") code=69 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("r") code=82 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text(" ") code=32 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("i") code=73 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("n") code=78 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("p") code=80 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("u") code=85 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_KEY tab=0 key=Text("t") code=84 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text(" ") code=32 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("c") code=67 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("h") code=72 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("e") code=69 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("c") code=67 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=0 key=Text("k") code=75 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_KEY tab=0 key=Enter code=13 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia browser input check - Google Search"
+RUNE_CEF_GPU_IMPORT_OK frame=2520 capture_counter=18 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=11207 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia browser input check - Google Search"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check"
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia browser input check - Google Search"
+RUNE_CEF_PUMP_STATS calls=36000 avg_pump_us=749 loading=[false, false] scheduled_callbacks=17324 external_begin_frames=15071 import_total_us=15147311 import_max_us=20137
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia browser input check - Google Search"
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia browser input check - Google Search"
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia browser input check - Google Search"
+RUNE_CEF_PAGE_TITLE tab=0 title="Wikipedia browser input check - Google Search"
+RUNE_CEF_PUMP_STATS calls=36300 avg_pump_us=749 loading=[false, false] scheduled_callbacks=17507 external_begin_frames=15173 import_total_us=15149673 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=36600 avg_pump_us=744 loading=[false, false] scheduled_callbacks=17646 external_begin_frames=15304 import_total_us=15149673 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=36900 avg_pump_us=739 loading=[false, false] scheduled_callbacks=17787 external_begin_frames=15438 import_total_us=15149673 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=37200 avg_pump_us=735 loading=[false, false] scheduled_callbacks=17925 external_begin_frames=15575 import_total_us=15149673 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=18000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=37500 avg_pump_us=731 loading=[false, false] scheduled_callbacks=18065 external_begin_frames=15715 import_total_us=15149673 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=37800 avg_pump_us=727 loading=[false, false] scheduled_callbacks=18208 external_begin_frames=15860 import_total_us=15165461 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=38100 avg_pump_us=723 loading=[false, false] scheduled_callbacks=18337 external_begin_frames=15993 import_total_us=15165461 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=38400 avg_pump_us=719 loading=[false, false] scheduled_callbacks=18463 external_begin_frames=16130 import_total_us=15165461 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=38700 avg_pump_us=714 loading=[false, false] scheduled_callbacks=18599 external_begin_frames=16266 import_total_us=15165461 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=39000 avg_pump_us=711 loading=[false, false] scheduled_callbacks=18747 external_begin_frames=16410 import_total_us=15165461 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=39300 avg_pump_us=707 loading=[false, false] scheduled_callbacks=18896 external_begin_frames=16559 import_total_us=15165461 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=19000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=39600 avg_pump_us=703 loading=[false, false] scheduled_callbacks=19044 external_begin_frames=16706 import_total_us=15165461 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=39900 avg_pump_us=699 loading=[false, false] scheduled_callbacks=19190 external_begin_frames=16851 import_total_us=15165461 import_max_us=20137
+RUNE_CEF_CURSOR tab=1 type=CursorType(CT_IBEAM) link=false
+RUNE_CEF_PUMP_STATS calls=40200 avg_pump_us=695 loading=[false, false] scheduled_callbacks=19326 external_begin_frames=16992 import_total_us=15173128 import_max_us=20137
+RUNE_CEF_POINTER_CLICK_DOWN tab=1 x=213 y=30 clicks=1
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_POINTER_CLICK_UP tab=1 x=213 y=30 clicks=1
+RUNE_CEF_KEY tab=1 key=Text("T") code=84 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_KEY tab=1 key=Text("A") code=65 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("B") code=66 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("2") code=50 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("K") code=75 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_KEY tab=1 key=Text("E") code=69 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("Y") code=89 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("C") code=67 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("H") code=72 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("E") code=69 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("C") code=67 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("K") code=75 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("2") code=50 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("0") code=48 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("2") code=50 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("6") code=54 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+Hash Manager Error : 1
+RUNE_CEF_PUMP_STATS calls=40500 avg_pump_us=694 loading=[false, false] scheduled_callbacks=19450 external_begin_frames=17111 import_total_us=15240840 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=40800 avg_pump_us=691 loading=[false, false] scheduled_callbacks=19584 external_begin_frames=17242 import_total_us=15292534 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2580 capture_counter=30 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=5177 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2580
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2580 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=41100 avg_pump_us=689 loading=[false, false] scheduled_callbacks=19727 external_begin_frames=17382 import_total_us=15345748 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=41400 avg_pump_us=686 loading=[false, false] scheduled_callbacks=19870 external_begin_frames=17516 import_total_us=15375653 import_max_us=20137
+RUNE_CEF_POINTER_CLICK_DOWN tab=1 x=213 y=30 clicks=1
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_POINTER_CLICK_UP tab=1 x=213 y=30 clicks=1
+RUNE_CEF_KEY tab=1 key=Command('a') code=65 shift=false ctrl=true alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=16
+RUNE_CEF_KEY tab=1 key=Text("T") code=84 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_KEY tab=1 key=Text("A") code=65 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("B") code=66 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_KEY tab=1 key=Text("2") code=50 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("K") code=75 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("E") code=69 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("Y") code=89 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_KEY tab=1 key=Text("C") code=67 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("H") code=72 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_KEY tab=1 key=Text("E") code=69 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("C") code=67 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_KEY tab=1 key=Text("K") code=75 shift=true ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("2") code=50 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_KEY tab=1 key=Text("0") code=48 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_KEY tab=1 key=Text("2") code=50 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_KEY tab=1 key=Text("6") code=54 shift=false ctrl=false alt=false logo=false
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_PUMP_SCHEDULED count=20000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=41700 avg_pump_us=685 loading=[false, false] scheduled_callbacks=20019 external_begin_frames=17640 import_total_us=15477049 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=42000 avg_pump_us=683 loading=[false, false] scheduled_callbacks=20145 external_begin_frames=17759 import_total_us=15524512 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=42300 avg_pump_us=680 loading=[false, false] scheduled_callbacks=20278 external_begin_frames=17887 import_total_us=15570573 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=42600 avg_pump_us=677 loading=[false, false] scheduled_callbacks=20403 external_begin_frames=18008 import_total_us=15604316 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=42900 avg_pump_us=674 loading=[false, false] scheduled_callbacks=20543 external_begin_frames=18138 import_total_us=15619922 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2640 capture_counter=90 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2576 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2640
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2640 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=43200 avg_pump_us=671 loading=[false, false] scheduled_callbacks=20674 external_begin_frames=18264 import_total_us=15642729 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=43500 avg_pump_us=668 loading=[false, false] scheduled_callbacks=20808 external_begin_frames=18398 import_total_us=15686299 import_max_us=20137
+RUNE_CEF_PAGE_TITLE tab=0 title="vyom browser search test - Google Search"
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_PUMP_STATS calls=43800 avg_pump_us=667 loading=[false, false] scheduled_callbacks=20951 external_begin_frames=18529 import_total_us=15711583 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=21000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=44100 avg_pump_us=664 loading=[false, false] scheduled_callbacks=21081 external_begin_frames=18654 import_total_us=15753057 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=44400 avg_pump_us=661 loading=[false, false] scheduled_callbacks=21209 external_begin_frames=18778 import_total_us=15790015 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=44700 avg_pump_us=659 loading=[false, false] scheduled_callbacks=21335 external_begin_frames=18896 import_total_us=15815477 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=45000 avg_pump_us=656 loading=[false, false] scheduled_callbacks=21469 external_begin_frames=19022 import_total_us=15853508 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=45300 avg_pump_us=654 loading=[false, false] scheduled_callbacks=21595 external_begin_frames=19143 import_total_us=15896436 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2700 capture_counter=119 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6286 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2700
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2700 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=45600 avg_pump_us=652 loading=[false, false] scheduled_callbacks=21729 external_begin_frames=19272 import_total_us=15948344 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=45900 avg_pump_us=649 loading=[false, false] scheduled_callbacks=21870 external_begin_frames=19410 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=22000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=46200 avg_pump_us=645 loading=[false, false] scheduled_callbacks=22009 external_begin_frames=19550 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=46500 avg_pump_us=643 loading=[false, false] scheduled_callbacks=22154 external_begin_frames=19692 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=46800 avg_pump_us=640 loading=[false, false] scheduled_callbacks=22304 external_begin_frames=19842 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=47100 avg_pump_us=637 loading=[false, false] scheduled_callbacks=22446 external_begin_frames=19984 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=47400 avg_pump_us=634 loading=[false, false] scheduled_callbacks=22596 external_begin_frames=20133 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=47700 avg_pump_us=631 loading=[false, false] scheduled_callbacks=22742 external_begin_frames=20275 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=48000 avg_pump_us=628 loading=[false, false] scheduled_callbacks=22891 external_begin_frames=20424 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=23000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=48300 avg_pump_us=626 loading=[false, false] scheduled_callbacks=23029 external_begin_frames=20564 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=48600 avg_pump_us=623 loading=[false, false] scheduled_callbacks=23170 external_begin_frames=20707 import_total_us=15966692 import_max_us=20137
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-audio-check"
+RUNE_CEF_PAGE_TITLE tab=1 title="Example Domain"
+RUNE_CEF_PAGE_TITLE tab=1 title="Example Domain"
+RUNE_CEF_PUMP_STATS calls=48900 avg_pump_us=622 loading=[false, false] scheduled_callbacks=23326 external_begin_frames=20854 import_total_us=15993752 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=49200 avg_pump_us=619 loading=[false, false] scheduled_callbacks=23472 external_begin_frames=20998 import_total_us=15993752 import_max_us=20137
+RUNE_CEF_PAGE_TITLE tab=1 title="httpbin.org/forms/post"
+RUNE_CEF_SELECTION_CHANGED tab=1 bytes=0
+RUNE_CEF_PUMP_STATS calls=49500 avg_pump_us=618 loading=[false, false] scheduled_callbacks=23606 external_begin_frames=21127 import_total_us=16021848 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=49800 avg_pump_us=616 loading=[false, false] scheduled_callbacks=23737 external_begin_frames=21251 import_total_us=16079738 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=50100 avg_pump_us=615 loading=[false, false] scheduled_callbacks=23874 external_begin_frames=21382 import_total_us=16124592 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=24000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=50400 avg_pump_us=613 loading=[false, false] scheduled_callbacks=24007 external_begin_frames=21509 import_total_us=16150204 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=50700 avg_pump_us=611 loading=[false, false] scheduled_callbacks=24141 external_begin_frames=21637 import_total_us=16203148 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=51000 avg_pump_us=610 loading=[false, false] scheduled_callbacks=24275 external_begin_frames=21764 import_total_us=16281194 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2760 capture_counter=158 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=9887 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2760
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=51300 avg_pump_us=608 loading=[false, false] scheduled_callbacks=24409 external_begin_frames=21893 import_total_us=16365337 import_max_us=20137
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2760 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_CURSOR tab=1 type=CursorType(CT_POINTER) link=false
+RUNE_CEF_PUMP_STATS calls=51600 avg_pump_us=607 loading=[false, false] scheduled_callbacks=24546 external_begin_frames=22020 import_total_us=16411406 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=51900 avg_pump_us=605 loading=[false, false] scheduled_callbacks=24676 external_begin_frames=22147 import_total_us=16466858 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=52200 avg_pump_us=604 loading=[false, false] scheduled_callbacks=24808 external_begin_frames=22274 import_total_us=16515391 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=52500 avg_pump_us=602 loading=[false, false] scheduled_callbacks=24938 external_begin_frames=22399 import_total_us=16550522 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=25000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=52800 avg_pump_us=600 loading=[false, false] scheduled_callbacks=25063 external_begin_frames=22518 import_total_us=16580060 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=53100 avg_pump_us=599 loading=[false, false] scheduled_callbacks=25195 external_begin_frames=22644 import_total_us=16623050 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=53400 avg_pump_us=598 loading=[false, false] scheduled_callbacks=25326 external_begin_frames=22771 import_total_us=16702045 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2820 capture_counter=218 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=11389 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2820
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=53700 avg_pump_us=596 loading=[false, false] scheduled_callbacks=25457 external_begin_frames=22897 import_total_us=16755056 import_max_us=20137
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2820 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=54000 avg_pump_us=596 loading=[false, false] scheduled_callbacks=25585 external_begin_frames=23017 import_total_us=16804443 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=54300 avg_pump_us=594 loading=[false, false] scheduled_callbacks=25715 external_begin_frames=23141 import_total_us=16848443 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=54600 avg_pump_us=593 loading=[false, false] scheduled_callbacks=25836 external_begin_frames=23258 import_total_us=16897168 import_max_us=20137
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_POINTER) link=false
+RUNE_CEF_PUMP_STATS calls=54900 avg_pump_us=591 loading=[false, false] scheduled_callbacks=25965 external_begin_frames=23376 import_total_us=16962585 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=26000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=55200 avg_pump_us=590 loading=[false, false] scheduled_callbacks=26097 external_begin_frames=23501 import_total_us=17008957 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=55500 avg_pump_us=589 loading=[false, false] scheduled_callbacks=26230 external_begin_frames=23631 import_total_us=17068142 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=55800 avg_pump_us=587 loading=[false, false] scheduled_callbacks=26364 external_begin_frames=23762 import_total_us=17120792 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2880 capture_counter=156 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=7103 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2880
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2880 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=56100 avg_pump_us=587 loading=[false, false] scheduled_callbacks=26504 external_begin_frames=23894 import_total_us=17175055 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=56400 avg_pump_us=585 loading=[false, false] scheduled_callbacks=26632 external_begin_frames=24016 import_total_us=17198610 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=56700 avg_pump_us=583 loading=[false, false] scheduled_callbacks=26760 external_begin_frames=24140 import_total_us=17250547 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=57000 avg_pump_us=582 loading=[false, false] scheduled_callbacks=26888 external_begin_frames=24266 import_total_us=17316894 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=27000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=57300 avg_pump_us=581 loading=[false, false] scheduled_callbacks=27021 external_begin_frames=24393 import_total_us=17354488 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=57600 avg_pump_us=579 loading=[false, false] scheduled_callbacks=27157 external_begin_frames=24519 import_total_us=17396376 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=57900 avg_pump_us=578 loading=[false, false] scheduled_callbacks=27284 external_begin_frames=24638 import_total_us=17434083 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=58200 avg_pump_us=577 loading=[false, false] scheduled_callbacks=27406 external_begin_frames=24758 import_total_us=17485965 import_max_us=20137
+RUNE_CEF_GPU_IMPORT_OK frame=2940 capture_counter=216 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=4417 import_max_us=20137 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=2940
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=2940 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=58500 avg_pump_us=576 loading=[false, false] scheduled_callbacks=27540 external_begin_frames=24890 import_total_us=17532609 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=58800 avg_pump_us=575 loading=[false, false] scheduled_callbacks=27681 external_begin_frames=25022 import_total_us=17588683 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=59100 avg_pump_us=573 loading=[false, false] scheduled_callbacks=27807 external_begin_frames=25140 import_total_us=17618649 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=59400 avg_pump_us=571 loading=[false, false] scheduled_callbacks=27944 external_begin_frames=25270 import_total_us=17636020 import_max_us=20137
+RUNE_CEF_POINTER_CLICK_DOWN tab=0 x=608 y=359 clicks=1
+RUNE_CEF_SELECTION_CHANGED tab=0 bytes=0
+RUNE_CEF_POINTER_CLICK_UP tab=0 x=608 y=359 clicks=1
+RUNE_CEF_PUMP_SCHEDULED count=28000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=59700 avg_pump_us=569 loading=[false, false] scheduled_callbacks=28087 external_begin_frames=25404 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=60000 avg_pump_us=567 loading=[false, false] scheduled_callbacks=28226 external_begin_frames=25542 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=60300 avg_pump_us=565 loading=[false, false] scheduled_callbacks=28372 external_begin_frames=25688 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=60600 avg_pump_us=563 loading=[false, false] scheduled_callbacks=28520 external_begin_frames=25835 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=60900 avg_pump_us=561 loading=[false, false] scheduled_callbacks=28663 external_begin_frames=25978 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=61200 avg_pump_us=559 loading=[false, false] scheduled_callbacks=28813 external_begin_frames=26128 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=61500 avg_pump_us=557 loading=[false, false] scheduled_callbacks=28961 external_begin_frames=26276 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=29000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=61800 avg_pump_us=556 loading=[false, false] scheduled_callbacks=29107 external_begin_frames=26418 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=62100 avg_pump_us=554 loading=[false, false] scheduled_callbacks=29254 external_begin_frames=26565 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=62400 avg_pump_us=552 loading=[false, false] scheduled_callbacks=29403 external_begin_frames=26714 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=62700 avg_pump_us=550 loading=[false, false] scheduled_callbacks=29551 external_begin_frames=26862 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=63000 avg_pump_us=548 loading=[false, false] scheduled_callbacks=29700 external_begin_frames=27010 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=63300 avg_pump_us=546 loading=[false, false] scheduled_callbacks=29849 external_begin_frames=27159 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=63600 avg_pump_us=544 loading=[false, false] scheduled_callbacks=29995 external_begin_frames=27305 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=30000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=63900 avg_pump_us=543 loading=[false, false] scheduled_callbacks=30143 external_begin_frames=27453 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=64200 avg_pump_us=541 loading=[false, false] scheduled_callbacks=30287 external_begin_frames=27597 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=64500 avg_pump_us=539 loading=[false, false] scheduled_callbacks=30430 external_begin_frames=27740 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=64800 avg_pump_us=537 loading=[false, false] scheduled_callbacks=30578 external_begin_frames=27888 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=65100 avg_pump_us=535 loading=[false, false] scheduled_callbacks=30728 external_begin_frames=28036 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=65400 avg_pump_us=533 loading=[false, false] scheduled_callbacks=30877 external_begin_frames=28185 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=31000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=65700 avg_pump_us=532 loading=[false, false] scheduled_callbacks=31025 external_begin_frames=28331 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=66000 avg_pump_us=530 loading=[false, false] scheduled_callbacks=31173 external_begin_frames=28478 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=66300 avg_pump_us=528 loading=[false, false] scheduled_callbacks=31322 external_begin_frames=28627 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=66600 avg_pump_us=527 loading=[false, false] scheduled_callbacks=31470 external_begin_frames=28775 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=66900 avg_pump_us=525 loading=[false, false] scheduled_callbacks=31613 external_begin_frames=28918 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=67200 avg_pump_us=523 loading=[false, false] scheduled_callbacks=31741 external_begin_frames=29046 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=67500 avg_pump_us=522 loading=[false, false] scheduled_callbacks=31878 external_begin_frames=29183 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=32000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=67800 avg_pump_us=521 loading=[false, false] scheduled_callbacks=32017 external_begin_frames=29322 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=68100 avg_pump_us=519 loading=[false, false] scheduled_callbacks=32151 external_begin_frames=29455 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=68400 avg_pump_us=517 loading=[false, false] scheduled_callbacks=32293 external_begin_frames=29596 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=68700 avg_pump_us=517 loading=[false, false] scheduled_callbacks=32430 external_begin_frames=29731 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=69000 avg_pump_us=515 loading=[false, false] scheduled_callbacks=32572 external_begin_frames=29873 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=69300 avg_pump_us=515 loading=[false, false] scheduled_callbacks=32718 external_begin_frames=30017 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=69600 avg_pump_us=513 loading=[false, false] scheduled_callbacks=32859 external_begin_frames=30158 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_SCHEDULED count=33000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=69900 avg_pump_us=512 loading=[false, false] scheduled_callbacks=33006 external_begin_frames=30305 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=70200 avg_pump_us=510 loading=[false, false] scheduled_callbacks=33155 external_begin_frames=30454 import_total_us=17652167 import_max_us=20137
+RUNE_CEF_PUMP_STATS calls=70500 avg_pump_us=509 loading=[false, false] scheduled_callbacks=33296 external_begin_frames=30595 import_total_us=17652167 import_max_us=20137
