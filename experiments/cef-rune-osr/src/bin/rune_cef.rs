@@ -44,6 +44,7 @@ struct Shared {
     address_focused: AtomicBool,
     web_focused: AtomicBool,
     pointer_down: AtomicBool,
+    wheel_events: AtomicU64,
     link_cursor: AtomicBool,
 }
 
@@ -1077,7 +1078,11 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
                 s.shared.initial_external_frame.store(true, Ordering::Release);
             })
             .on_wheel(|s: &mut State, e, _| {
+                let count = s.shared.wheel_events.fetch_add(1, Ordering::Relaxed) + 1;
                 if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) {
+                    if count <= 20 {
+                        eprintln!("RUNE_CEF_WHEEL_INPUT count={count} tab={} x={:.2} y={:.2} dx={:.2} dy={:.2} precise={} phase={:?}", s.active_tab, e.x, e.y, e.dx, e.dy, e.precise, e.phase);
+                    }
                     host.send_mouse_wheel_event(Some(&MouseEvent { x: e.x as i32, y: e.y as i32, ..Default::default() }), e.dx as i32, e.dy as i32);
                     s.shared.initial_external_frame.store(true, Ordering::Release);
                 }

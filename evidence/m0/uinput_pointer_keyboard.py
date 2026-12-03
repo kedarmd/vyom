@@ -13,6 +13,7 @@ import time
 DEV = "/dev/uinput"
 EV_SYN, EV_KEY, EV_REL = 0, 1, 2
 SYN_REPORT, REL_X, REL_Y, REL_WHEEL, REL_HWHEEL = 0, 0, 1, 8, 6
+REL_HWHEEL_HI_RES, REL_WHEEL_HI_RES = 12, 11
 BTN_LEFT, BTN_RIGHT = 272, 273
 UI_SET_EVBIT, UI_SET_KEYBIT, UI_SET_RELBIT = 0x40045564, 0x40045565, 0x40045566
 UI_DEV_SETUP, UI_DEV_CREATE, UI_DEV_DESTROY = 0x405C5503, 0x5501, 0x5502
@@ -33,7 +34,7 @@ def sync(fd): event(fd, EV_SYN, SYN_REPORT, 0)
 fd = open(DEV, "wb", buffering=0)
 for value in (EV_KEY, EV_REL): fcntl.ioctl(fd, UI_SET_EVBIT, value)
 for value in (BTN_LEFT, BTN_RIGHT, *KEYS.values()): fcntl.ioctl(fd, UI_SET_KEYBIT, value)
-for value in (REL_X, REL_Y, REL_WHEEL, REL_HWHEEL): fcntl.ioctl(fd, UI_SET_RELBIT, value)
+for value in (REL_X, REL_Y, REL_WHEEL, REL_HWHEEL, REL_WHEEL_HI_RES, REL_HWHEEL_HI_RES): fcntl.ioctl(fd, UI_SET_RELBIT, value)
 name = b"Vyom checkpoint input".ljust(80, b"\0")
 fcntl.ioctl(fd, UI_DEV_SETUP, struct.pack("@HHHH80sI", 0x03, 0x1234, 0x5678, 1, name, 0))
 fcntl.ioctl(fd, UI_DEV_CREATE)
@@ -55,6 +56,10 @@ try:
         event(fd, EV_KEY, BTN_LEFT, 0); sync(fd)
     elif command == "scroll":
         event(fd, EV_REL, REL_HWHEEL, int(args[0])); event(fd, EV_REL, REL_WHEEL, int(args[1])); sync(fd)
+    elif command == "scroll-hi-res":
+        if int(args[0]): event(fd, EV_REL, REL_HWHEEL_HI_RES, int(args[0]))
+        if int(args[1]): event(fd, EV_REL, REL_WHEEL_HI_RES, int(args[1]))
+        sync(fd)
     elif command == "chord":
         codes = [KEYS[name.upper()] for name in args]
         for code in codes: event(fd, EV_KEY, code, 1)

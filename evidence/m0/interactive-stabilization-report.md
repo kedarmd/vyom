@@ -21,17 +21,17 @@ Owner results below are the pre-change observations in [the preserved owner reco
 | 2 | Clicking website links | Owner manual PASS | Agent manual PASS: clicked the English link to the article index ([capture](vyom-wikipedia-link-agent-check.png)) |
 | 3 | Back, Forward and Reload | Owner manual PASS | Agent manual PASS ([back](vyom-wikipedia-back-agent-check.png), [forward](vyom-wikipedia-forward-agent-check.png), [reload](vyom-wikipedia-reload-agent-check.png)) |
 | 4 | Address-bar search | Owner manual PASS | Agent manual PASS: Google query navigated with spaces encoded as `%20` ([capture](vyom-address-search-agent-check.png)); query encoding unit test PASS |
-| 5 | Slow and fast touchpad scrolling functionality | Owner manual PASS | Not tested |
+| 5 | Slow and fast touchpad scrolling functionality | Owner manual PASS | Agent manual PARTIAL: Rune-window mouse wheel advanced the long fixture; physical slow/fast touchpad gestures not tested ([runtime](vyom-wheel-input-runtime.log), [offset capture](vyom-wheel-scroll-agent-check.png)) |
 | 6 | Uppercase letters, numbers and special characters | Owner manual PASS | Agent manual PARTIAL: uppercase and digits entered into a web field; special characters not checked ([capture](vyom-tab2-input-agent-check.png)) |
 | 7 | Switching focus between address bar and website fields | Owner manual PASS | Agent manual PASS: typed in a web field, then used the address field to navigate/search |
 | 8 | Different websites in both tabs | Owner manual PASS | Agent manual PASS: Google results in Tab 1 and httpbin form in Tab 2 ([Tab 2](vyom-tab2-agent-check.png)) |
 | 9 | Rapid tab switching | Owner manual PASS | Agent manual PASS ([capture](vyom-tabs-rapid-switch-agent-check.png)) |
-| 10 | Retained scroll positions | Owner manual PASS | Not tested after patch |
+| 10 | Retained scroll positions | Owner manual PASS | Agent manual PASS: the long local fixture remained at 240 px after switching to Tab 2 and back ([Tab 2](vyom-scroll-tab2-agent-check.png), [restored page](vyom-scroll-retained-agent-check.png)) |
 | 11 | Keyboard input reaching the correct tab | Owner manual PASS | Agent manual PASS: exact `TAB2KEYCHECK2026` text entered in Tab 2 while Tab 1 retained its separate page ([Tab 2 input](vyom-tab2-input-agent-check.png), [Tab 1](vyom-tab1-after-tab2-input-agent-check.png)) |
 | 12 | Maximise and restore | Owner manual PASS | Agent manual PASS: live viewport expanded from 1251×1282 to 2528×1282 and restored ([maximise](vyom-window-maximize-agent-check.png), [restore](vyom-window-restore-agent-check.png), [runtime](vyom-media-audio-output-check-runtime.log)) |
 | 13 | Moving between laptop and external monitor | Owner manual PASS | Not tested after patch |
 | 14 | Accurate clicks after resizing | Owner manual PASS | Not tested after patch |
-| 15 | Scrolling smoothness | Owner manual PARTIAL | Not tested: simulated wheel attempt produced no conclusive visible scroll; physical touchpad gesture was not exercised |
+| 15 | Scrolling smoothness | Owner manual PARTIAL | Agent manual PARTIAL: discrete mouse wheel scrolls delivered page movement; smooth touchpad behavior remains untested ([runtime](vyom-wheel-input-runtime.log)) |
 | 16 | Typing into Google's search field | Owner manual PARTIAL | Agent manual PASS: typed and submitted a query in Google’s actual search field ([capture](vyom-google-search-field-agent-check.png)) |
 | 17 | Window resizing | Owner manual PARTIAL | Agent manual PASS for live compositor maximise/restore viewport resize; arbitrary edge-drag resize not separately tested ([runtime](vyom-media-audio-output-check-runtime.log)) |
 | 18 | Mouse-drag text selection | Owner manual FAIL | Agent manual PASS on the local fixture after the final pointer-phase change (visible selection capture: [PNG](vyom-stabilization-drag-selection-updated.png); separate pointer down/up coordinates in [runtime](vyom-popup-click-fixed-runtime.log)) |
@@ -42,6 +42,8 @@ Owner results below are the pre-change observations in [the preserved owner reco
 | 23 | Dynamic content and animations without user interaction | Owner manual FAIL | Agent manual PASS for local async DOM, rAF, CSS and canvas fixture, with live frame/import log |
 
 Automated: `cargo test --locked --bin rune_cef` (query encoding). Agent manual evidence: application-level pointer and keyboard events went through the Rune window and CEF; this was not DOM event injection. Owner baseline statuses remain separately attributed above.
+
+Scrolling follow-up: the local fixture now includes 80 visible rows and a fixed `window.scrollY` readout. With the pointer over the Rune page, `python evidence/m0/uinput_pointer_keyboard.py scroll 0 1` produced Rune callback coordinates `(648, 359)` and wheel delta `dy=-120`; the page offset reached 240 px after two wheel events. Switching to Tab 2 and returning preserved that 240 px offset. See [wheel callback log](vyom-wheel-input-runtime.log), [scroll capture](vyom-wheel-scroll-agent-check.png), [Tab 2 capture](vyom-scroll-tab2-agent-check.png), and [retained offset capture](vyom-scroll-retained-agent-check.png). This verifies discrete mouse wheel delivery and page scroll retention; it does not validate physical touchpad gesture speed or smoothness.
 
 ## Media, resource and runtime evidence
 

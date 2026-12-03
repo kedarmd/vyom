@@ -8,6 +8,8 @@
   #selection { user-select: text; width: max-content; padding: 12px; border: 1px solid; }
   a { display: inline-block; margin: 16px 0; }
   canvas { border: 1px solid #777; }
+  #scroll-status { position: fixed; right: 16px; bottom: 16px; padding: 8px; background: #fff4b8; border: 1px solid #333; }
+  #scroll-rows p { min-height: 56px; padding: 12px; background: #edf3ff; border-bottom: 1px solid #789; }
 </style>
 <h1>Interactive browser fixture</h1>
 <p id="async">Asynchronous update pending</p>
@@ -21,6 +23,8 @@
 <button id="copy-from-page">Write clipboard</button>
 <select id="dropdown"><option>Choose a popup option</option><option>Popup surface rendered</option></select>
 <p>Pointer: <output id="pointer">none</output></p>
+<p id="scroll-status">Scroll offset: <output id="scroll-offset">0</output> px</p>
+<section id="scroll-rows" aria-label="Long page scrolling fixture"></section>
 <script>
   let ticks = 0;
   function frame() {
@@ -34,6 +38,13 @@
   setInterval(() => { document.title = `Vyom fixture tick ${ticks}`; }, 1000);
   setTimeout(() => document.querySelector('#async').textContent = 'Async DOM update completed', 750);
   document.addEventListener('pointermove', e => document.querySelector('#pointer').value = `${e.clientX}, ${e.clientY}`);
+  const rows = document.querySelector('#scroll-rows');
+  for (let i = 1; i <= 80; i++) {
+    const row = document.createElement('p');
+    row.textContent = `Scroll fixture row ${String(i).padStart(2, '0')} of 80`;
+    rows.append(row);
+  }
+  addEventListener('scroll', () => document.querySelector('#scroll-offset').value = Math.round(scrollY), { passive: true });
   document.querySelector('#copy-from-page').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('copied from web content'); document.querySelector('#async').textContent = 'Clipboard API succeeded'; }
     catch (error) { document.querySelector('#async').textContent = `Clipboard API blocked: ${error.name}`; }
