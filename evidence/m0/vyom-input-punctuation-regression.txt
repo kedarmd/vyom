@@ -1,0 +1,42 @@
+CEF printable input regression check
+
+Target: Rune-native Wayland window hosting the pinned CEF 158 page from
+experiments/cef-rune-osr/fixtures/interactive.html. No DOM event injection.
+
+Injected through the focused browser input with wtype:
+AZ09 !@#$%^&*()_+-={}[]:;<>.?/
+
+Before fix, the same text was correct in Rune's address field but CEF's page
+input returned this selected text through Ctrl+A, Ctrl+C and wl-paste:
+*^AZ09 !@)_+-={}[]:;<>?/
+This isolates the fault to the CEF key-event path, not the injector or Rune
+address-field editing. The before-fix callback log records the complete Rune
+Key::Text sequence in order:
+vyom-input-special-char-retest.log
+The correctly entered address-field comparison is captured in
+vyom-input-address-special-compare.png.
+
+After fix, the focused CEF input returned the exact original string:
+AZ09 !@#$%^&*()_+-={}[]:;<>.?/
+CEF 158's portable keyboard API carries the Unicode DomKey and uses
+`cef_windows_key_code_from_dom_code_and_key` to derive a non-conflicting
+virtual key (for example, `#` maps to 51 rather than 35/VK_END). Separate
+RAWKEYDOWN, CHAR and KEYUP snapshots preserve the logical text. The app log
+records the exact Rune string and mapped codes:
+vyom-input-portable-key-runtime.log
+The native clipboard result is in vyom-input-special-portable-key-result.txt.
+
+Direct Unicode input through the same Rune window using wtype also returned the
+exact value through page selection, Ctrl+C and wl-paste:
+é日本語🙂
+See vyom-input-unicode-portable-key-result.txt and vyom-input-special-unicode-fixed.png.
+
+An initial red unit assertion caught `#` being passed as key code 35. The final
+locked Rust test `printable_punctuation_uses_cefs_portable_key_mapping`
+verifies CEF maps `#` to 51, `$` to 52, and checks representative letters,
+digits, space and non-ASCII behavior.
+
+The local fixture also records actual page `keydown` and `keyup` values. Typing
+`#` produced `key=#`, `keyCode=51` for both events; `code` is empty because
+Rune supplies logical committed text without a physical key position. See
+vyom-keydown-up.png and vyom-keydown-up-runtime.log.

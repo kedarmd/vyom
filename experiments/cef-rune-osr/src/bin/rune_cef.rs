@@ -870,58 +870,158 @@ fn on_close(state: &mut State, _tx: &mut Tx) {
         std::env::var_os("VYOM_CEF_STATIC_PAGE").is_some());
 }
 
+const CEF_DOM_KEY_UNICODE_FLAG: u32 = 1 << 22;
+
+#[link(name = "cef")]
+unsafe extern "C" {
+    fn cef_windows_key_code_from_dom_code_and_key(dom_code: u32, dom_key: u32) -> i32;
+}
+
+fn cef_text_key_code(ch: char) -> i32 {
+    // Rune gives the logical character but not the physical DomCode. CEF 158's
+    // portable key helper derives a non-conflicting Windows-equivalent key code
+    // from that logical DomKey (unlike casting the Unicode scalar directly).
+    unsafe { cef_windows_key_code_from_dom_code_and_key(0, CEF_DOM_KEY_UNICODE_FLAG | ch as u32) }
+}
+
+fn cef_dom_key(key: &rune::Key) -> Option<u32> {
+    let named = match key {
+        rune::Key::Enter => Some(cef::DomKey::ENTER),
+        rune::Key::Backspace => Some(cef::DomKey::BACKSPACE),
+        rune::Key::Tab => Some(cef::DomKey::TAB),
+        rune::Key::Escape => Some(cef::DomKey::ESCAPE),
+        rune::Key::Left => Some(cef::DomKey::ARROW_LEFT),
+        rune::Key::Up => Some(cef::DomKey::ARROW_UP),
+        rune::Key::Right => Some(cef::DomKey::ARROW_RIGHT),
+        rune::Key::Down => Some(cef::DomKey::ARROW_DOWN),
+        rune::Key::Delete => Some(cef::DomKey::DEL),
+        rune::Key::Home => Some(cef::DomKey::HOME),
+        rune::Key::End => Some(cef::DomKey::END),
+        rune::Key::PageUp => Some(cef::DomKey::PAGE_UP),
+        rune::Key::PageDown => Some(cef::DomKey::PAGE_DOWN),
+        rune::Key::Insert => Some(cef::DomKey::INSERT),
+        rune::Key::PrintScreen => Some(cef::DomKey::PRINT_SCREEN),
+        rune::Key::ScrollLock => Some(cef::DomKey::SCROLL_LOCK),
+        rune::Key::Pause => Some(cef::DomKey::PAUSE),
+        rune::Key::ContextMenu => Some(cef::DomKey::CONTEXT_MENU),
+        rune::Key::Modifier { modifier: rune::Modifier::ShiftLeft | rune::Modifier::ShiftRight, .. } => Some(cef::DomKey::SHIFT),
+        rune::Key::Modifier { modifier: rune::Modifier::ControlLeft | rune::Modifier::ControlRight, .. } => Some(cef::DomKey::CONTROL),
+        rune::Key::Modifier { modifier: rune::Modifier::AltLeft | rune::Modifier::AltRight, .. } => Some(cef::DomKey::ALT),
+        rune::Key::Modifier { modifier: rune::Modifier::SuperLeft | rune::Modifier::SuperRight, .. } => Some(cef::DomKey::SUPER),
+        rune::Key::Command(ch) => return Some(CEF_DOM_KEY_UNICODE_FLAG | *ch as u32),
+        rune::Key::Function(n) => {
+            let function_keys = [
+                cef::DomKey::F1, cef::DomKey::F2, cef::DomKey::F3, cef::DomKey::F4,
+                cef::DomKey::F5, cef::DomKey::F6, cef::DomKey::F7, cef::DomKey::F8,
+                cef::DomKey::F9, cef::DomKey::F10, cef::DomKey::F11, cef::DomKey::F12,
+                cef::DomKey::F13, cef::DomKey::F14, cef::DomKey::F15, cef::DomKey::F16,
+                cef::DomKey::F17, cef::DomKey::F18, cef::DomKey::F19, cef::DomKey::F20,
+                cef::DomKey::F21, cef::DomKey::F22, cef::DomKey::F23, cef::DomKey::F24,
+            ];
+            return function_keys.get(n.saturating_sub(1) as usize).map(|key| key.get_raw());
+        }
+        rune::Key::Text(text) => return text.chars().next().map(|ch| CEF_DOM_KEY_UNICODE_FLAG | ch as u32),
+        _ => None,
+    };
+    named.map(|key| key.get_raw())
+}
+
 fn cef_key_code(key: &rune::Key) -> i32 {
-    match key {
-        rune::Key::Text(text) => text.chars().next().filter(|ch| ch.is_ascii()).map(|ch| ch.to_ascii_uppercase() as i32).unwrap_or(0),
-        rune::Key::Command(ch) => ch.to_ascii_uppercase() as i32,
-        rune::Key::Enter => 13, rune::Key::Backspace => 8, rune::Key::Tab => 9, rune::Key::Escape => 27,
-        rune::Key::Left => 37, rune::Key::Up => 38, rune::Key::Right => 39, rune::Key::Down => 40,
-        rune::Key::Delete => 46, rune::Key::Home => 36, rune::Key::End => 35,
-        rune::Key::PageUp => 33, rune::Key::PageDown => 34, rune::Key::Insert => 45,
-        _ => 0,
+    cef_dom_key(key).map(|dom_key| unsafe { cef_windows_key_code_from_dom_code_and_key(0, dom_key) }).unwrap_or(0)
+}
+
+fn cef_keyboard_modifiers(mods: rune::Mods) -> u32 {
+    let mut modifiers = 0;
+    if mods.shift { modifiers |= 1 << 1; }
+    if mods.ctrl { modifiers |= 1 << 2; }
+    if mods.alt { modifiers |= 1 << 3; }
+    if mods.logo { modifiers |= 1 << 7; }
+    modifiers
+}
+
+fn send_browser_text_key(host: &BrowserHost, text: &str, mods: rune::Mods) {
+    let modifiers = cef_keyboard_modifiers(mods);
+    for ch in text.chars() {
+        let dom_key = CEF_DOM_KEY_UNICODE_FLAG | ch as u32;
+        let key_code = cef_text_key_code(ch);
+        let mut encoded = [0u16; 2];
+        let units = ch.encode_utf16(&mut encoded).to_vec();
+        let mut raw = cef::KeyboardInputEvent {
+            type_: KeyEventType::RAWKEYDOWN,
+            modifiers,
+            dom_key,
+            windows_key_code: key_code,
+            ..Default::default()
+        };
+        for (index, unit) in units.iter().copied().take(3).enumerate() {
+            raw.text[index] = unit;
+            raw.unmodified_text[index] = unit;
+        }
+        host.send_keyboard_event(Some(&raw));
+
+        for unit in units {
+            let mut character = cef::KeyboardInputEvent {
+                type_: KeyEventType::CHAR,
+                modifiers,
+                dom_key,
+                windows_key_code: key_code,
+                ..Default::default()
+            };
+            character.text[0] = unit;
+            character.unmodified_text[0] = unit;
+            host.send_keyboard_event(Some(&character));
+        }
+
+        raw.type_ = KeyEventType::KEYUP;
+        raw.text = [0; 4];
+        raw.unmodified_text = [0; 4];
+        host.send_keyboard_event(Some(&raw));
     }
 }
 
 fn send_browser_key(host: &BrowserHost, event: &rune::KeyEvent) {
-    let code = cef_key_code(&event.key);
-    if code == 0 { return; }
-    let mut modifiers = 0;
-    if event.mods.shift { modifiers |= 1 << 1; }
-    if event.mods.ctrl { modifiers |= 1 << 2; }
-    if event.mods.alt { modifiers |= 1 << 3; }
-    if event.mods.logo { modifiers |= 1 << 7; }
-    let mut key = cef::KeyEvent { windows_key_code: code, native_key_code: code, modifiers, ..Default::default() };
-    key.type_ = KeyEventType::RAWKEYDOWN;
-    host.send_key_event(Some(&key));
-    // Modifier shortcuts (Ctrl+A/C/V etc.) are raw browser commands; do not
-    // follow them with a printable CHAR event. Rune delivers committed layout text
-    // as Key::Text, which we pass as UTF-16 including surrogate pairs.
-    if modifiers & ((1 << 2) | (1 << 7)) == 0 {
-        if let rune::Key::Text(text) = &event.key {
-            for unit in text.encode_utf16() {
-                key.type_ = KeyEventType::CHAR;
-                key.character = unit;
-                key.unmodified_character = unit;
-                host.send_key_event(Some(&key));
-            }
+    if let rune::Key::Text(text) = &event.key {
+        send_browser_text_key(host, text, event.mods);
+        return;
+    }
+    let Some(dom_key) = cef_dom_key(&event.key) else { return; };
+    let key_code = cef_key_code(&event.key);
+    let modifiers = cef_keyboard_modifiers(event.mods);
+    let mut key = cef::KeyboardInputEvent {
+        modifiers,
+        dom_key,
+        windows_key_code: key_code,
+        ..Default::default()
+    };
+    if matches!(event.key, rune::Key::Modifier { pressed: false, .. }) {
+        key.type_ = KeyEventType::KEYUP;
+        host.send_keyboard_event(Some(&key));
+    } else {
+        key.type_ = KeyEventType::RAWKEYDOWN;
+        host.send_keyboard_event(Some(&key));
+        if !matches!(event.key, rune::Key::Modifier { .. }) {
+            key.type_ = KeyEventType::KEYUP;
+            host.send_keyboard_event(Some(&key));
         }
     }
-    key.type_ = KeyEventType::KEYUP;
-    key.character = 0;
-    key.unmodified_character = 0;
-    host.send_key_event(Some(&key));
 }
 
 fn send_browser_text(host: &BrowserHost, text: &str) {
-    for unit in text.encode_utf16() {
-        host.send_key_event(Some(&cef::KeyEvent {
-            type_: KeyEventType::CHAR,
-            windows_key_code: unit as i32,
-            native_key_code: unit as i32,
-            character: unit,
-            unmodified_character: unit,
-            ..Default::default()
-        }));
+    for ch in text.chars() {
+        let dom_key = CEF_DOM_KEY_UNICODE_FLAG | ch as u32;
+        let key_code = cef_text_key_code(ch);
+        let mut encoded = [0u16; 2];
+        for unit in ch.encode_utf16(&mut encoded).iter().copied() {
+            let mut event = cef::KeyboardInputEvent {
+                type_: KeyEventType::CHAR,
+                dom_key,
+                windows_key_code: key_code,
+                ..Default::default()
+            };
+            event.text[0] = unit;
+            event.unmodified_text[0] = unit;
+            host.send_keyboard_event(Some(&event));
+        }
     }
 }
 
@@ -935,7 +1035,7 @@ fn capture_browser_key(state: &mut State, event: &rune::KeyEvent, tx: &mut Tx) -
     if !state.shared.web_focused.load(Ordering::Acquire) { return false; }
     let Some(host) = state.browsers.get(state.active_tab).and_then(|browser| browser.handle.host()) else { return false; };
     let code = cef_key_code(&event.key);
-    if code == 0 { return false; }
+    if code == 0 && !matches!(&event.key, rune::Key::Text(_)) { return false; }
     if event.is_command('v') {
         // CEF's X11-Ozone clipboard does not reliably bridge to the native
         // Wayland clipboard in this host. Read via Rune's Wayland clipboard
@@ -1161,12 +1261,22 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::encode_query_component;
+    use super::{cef_text_key_code, encode_query_component};
 
     #[test]
     fn query_component_encodes_reserved_and_unicode_bytes() {
         assert_eq!(encode_query_component("red fox + blue"), "red%20fox%20%2B%20blue");
         assert_eq!(encode_query_component("café"), "caf%C3%A9");
         assert_eq!(encode_query_component("a/b?c=d"), "a%2Fb%3Fc%3Dd");
+    }
+
+    #[test]
+    fn printable_punctuation_uses_cefs_portable_key_mapping() {
+        assert_eq!(cef_text_key_code('#'), 51);
+        assert_eq!(cef_text_key_code('$'), 52);
+        assert_eq!(cef_text_key_code('A'), 65);
+        assert_eq!(cef_text_key_code('9'), 57);
+        assert_eq!(cef_text_key_code(' '), 32);
+        assert_eq!(cef_text_key_code('é'), 0);
     }
 }

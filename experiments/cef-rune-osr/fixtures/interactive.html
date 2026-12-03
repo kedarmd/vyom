@@ -20,6 +20,8 @@
 <a id="link" href="./interactive.html?followed=1">Fixture link</a>
 <p><label>Unicode input <input id="unicode" value="" placeholder="Type Unicode here"></label></p>
 <p><label>Keyboard shortcuts <input id="clipboard" value="Vyom clipboard text"></label></p>
+<p>Key down: <output id="key-down-event">none</output></p>
+<p>Key up: <output id="key-up-event">none</output></p>
 <button id="copy-from-page">Write clipboard</button>
 <select id="dropdown"><option>Choose a popup option</option><option>Popup surface rendered</option></select>
 <p>Pointer: <output id="pointer">none</output></p>
@@ -38,6 +40,12 @@
   setInterval(() => { document.title = `Vyom fixture tick ${ticks}`; }, 1000);
   setTimeout(() => document.querySelector('#async').textContent = 'Async DOM update completed', 750);
   document.addEventListener('pointermove', e => document.querySelector('#pointer').value = `${e.clientX}, ${e.clientY}`);
+  document.addEventListener('keydown', e => {
+    document.querySelector('#key-down-event').value = `key=${e.key}, code=${e.code}, keyCode=${e.keyCode}`;
+  });
+  document.addEventListener('keyup', e => {
+    document.querySelector('#key-up-event').value = `key=${e.key}, code=${e.code}, keyCode=${e.keyCode}`;
+  });
   const rows = document.querySelector('#scroll-rows');
   for (let i = 1; i <= 80; i++) {
     const row = document.createElement('p');
