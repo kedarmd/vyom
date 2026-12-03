@@ -83,3 +83,53 @@ Each mode defaults to its own profile (`profiles/cef-cpu`, `profiles/cef-acceler
 The native Wayland CEF allocation failure, CPU Rune sample, and standalone winit diagnostic remain separately reported. No M0 acceptance criterion is changed by this implementation checkpoint; this experiment does not claim full M0 completion or production browser readiness.
 
 The small Rune prototype is an intermediate M0 experiment, not the production browser interface. No M0 acceptance criterion is changed or claimed complete here.
+
+## Interactive browser checkpoint (2026-12-03)
+
+The Rune-hosted accelerated binary now opens two independent CEF browser instances in separate tabs. Rune owns the tabs, address field, navigation buttons and hit regions; CEF owns each page. Address submission accepts HTTP/HTTPS URLs, resolves bare hostnames to HTTPS, and sends other text to a search URL. Each tab keeps its own browser history and GPU frame. Pointer movement, primary click, wheel and focused keyboard events are translated from Rune layout points to the active CEF view. The content viewport excludes Rune's 8-point side padding and 104-point toolbar, and follows the window size. Page focus is forwarded to CEF.
+
+The initial pages are `https://example.com` and `https://httpbin.org/forms/post` so the prototype presents both an HTTPS document and a public form fixture. The form fixture is not submitted. Continuous external frames are off by default; the active tab requests bounded frames while loading and after navigation/input. CEF message-pump scheduling remains active independently of external frame requests. Set `VYOM_CEF_CONTINUOUS_FRAMES=1` only when checking animated content. Accelerated imports remain synchronous copies into Rune-owned textures before the CEF callback returns.
+
+Remote debugging remains disabled in normal runs: the launch strips inherited debugging switches and `Settings.remote_debugging_port` is always `0`. For the process-identification experiment only, set `VYOM_CEF_DEVTOOLS_PORT` to an unused port. The opt-in path adds one `remote-debugging-port` switch and binds its address to `127.0.0.1`. Use a fresh profile and close the app after the query. The CEF sandbox remains enabled.
+
+### Reproduction
+
+Build using the existing cache and pinned lockfile:
+
+```sh
+CEF_PATH="$HOME/.cache/vyom-dev/cef/cef_binary_158.0.6" \
+CARGO_TARGET_DIR="$HOME/.cache/vyom-dev/target/vyom-rune-osr" \
+CARGO_BUILD_JOBS=1 CARGO_PROFILE_DEV_DEBUG=0 \
+cargo check --locked --offline --manifest-path experiments/cef-rune-osr/Cargo.toml --bin rune_cef
+```
+
+Launch the normal diagnostic configuration (Rune remains native Wayland; CEF uses X11 Ozone):
+
+```sh
+VYOM_CEF_MODE=rune VYOM_CEF_OZONE_PLATFORM=x11 \
+VYOM_CEF_PROFILE="$HOME/.cache/vyom-dev/profiles/cef-rune-interactive" \
+CARGO_BUILD_JOBS=1 experiments/cef-rune-osr/run.sh
+```
+
+For the isolated DevTools query, use a different fresh profile and an unused loopback port, then run the protocol helper with the exact WebSocket URL printed by CEF:
+
+```sh
+VYOM_CEF_MODE=rune VYOM_CEF_OZONE_PLATFORM=x11 \
+VYOM_CEF_PROFILE="$HOME/.cache/vyom-dev/profiles/cef-rune-systeminfo" \
+VYOM_CEF_DEVTOOLS_PORT=19327 VYOM_CEF_AUTOCLOSE_SECS=65 \
+CARGO_BUILD_JOBS=1 experiments/cef-rune-osr/run.sh
+
+python evidence/m0/query-systeminfo.py \
+  ws://127.0.0.1:19327/devtools/browser/<id> \
+  evidence/m0/vyom-browser-systeminfo-processes.json
+```
+
+The captured [SystemInfo result](../../evidence/m0/vyom-browser-systeminfo-processes.json) lists four renderer host PIDs. The CEF callback still reports namespace-local PID 1 and cannot read its PID namespace; this query identifies renderer processes but does not map one callback to one host PID. Remote debugging was used only in the isolated diagnostic launch and is not enabled by default.
+
+### Checkpoint evidence and limits
+
+- The Rune window and real HTTPS `example.com` page are visible in [the runtime screenshot](../../evidence/m0/vyom-browser-prototype-initial.png). The latest bounded session log is [here](../../evidence/m0/vyom-browser-prototype-final-runtime.log); it records native Wayland Rune operation, the 1251×1282 CEF content viewport in a 1267×1386 window, accelerated imports into `DeviceKey(0)`, queue completion, two `OnBeforeClose` notifications and GPU drain. The initial one-frame and later resized texture dimensions are distinguished in the log.
+- `cargo check --locked --offline ... --bin rune_cef` and `git diff --check` passed. The pinned GPU import path and clean shutdown behavior remain intact.
+- Two CEF browser instances were created and closed cleanly. The address bar, history controls, pointer, wheel, and keyboard paths are implemented with Rune-native UI components. Keyboard injection sent Ctrl+L and an HTTPS form-fixture URL, then Enter, Tab twice, and `Vyom-Form-Input`; the app closed normally. The screenshot capture command was intercepted by a terminal approval prompt, so the resulting [form-input capture](../../evidence/m0/vyom-browser-form-input.png) is invalid and this does not count as a visually verified form-entry pass. Click, scroll, back/forward, tab switching, and URL entry result remain unverified in this checkpoint.
+- The viewport dimensions were logged at the initial native Wayland window size. The earlier baseline tiled-resize result remains in the evidence above; a resize round-trip after adding toolbar padding has not yet been re-run. Pixel coordinate interaction mapping is implemented but not manually validated.
+- This is not M0 completion. Native Wayland CEF allocator debugging and exact callback-to-host renderer attribution remain unresolved. X11 Ozone is an M0 diagnostic backend only; the Rune app stays native Wayland. Mandatory M0 gates and their acceptance criteria are unchanged.

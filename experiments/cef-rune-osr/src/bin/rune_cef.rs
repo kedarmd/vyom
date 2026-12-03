@@ -1,6 +1,6 @@
 use cef::{self, args::Args, osr_texture_import::shared_texture_handle::SharedTextureHandle, *};
 use rune::compose::{Compositor, Frame, GpuHandle};
-use rune::{AppSpec, Cx, El, Tx, Waker, el, wgpu};
+use rune::{AppSpec, Cx, El, TextEdit, Tx, Waker, col, el, row, text, text_input, tok, wgpu};
 use std::cell::RefCell;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
@@ -15,7 +15,7 @@ struct CefFrame {
 #[derive(Default)]
 struct Shared {
     gpu: Mutex<Option<GpuHandle>>,
-    frame: Mutex<Option<CefFrame>>,
+    frames: Mutex<Vec<Option<CefFrame>>>,
     waker: Mutex<Option<Waker>>,
     dirty: AtomicBool,
     scheduled_pump_ms: AtomicU64,
@@ -35,7 +35,8 @@ struct Shared {
     last_encoded: AtomicU64,
     last_completed: Arc<AtomicU64>,
     closing: AtomicBool,
-    closed: AtomicBool,
+    closed: AtomicU64,
+    active_tab: AtomicU64,
 }
 
 thread_local! { static CEF_APP: RefCell<Option<cef::App>> = const { RefCell::new(None) }; }
@@ -96,12 +97,18 @@ wrap_app! {
 
         fn on_before_command_line_processing(
             &self,
-            _process_type: Option<&CefString>,
+            process_type: Option<&CefString>,
             command_line: Option<&mut CommandLine>,
         ) {
             let Some(command_line) = command_line else { return };
             command_line.remove_switch(Some(&"remote-debugging-port".into()));
             command_line.remove_switch(Some(&"remote-debugging-pipe".into()));
+            if process_type.is_none() {
+                if let Some(port) = std::env::var_os("VYOM_CEF_DEVTOOLS_PORT") {
+                    command_line.append_switch_with_value(Some(&"remote-debugging-port".into()), Some(&port.to_string_lossy().as_ref().into()));
+                    command_line.append_switch_with_value(Some(&"remote-debugging-address".into()), Some(&"127.0.0.1".into()));
+                }
+            }
             command_line.append_switch(Some(&"no-startup-window".into()));
             command_line.append_switch(Some(&"enable-logging=stderr".into()));
             if let Some(vmodule) = std::env::var_os("VYOM_CEF_VMODULE") {
@@ -123,6 +130,7 @@ wrap_app! {
 #[derive(Clone)]
 struct PageRenderer {
     shared: Arc<Shared>,
+    tab: usize,
 }
 
 wrap_render_handler! {
@@ -178,7 +186,10 @@ wrap_render_handler! {
                 return;
             }
             let frame = CefFrame { id, device_key: gpu.key(), texture: Arc::new(texture) };
-            *self.renderer.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = Some(frame);
+            let mut frames = self.renderer.shared.frames.lock().unwrap_or_else(|e| e.into_inner());
+            if frames.len() <= self.renderer.tab { frames.resize_with(self.renderer.tab + 1, || None); }
+            frames[self.renderer.tab] = Some(frame);
+            drop(frames);
             self.renderer.shared.first_frame_received.store(true, Ordering::Release);
             self.renderer.shared.dirty.store(true, Ordering::Release);
             if id == 1 || id % 60 == 0 {
@@ -213,7 +224,7 @@ wrap_life_span_handler! {
     struct PageLifeSpanBuilder { life_span: PageLifeSpan }
     impl LifeSpanHandler {
         fn on_before_close(&self, _browser: Option<&mut cef::Browser>) {
-            self.life_span.shared.closed.store(true, Ordering::Release);
+            self.life_span.shared.closed.fetch_add(1, Ordering::AcqRel);
             eprintln!("RUNE_CEF_ON_BEFORE_CLOSE observed");
         }
     }
@@ -257,7 +268,7 @@ impl RuneCefCompositor {
         }
         if let Some(old_key) = self.device_key {
             eprintln!("RUNE_RENDERER_DEVICE_REPLACED old={old_key:?} new={key:?}; invalidating previous-device frame");
-            *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
+            for frame in self.shared.frames.lock().unwrap_or_else(|e| e.into_inner()).iter_mut() { *frame = None; }
             self.shared.dirty.store(true, Ordering::Release);
         }
         let layout = frame
@@ -370,9 +381,10 @@ impl Compositor<State> for RuneCefCompositor {
 
     fn render(&mut self, frame: &mut Frame<'_, State>) {
         let scale = frame.rt.input_scale().max(0.01);
-        let width = (frame.size.0 as f32 / scale).round().max(1.0) as u32;
+        let width = (frame.size.0 as f32 / scale - 16.0).round().max(1.0) as u32;
         let height = (frame.size.1 as f32 / scale).round().max(1.0) as u32;
-        let packed = (u64::from(width) << 32) | u64::from(height);
+        let page_height = height.saturating_sub(104).max(1);
+        let packed = (u64::from(width) << 32) | u64::from(page_height);
         if self.shared.content_size.swap(packed, Ordering::AcqRel) != packed {
             self.shared.resize_requested.store(true, Ordering::Release);
             self.shared.dirty.store(true, Ordering::Release);
@@ -383,10 +395,10 @@ impl Compositor<State> for RuneCefCompositor {
             if gpu.is_lost() {
                 eprintln!("RUNE_RENDERER_DEVICE_LOST key={:?}; invalidating imported frame", gpu.key());
                 *shared_gpu = None;
-                *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
+                for frame in self.shared.frames.lock().unwrap_or_else(|e| e.into_inner()).iter_mut() { *frame = None; }
             } else if shared_gpu.as_ref().is_none_or(|old| old.key() != gpu.key()) {
                 if shared_gpu.as_ref().is_some_and(|old| old.key() != gpu.key()) {
-                    *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
+                    for frame in self.shared.frames.lock().unwrap_or_else(|e| e.into_inner()).iter_mut() { *frame = None; }
                 }
                 eprintln!(
                     "RUNE_RENDERER_DEVICE_READY key={:?} external_dmabuf_feature={}",
@@ -403,18 +415,19 @@ impl Compositor<State> for RuneCefCompositor {
             if shared_gpu.as_ref().is_some_and(GpuHandle::is_lost) {
                 eprintln!("RUNE_RENDERER_DEVICE_LOST handle_unavailable=true; invalidating imported frame");
                 *shared_gpu = None;
-                *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
+                for frame in self.shared.frames.lock().unwrap_or_else(|e| e.into_inner()).iter_mut() { *frame = None; }
             }
         }
         self.prepare_device(frame);
         frame.draw_ui();
 
+        let active_tab = self.shared.active_tab.load(Ordering::Acquire) as usize;
         let Some((id, texture)) = self
             .shared
-            .frame
+            .frames
             .lock()
             .unwrap_or_else(|e| e.into_inner())
-            .as_ref()
+            .get(active_tab).and_then(Option::as_ref)
             .filter(|f| f.device_key == frame.device_key())
             .map(|f| (f.id, f.texture.clone()))
         else {
@@ -473,13 +486,17 @@ impl Compositor<State> for RuneCefCompositor {
             &[],
         );
         let source = texture.size();
-        let scale = (frame.size.0 as f32 / source.width as f32)
-            .min(frame.size.1 as f32 / source.height as f32);
+        let page_left = 8.0 * frame.rt.input_scale().max(0.01);
+        let page_top = 104.0 * frame.rt.input_scale().max(0.01);
+        let available_width = (frame.size.0 as f32 - 2.0 * page_left).max(1.0);
+        let available_height = (frame.size.1 as f32 - page_top).max(1.0);
+        let scale = (available_width / source.width as f32)
+            .min(available_height / source.height as f32);
         let width = source.width as f32 * scale;
         let height = source.height as f32 * scale;
         pass.set_viewport(
-            (frame.size.0 as f32 - width) * 0.5,
-            (frame.size.1 as f32 - height) * 0.5,
+            page_left + (available_width - width) * 0.5,
+            page_top + (available_height - height) * 0.5,
             width,
             height,
             0.0,
@@ -515,13 +532,16 @@ impl Compositor<State> for RuneCefCompositor {
         self.bind_group = None;
         self.bound_texture = None;
         *self.shared.gpu.lock().unwrap_or_else(|e| e.into_inner()) = None;
-        *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        for frame in self.shared.frames.lock().unwrap_or_else(|e| e.into_inner()).iter_mut() { *frame = None; }
     }
 }
 
 struct State {
     shared: Arc<Shared>,
-    browser: Option<Browser>,
+    browsers: Vec<Browser>,
+    urls: Vec<TextEdit>,
+    active_tab: usize,
+    loading_state: Vec<bool>,
     app: Option<cef::App>,
 }
 
@@ -535,7 +555,10 @@ fn init() -> State {
             .get()
             .expect("shared Rune/CEF state initialized")
             .clone(),
-        browser: None,
+        browsers: Vec::new(),
+        urls: vec![TextEdit::new("https://example.com"), TextEdit::new("https://httpbin.org/forms/post")],
+        active_tab: 0,
+        loading_state: vec![false, false],
         app: None,
     }
 }
@@ -553,31 +576,16 @@ fn setup(state: &mut State, waker: Waker) {
         external_begin_frame_enabled: true as _,
         ..Default::default()
     };
-    let renderer = PageRendererBuilder::new(PageRenderer {
-        shared: state.shared.clone(),
-    });
-    let life_span = PageLifeSpanBuilder::new(PageLifeSpan {
-        shared: state.shared.clone(),
-    });
-    let mut client = PageClientBuilder::new(renderer, life_span);
-    let html = if std::env::var_os("VYOM_CEF_STATIC_PAGE").is_some() {
-        "data:text/html,<html><body style='background:%2316202c;color:white;font:32px sans-serif'><h1>Vyom Rune static CEF page</h1><p>Idle measurement fixture</p></body></html>"
-    } else {
-        "data:text/html,<html><body style='background:%2316202c;color:white;font:32px sans-serif'><h1>Vyom Rune accelerated CEF</h1><p id='frame'>Actual CEF GPU frame 0</p><script>let n=0;setInterval(()=>document.getElementById('frame').textContent='Actual CEF GPU frame '+(++n),100)</script></body></html>"
-    };
-    let browser = browser_host_create_browser_sync(
-        Some(&window),
-        Some(&mut client),
-        Some(&html.into()),
-        Some(&BrowserSettings {
-            windowless_frame_rate: 30,
-            ..Default::default()
-        }),
-        None,
-        None,
-    );
-    state.browser = browser.map(|handle| Browser { handle });
-    assert!(state.browser.is_some(), "CEF browser creation failed");
+    for (tab, url) in ["https://example.com", "https://httpbin.org/forms/post"].iter().enumerate() {
+        let renderer = PageRendererBuilder::new(PageRenderer { shared: state.shared.clone(), tab });
+        let life_span = PageLifeSpanBuilder::new(PageLifeSpan { shared: state.shared.clone() });
+        let mut client = PageClientBuilder::new(renderer, life_span);
+        let browser = browser_host_create_browser_sync(
+            Some(&window), Some(&mut client), Some(&(*url).into()),
+            Some(&BrowserSettings { windowless_frame_rate: 30, ..Default::default() }), None, None,
+        ).expect("CEF tab creation failed");
+        state.browsers.push(Browser { handle: browser });
+    }
     state.app = Some(app);
 }
 
@@ -586,24 +594,27 @@ fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
     let current_thread = std::thread::current().id();
     *state.shared.pump_thread_id.lock().unwrap_or_else(|e| e.into_inner()) = Some(current_thread);
     if state.shared.resize_requested.swap(false, Ordering::AcqRel) {
-        if let Some(host) = state.browser.as_mut().and_then(|browser| browser.handle.host()) {
-            host.was_resized();
-        }
+        for browser in &state.browsers { if let Some(host) = browser.handle.host() { host.was_resized(); } }
+        state.shared.initial_external_frame.store(true, Ordering::Release);
     }
-    // External begin frames drive animated content. Static content relies on CEF's message
-    // pump and avoids repeatedly forcing captures.
+    // A visible page receives external frames after navigation/input and while loading.
+    // Continuous animation is opt-in; static pages stop requesting frames after load.
     if let Some(host) = state
-        .browser
-        .as_mut()
+        .browsers
+        .get(state.active_tab)
         .and_then(|browser| browser.handle.host())
     {
         let now = Instant::now();
-        let due = state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner())
-            .is_none_or(|last| now.duration_since(last) >= Duration::from_millis(33));
         let initial = state.shared.initial_external_frame.swap(false, Ordering::AcqRel);
-        let animated = std::env::var_os("VYOM_CEF_STATIC_PAGE").is_none();
-        let needs_frames = animated || !state.shared.first_frame_received.load(Ordering::Acquire);
-        if initial || (needs_frames && due) {
+        let continuous = std::env::var_os("VYOM_CEF_CONTINUOUS_FRAMES").is_some();
+        let loading = state.browsers.get(state.active_tab).is_some_and(|b| b.handle.is_loading() != 0);
+        if let Some(previous) = state.loading_state.get_mut(state.active_tab) {
+            if *previous && !loading { state.shared.initial_external_frame.store(true, Ordering::Release); }
+            *previous = loading;
+        }
+        let loading_frame_due = loading && state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner())
+            .is_none_or(|last| now.duration_since(last) >= Duration::from_millis(33));
+        if initial || continuous || loading_frame_due {
             host.send_external_begin_frame();
             state.shared.external_frames.fetch_add(1, Ordering::Relaxed);
             *state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner()) = Some(now);
@@ -614,7 +625,8 @@ fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
     state.shared.pump_time_us.fetch_add(pump_us, Ordering::Relaxed);
     let pumps = state.shared.pump_calls.fetch_add(1, Ordering::Relaxed) + 1;
     if pumps % 300 == 0 {
-        eprintln!("RUNE_CEF_PUMP_STATS calls={pumps} avg_pump_us={} scheduled_callbacks={} external_begin_frames={} import_total_us={} import_max_us={}",
+        let loading = state.browsers.iter().map(|b| b.handle.is_loading() != 0).collect::<Vec<_>>();
+        eprintln!("RUNE_CEF_PUMP_STATS calls={pumps} avg_pump_us={} loading={loading:?} scheduled_callbacks={} external_begin_frames={} import_total_us={} import_max_us={}",
             state.shared.pump_time_us.load(Ordering::Relaxed) / pumps,
             state.shared.scheduled_pump_calls.load(Ordering::Relaxed),
             state.shared.external_frames.load(Ordering::Relaxed),
@@ -623,20 +635,14 @@ fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
     }
     if !state.shared.closing.load(Ordering::Acquire) {
         let scheduled = state.shared.scheduled_pump_ms.swap(u64::MAX, Ordering::AcqRel);
-        let needs_frames = std::env::var_os("VYOM_CEF_STATIC_PAGE").is_none()
-            || !state.shared.first_frame_received.load(Ordering::Acquire);
-        let animation_delay = if needs_frames {
-            let last = *state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner());
-            Some(last.map_or(Duration::ZERO, |at| Duration::from_millis(33).saturating_sub(at.elapsed())))
-        } else {
-            None
-        };
-        let delay = animation_delay.into_iter().map(|d| d.as_millis().min(u64::MAX as u128) as u64)
+        let continuous_delay = (std::env::var_os("VYOM_CEF_CONTINUOUS_FRAMES").is_some() ||
+            state.browsers.get(state.active_tab).is_some_and(|b| b.handle.is_loading() != 0)).then_some(33);
+        let delay = continuous_delay.into_iter()
             .chain((scheduled != u64::MAX).then_some(scheduled))
             .min();
         if let Some(delay) = delay {
-            // CEF supplies the due time through OnScheduleMessagePumpWork. Animated
-            // windowless pages also request the next external frame at 30 fps.
+            // CEF schedules drive its message pump. A loading page and an explicit
+            // animation diagnostic get a bounded 30 fps wake-up for external frames.
             tx.wake_after(Duration::from_millis(delay.max(1)));
         }
     }
@@ -645,27 +651,21 @@ fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
 
 fn on_close(state: &mut State, _tx: &mut Tx) {
     state.shared.closing.store(true, Ordering::Release);
-    if let Some(host) = state
-        .browser
-        .as_mut()
-        .and_then(|browser| browser.handle.host())
-    {
-        host.close_browser(true as _);
-    }
+    for browser in &state.browsers { if let Some(host) = browser.handle.host() { host.close_browser(true as _); } }
     let deadline = Instant::now() + Duration::from_secs(5);
-    while !state.shared.closed.load(Ordering::Acquire) && Instant::now() < deadline {
+    while state.shared.closed.load(Ordering::Acquire) < state.browsers.len() as u64 && Instant::now() < deadline {
         do_message_loop_work();
         std::thread::sleep(Duration::from_millis(5));
     }
-    if !state.shared.closed.load(Ordering::Acquire) {
+    if state.shared.closed.load(Ordering::Acquire) < state.browsers.len() as u64 {
         eprintln!(
             "RUNE_CEF_SHUTDOWN_TIMEOUT browser_close_timeout_ms=5000; exiting without cef::shutdown"
         );
         std::process::exit(70);
     }
     // Drop the owning browser reference only after CEF acknowledges OnBeforeClose.
-    state.browser.take();
-    eprintln!("RUNE_CEF_BROWSER_REFERENCE_RELEASED after=OnBeforeClose");
+    state.browsers.clear();
+    eprintln!("RUNE_CEF_BROWSER_REFERENCES_RELEASED after=OnBeforeClose tabs=2");
 
     if let Some(gpu) = state
         .shared
@@ -706,8 +706,95 @@ fn on_close(state: &mut State, _tx: &mut Tx) {
         std::env::var_os("VYOM_CEF_STATIC_PAGE").is_some());
 }
 
-fn view(_state: &State, _cx: &mut Cx<State>) -> El {
-    el().key("cef-gpu-page")
+fn navigate(state: &mut State) {
+    state.shared.initial_external_frame.store(true, Ordering::Release);
+    let value = state.urls[state.active_tab].text.trim().to_owned();
+    let url = if value.starts_with("https://") || value.starts_with("http://") || value.starts_with("data:") {
+        value
+    } else if value.contains('.') && !value.contains(' ') {
+        format!("https://{value}")
+    } else {
+        format!("https://www.google.com/search?q={}", value.replace(' ', "+"))
+    };
+    state.urls[state.active_tab].text = url.clone();
+    if let Some(main) = state.browsers.get(state.active_tab).and_then(|b| b.handle.main_frame()) {
+        main.load_url(Some(&url.as_str().into()));
+    }
+}
+
+fn view(state: &State, _: &mut Cx<State>) -> El {
+    let tabs = row().w_full().h(36.0).gap(6.0)
+        .child(el().key("tab-1").size(96.0, 32.0).child(text("Tab 1")).on_press(|s: &mut State| { s.active_tab = 0; s.shared.active_tab.store(0, Ordering::Release); s.shared.initial_external_frame.store(true, Ordering::Release); }))
+        .child(el().key("tab-2").size(96.0, 32.0).child(text("Tab 2")).on_press(|s: &mut State| { s.active_tab = 1; s.shared.active_tab.store(1, Ordering::Release); s.shared.initial_external_frame.store(true, Ordering::Release); }));
+    let controls = row().w_full().h(44.0).gap(5.0)
+        .child(el().key("back").size(38.0, 38.0).child(text("←")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.go_back(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
+        .child(el().key("forward").size(38.0, 38.0).child(text("→")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.go_forward(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
+        .child(el().key("reload").size(38.0, 38.0).child(text("↻")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.reload(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
+        .child(text_input(&state.urls[state.active_tab], tok::type_::BODY).key("address").label("Address").single_line().grow(1.0).h(38.0)
+            .on_edit(|s: &mut State| &mut s.urls[s.active_tab])
+            .on_submit(|s: &mut State, _| navigate(s))
+            .on_focus_change(|s: &mut State, focused, _| { if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus((!focused) as _); } }));
+    col().w_full().h_full().padding(8.0).gap(4.0).child(tabs).child(controls).child(
+        el().key("page-area").label("Web page").w_full().grow(1.0).hit().focusable(true)
+            .on_focus_change(|s: &mut State, focused, _| { if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus(focused as _); } })
+            .on_pointer_move_local(|s: &mut State, p, _| {
+                if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) {
+                    host.send_mouse_move_event(Some(&MouseEvent { x: p.x as i32, y: p.y as i32, ..Default::default() }), false as _);
+                }
+            })
+            .on_press_tx(|s: &mut State, tx| {
+                if let Some(p) = tx.press_point() {
+                    if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) {
+                        let mouse = MouseEvent { x: p.x as i32, y: p.y as i32, ..Default::default() };
+                        host.set_focus(true as _);
+                        host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, false as _, 1);
+                        host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, true as _, 1);
+                        s.shared.initial_external_frame.store(true, Ordering::Release);
+                    }
+                }
+            })
+            .on_wheel(|s: &mut State, e, _| {
+                if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) {
+                    host.send_mouse_wheel_event(Some(&MouseEvent { x: e.x as i32, y: e.y as i32, ..Default::default() }), e.dx as i32, e.dy as i32);
+                    s.shared.initial_external_frame.store(true, Ordering::Release);
+                }
+                true
+            })
+            .on_key(|s: &mut State, event, tx| {
+                if event.is_command('l') {
+                    tx.focus("address", true);
+                    return true;
+                }
+                let base = tx.key_base();
+                let code = base.map(|c| c.to_ascii_uppercase() as i32).unwrap_or_else(|| match &event.key {
+                    rune::Key::Enter => 13, rune::Key::Backspace => 8, rune::Key::Tab => 9, rune::Key::Escape => 27,
+                    rune::Key::Left => 37, rune::Key::Up => 38, rune::Key::Right => 39, rune::Key::Down => 40,
+                    rune::Key::Delete => 46, rune::Key::Home => 36, rune::Key::End => 35,
+                    rune::Key::PageUp => 33, rune::Key::PageDown => 34,
+                    _ => 0,
+                });
+                let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) else { return false; };
+                if code == 0 { return false; }
+                let mut modifiers = 0;
+                if event.mods.shift { modifiers |= 1 << 1; }
+                if event.mods.ctrl { modifiers |= 1 << 2; }
+                if event.mods.alt { modifiers |= 1 << 3; }
+                if event.mods.logo { modifiers |= 1 << 7; }
+                let mut key = cef::KeyEvent { windows_key_code: code, native_key_code: code, modifiers, ..Default::default() };
+                key.type_ = KeyEventType::RAWKEYDOWN;
+                host.send_key_event(Some(&key));
+                if let Some(ch) = base {
+                    key.type_ = KeyEventType::CHAR;
+                    key.character = ch as u16;
+                    key.unmodified_character = ch as u16;
+                    host.send_key_event(Some(&key));
+                }
+                key.type_ = KeyEventType::KEYUP;
+                host.send_key_event(Some(&key));
+                s.shared.initial_external_frame.store(true, Ordering::Release);
+                true
+            })
+    )
 }
 
 fn main() {

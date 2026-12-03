@@ -1,0 +1,97 @@
+{
+  "method": "SystemInfo.getProcessInfo",
+  "browser_product": null,
+  "reported_processes": [
+    {
+      "type": "browser",
+      "processId": 1166447,
+      "cpuTime": 4.07
+    },
+    {
+      "type": "renderer",
+      "processId": 1167090,
+      "cpuTime": 0.11
+    },
+    {
+      "type": "renderer",
+      "processId": 1167005,
+      "cpuTime": 0.07
+    },
+    {
+      "type": "renderer",
+      "processId": 1166990,
+      "cpuTime": 0.16
+    },
+    {
+      "type": "renderer",
+      "processId": 1166991,
+      "cpuTime": 0.21
+    },
+    {
+      "type": "GPU",
+      "processId": 1166945,
+      "cpuTime": 0.59
+    },
+    {
+      "type": "network.mojom.NetworkService",
+      "processId": 1166947,
+      "cpuTime": 0.3
+    },
+    {
+      "type": "storage.mojom.StorageService",
+      "processId": 1166962,
+      "cpuTime": 0.03
+    }
+  ],
+  "renderer_process_ids": [
+    1166990,
+    1166991,
+    1167005,
+    1167090
+  ],
+  "raw_process_info": [
+    {
+      "type": "browser",
+      "id": 1166447,
+      "cpuTime": 4.07
+    },
+    {
+      "type": "renderer",
+      "id": 1167090,
+      "cpuTime": 0.11
+    },
+    {
+      "type": "renderer",
+      "id": 1167005,
+      "cpuTime": 0.07
+    },
+    {
+      "type": "renderer",
+      "id": 1166990,
+      "cpuTime": 0.16
+    },
+    {
+      "type": "renderer",
+      "id": 1166991,
+      "cpuTime": 0.21
+    },
+    {
+      "type": "GPU",
+      "id": 1166945,
+      "cpuTime": 0.59
+    },
+    {
+      "type": "network.mojom.NetworkService",
+      "id": 1166947,
+      "cpuTime": 0.3
+    },
+    {
+      "type": "storage.mojom.StorageService",
+      "id": 1166962,
+      "cpuTime": 0.03
+    }
+  ],
+  "callback_namespace_pid": 1,
+  "callback_host_pid_correlated": false,
+  "note": "SystemInfo reports Chromium renderer host PIDs. The sandboxed CEF callback still reports namespace-local PID 1; this query does not by itself map a callback to one renderer process."
+}
