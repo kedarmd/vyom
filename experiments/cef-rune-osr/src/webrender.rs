@@ -33,6 +33,15 @@ wrap_app! {
             command_line.append_switch(Some(&"hide-crash-restore-bubble".into()));
             command_line.append_switch(Some(&"use-mock-keychain".into()));
             command_line.append_switch(Some(&"enable-logging=stderr".into()));
+            // Enable narrowly-scoped Chromium logging only for an explicit M0
+            // allocator diagnostic run.
+            if std::env::var_os("VYOM_CEF_DIAGNOSTICS").is_some() {
+                command_line.append_switch_with_value(Some(&"v".into()), Some(&"1".into()));
+                command_line.append_switch_with_value(
+                    Some(&"vmodule".into()),
+                    Some(&"gmb_video_frame_pool_context_provider_impl=2,mappable_shared_image_video_frame_pool=2,renderable_mappable_shared_image_video_frame_pool=2,frame_sink_video_capturer_impl=2".into()),
+                );
+            }
             command_line.append_switch_with_value(
                 Some(&"remote-debugging-port".into()),
                 Some(&"9229".into()),

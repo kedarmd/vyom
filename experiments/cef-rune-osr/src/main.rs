@@ -241,6 +241,7 @@ struct App {
 struct Browser {
     browser: cef::Browser,
     size: std::rc::Rc<RefCell<winit::dpi::LogicalSize<f32>>>,
+    fixed_view_size: bool,
 }
 
 impl App {
@@ -281,11 +282,27 @@ impl ApplicationHandler for App {
         };
 
         let device_scale_factor = window.scale_factor();
+        let requested_view_size = std::env::var("VYOM_CEF_VIEW_SIZE").ok().map(|value| {
+            let (width, height) = value
+                .split_once('x')
+                .expect("VYOM_CEF_VIEW_SIZE must be WIDTHxHEIGHT");
+            winit::dpi::LogicalSize::new(
+                width.parse::<f32>().expect("invalid view width"),
+                height.parse::<f32>().expect("invalid view height"),
+            )
+        });
+        let fixed_view_size = requested_view_size.is_some();
+        let view_size = requested_view_size
+            .unwrap_or_else(|| window.inner_size().to_logical(device_scale_factor));
+        eprintln!(
+            "CEF_OSR_VIEW_REQUEST size={}x{} fixed={fixed_view_size}",
+            view_size.width, view_size.height
+        );
         let (render_handler, browser_size) = OsrRenderHandler::new(
             self.state.as_ref().unwrap().device.clone(),
             self.state.as_ref().unwrap().queue.clone(),
             device_scale_factor as _,
-            window.inner_size().to_logical(device_scale_factor),
+            view_size,
         );
 
         let browser_settings = BrowserSettings {
@@ -312,6 +329,7 @@ impl ApplicationHandler for App {
         self.browser.replace(Browser {
             browser: browser.unwrap(),
             size: browser_size,
+            fixed_view_size,
         });
 
         window.request_redraw();
@@ -334,8 +352,10 @@ impl ApplicationHandler for App {
             WindowEvent::Resized(size) => {
                 state.resize(size);
                 if let Some(browser) = self.browser.as_mut() {
-                    *browser.size.borrow_mut() =
-                        size.to_logical(self.state.as_ref().unwrap().get_window().scale_factor());
+                    if !browser.fixed_view_size {
+                        *browser.size.borrow_mut() = size
+                            .to_logical(self.state.as_ref().unwrap().get_window().scale_factor());
+                    }
                     if let Some(host) = self.browser.as_mut().and_then(|b| b.browser.host()) {
                         host.was_resized();
                     }
