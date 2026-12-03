@@ -1023,23 +1023,10 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
                     host.send_mouse_move_event(Some(&MouseEvent { x: p.x as i32, y: p.y as i32, modifiers: buttons }), false as _);
                 }
             })
-            // Rune only calls on_drag after a pointer movement crosses its drag
-            // threshold. Complete an ordinary click here; drag gestures use the
-            // captured Down/Move/Up path below and never trigger this click handler.
-            .on_press_tx(|s: &mut State, tx| {
-                let Some(p) = tx.press_point() else { return; };
-                let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) else { return; };
-                tx.focus("page-area", true);
-                s.shared.web_focused.store(true, Ordering::Release);
-                let mouse = MouseEvent { x: p.x.round() as i32, y: p.y.round() as i32, modifiers: 1 << 4 };
-                host.set_focus(true as _);
-                host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, false as _, 1);
-                eprintln!("RUNE_CEF_POINTER_CLICK_DOWN tab={} x={} y={}", s.active_tab, mouse.x, mouse.y);
-                let released = MouseEvent { modifiers: 0, ..mouse };
-                host.send_mouse_click_event(Some(&released), MouseButtonType::LEFT, true as _, 1);
-                eprintln!("RUNE_CEF_POINTER_CLICK_UP tab={} x={} y={}", s.active_tab, released.x, released.y);
-                s.shared.initial_external_frame.store(true, Ordering::Release);
-            })
+            // Rune's captured drag handler reports Down immediately, then Move
+            // events and the real Up on release. Use that sequence for ordinary
+            // clicks too; a synthetic down/up pair in on_press closes CEF menus
+            // before users can interact with popup surfaces.
             .on_drag(|s: &mut State, drag: &mut Drag, tx| {
                 let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) else { return; };
                 let mouse = MouseEvent {
@@ -1054,11 +1041,13 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
                         host.set_focus(true as _);
                         s.shared.pointer_down.store(true, Ordering::Release);
                         host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, false as _, drag.clicks.min(i32::MAX as u32) as i32);
+                        eprintln!("RUNE_CEF_POINTER_CLICK_DOWN tab={} x={} y={} clicks={}", s.active_tab, mouse.x, mouse.y, drag.clicks);
                     }
                     Phase::Move => host.send_mouse_move_event(Some(&mouse), false as _),
                     Phase::Up => {
                         host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, true as _, drag.clicks.min(i32::MAX as u32) as i32);
                         s.shared.pointer_down.store(false, Ordering::Release);
+                        eprintln!("RUNE_CEF_POINTER_CLICK_UP tab={} x={} y={} clicks={}", s.active_tab, mouse.x, mouse.y, drag.clicks);
                     }
                 }
                 s.shared.initial_external_frame.store(true, Ordering::Release);
