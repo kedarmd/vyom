@@ -138,6 +138,12 @@ wrap_app! {
                     Some(&platform.to_string_lossy().as_ref().into()),
                 );
             }
+            if process_type.is_none() && std::env::var_os("VYOM_CEF_SOFTWARE_VIDEO_DECODE").is_some() {
+                // Diagnostic only: distinguish CEF video presentation/codec support
+                // from the GPU video decoder on this X11-Ozone OSR path.
+                command_line.append_switch(Some(&"disable-accelerated-video-decode".into()));
+                eprintln!("RUNE_CEF_MEDIA_DIAGNOSTIC software_video_decode=true");
+            }
         }
     }
 }

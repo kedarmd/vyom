@@ -96,6 +96,8 @@ Remote debugging remains disabled in normal runs: the launch strips inherited de
 
 `fixtures/interactive.html` covers asynchronous DOM updates, `requestAnimationFrame`, CSS animation, canvas drawing, link cursor, pointer movement, selection, text editing, clipboard API, and a website dropdown. Point the application at it with `VYOM_CEF_START_URL="file://$PWD/experiments/cef-rune-osr/fixtures/interactive.html"`. `fixtures/media.html` loads a generated local MP4. Run `fixtures/generate-media-fixture.sh [output.mp4]` for the short H.264/AAC fixture. Run `fixtures/generate-f08-media.sh [output-directory] [duration-seconds]` for the 1920×1080 30fps five-minute F08 fixture; outputs default outside the repository under `~/.cache/vyom-dev/f08/`.
 
+To isolate CEF's GPU video decoder from OSR presentation during media diagnosis, set `VYOM_CEF_SOFTWARE_VIDEO_DECODE=1`. This adds Chromium's `disable-accelerated-video-decode` switch only for a browser-process diagnostic run. It is unset by default and does not change the accelerated CEF rendering path.
+
 The application-level stabilization findings, all 23 owner scenarios with distinct result attribution, reproducible build commands, post-change resource sample, media attempt and owner retest checklist are in [the checkpoint report](../../evidence/m0/interactive-stabilization-report.md). Current evidence does not establish working media playback, native clipboard round-trip or full M0/security readiness.
 
 ### Reproduction
