@@ -1,0 +1,26 @@
+# Pinned CEF codec capability probe
+
+Date: 2026-12-04
+Runtime: Rune native Wayland window; CEF X11 Ozone diagnostic backend; accelerated OSR.
+CEF bundle: 158.0.6. The fixture was served over 127.0.0.1:8765.
+
+## Browser-reported canPlayType values
+
+The fixture creates detached HTMLVideoElement/HTMLAudioElement probes and renders their native `canPlayType()` return values in the application:
+
+- `video/mp4; codecs="avc1.42E01E"`: empty (fixture displays `unsupported`)
+- `audio/mp4; codecs="mp4a.40.2"`: empty (fixture displays `unsupported`)
+- `video/webm; codecs="vp9"`: `probably`
+- `audio/webm; codecs="opus"`: `probably`
+
+See [application screenshot](vyom-codec-capability-check.png) and [runtime log](vyom-codec-capability-check-runtime.log).
+
+## Fixture stream formats
+
+`ffprobe -v error -show_entries stream=codec_name,profile,width,height,r_frame_rate,sample_rate,channels -of json experiments/cef-rune-osr/fixtures/media-fixture.mp4` reports H.264 High, 640×360 at 30fps, and AAC-LC, 48kHz mono.
+
+The corresponding WebM reports VP9 Profile 0, 640×360 at 30fps, and Opus, 48kHz mono. That WebM played through the 10.01-second fixture in the prior application run, while this MP4 reports `MEDIA_ERR_SRC_NOT_SUPPORTED` (code 4), `readyState=0`, and `PipelineStatus::DEMUXER_ERROR_NO_SUPPORTED_STREAMS`.
+
+## Interpretation and limits
+
+This directly confirms that the pinned CEF runtime does not advertise the tested H.264/MP4 and AAC/MP4 codec strings, and that its demuxer rejects the MP4's streams. It gives a direct runtime explanation for the local H.264/AAC and F08 no-play result. The exact CEF/Chromium GN arguments and individual internal decoder registrations were not inspected, so attributing this to a particular proprietary-codec build flag remains an inference. No codec binaries were added and no dependencies or security settings were changed.

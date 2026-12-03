@@ -1,13 +1,23 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Vyom media fixture</title>
+<style>body { color: #161616; background: #fff; font: 16px sans-serif; padding: 24px; } #codec-support { font-weight: 600; }</style>
 <h1>Local video + audio fixture</h1>
 <p>Both tracks are generated locally. Use Play and verify video motion and audible tone.</p>
+<p id="codec-support">Checking codec support…</p>
 <video id="media" controls width="640"></video>
 <pre id="status">Not started</pre>
 <script>
   const media = document.querySelector('#media');
   const status = document.querySelector('#status');
+  const probe = document.createElement('video');
+  const audioProbe = document.createElement('audio');
+  document.querySelector('#codec-support').textContent = [
+    `H.264/MP4: ${probe.canPlayType('video/mp4; codecs="avc1.42E01E"') || 'unsupported'}`,
+    `AAC/MP4: ${audioProbe.canPlayType('audio/mp4; codecs="mp4a.40.2"') || 'unsupported'}`,
+    `VP9/WebM: ${probe.canPlayType('video/webm; codecs="vp9"') || 'unsupported'}`,
+    `Opus/WebM: ${audioProbe.canPlayType('audio/webm; codecs="opus"') || 'unsupported'}`,
+  ].join(' | ');
   media.src = new URLSearchParams(location.search).get('src') || 'media-fixture.mp4';
   const events = [];
   let videoFrames = 0;
