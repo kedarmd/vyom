@@ -28,6 +28,9 @@ wrap_app! {
                 return;
             };
 
+            command_line.remove_switch(Some(&"remote-debugging-port".into()));
+            command_line.remove_switch(Some(&"remote-debugging-pipe".into()));
+
             command_line.append_switch(Some(&"no-startup-window".into()));
             command_line.append_switch(Some(&"noerrdialogs".into()));
             command_line.append_switch(Some(&"hide-crash-restore-bubble".into()));
@@ -106,6 +109,9 @@ wrap_browser_process_handler! {
             let Some(command_line) = command_line else {
                 return;
             };
+
+            command_line.remove_switch(Some(&"remote-debugging-port".into()));
+            command_line.remove_switch(Some(&"remote-debugging-pipe".into()));
 
             command_line.append_switch(Some(&"disable-session-crashed-bubble".into()));
             command_line.append_switch(Some(&"enable-logging=stderr".into()));

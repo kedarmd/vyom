@@ -5594,13 +5594,3 @@ dependencies = [
  "syn 3.0.10",
  "winnow",
 ]
-
-[[patch.unused]]
-name = "naga"
-version = "30.0.1"
-source = "git+https://github.com/anomalyco/rune?rev=db60aabee07a81cf388500394b7ba930c1611ea2#db60aabee07a81cf388500394b7ba930c1611ea2"
-
-[[patch.unused]]
-name = "wgpu-hal"
-version = "30.0.1"
-source = "git+https://github.com/anomalyco/rune?rev=db60aabee07a81cf388500394b7ba930c1611ea2#db60aabee07a81cf388500394b7ba930c1611ea2"

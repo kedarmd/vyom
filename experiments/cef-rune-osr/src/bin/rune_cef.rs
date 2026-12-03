@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 
 struct CefFrame {
     id: u64,
+    device_key: rune::compose::DeviceKey,
     texture: Arc<wgpu::Texture>,
 }
 
@@ -19,6 +20,17 @@ struct Shared {
     dirty: AtomicBool,
     scheduled_pump_ms: AtomicU64,
     scheduled_pump_calls: AtomicU64,
+    content_size: AtomicU64,
+    resize_requested: AtomicBool,
+    initial_external_frame: AtomicBool,
+    first_frame_received: AtomicBool,
+    pump_calls: AtomicU64,
+    pump_time_us: AtomicU64,
+    external_frames: AtomicU64,
+    import_time_us: AtomicU64,
+    import_max_us: AtomicU64,
+    last_external_frame: Mutex<Option<Instant>>,
+    pump_thread_id: Mutex<Option<std::thread::ThreadId>>,
     next_frame: AtomicU64,
     last_encoded: AtomicU64,
     last_completed: Arc<AtomicU64>,
@@ -54,9 +66,14 @@ wrap_render_process_handler! {
     struct RendererSandboxProbe;
     impl RenderProcessHandler {
         fn on_web_kit_initialized(&self) {
-            // Linux sandboxes intentionally restrict status queries from inside the process;
-            // the host-side evidence collector reads NSpid/NoNewPrivs/Seccomp from /proc.
-            eprintln!("RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace={}", std::process::id());
+            // Try to record the PID namespace identity for host-side correlation. Chromium's
+            // sandbox may deny this read; namespace-local PID 1 alone is ambiguous.
+            let pid_namespace = std::fs::read_link("/proc/self/ns/pid")
+                .map(|path| path.to_string_lossy().into_owned())
+                .unwrap_or_else(|_| "unavailable".to_owned());
+            let process_args = std::env::args().collect::<Vec<_>>().join(" ");
+            eprintln!("RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace={} pid_namespace={} process_args={:?}",
+                std::process::id(), pid_namespace, process_args);
         }
     }
 }
@@ -83,8 +100,16 @@ wrap_app! {
             command_line: Option<&mut CommandLine>,
         ) {
             let Some(command_line) = command_line else { return };
+            command_line.remove_switch(Some(&"remote-debugging-port".into()));
+            command_line.remove_switch(Some(&"remote-debugging-pipe".into()));
             command_line.append_switch(Some(&"no-startup-window".into()));
             command_line.append_switch(Some(&"enable-logging=stderr".into()));
+            if let Some(vmodule) = std::env::var_os("VYOM_CEF_VMODULE") {
+                command_line.append_switch_with_value(
+                    Some(&"vmodule".into()),
+                    Some(&vmodule.to_string_lossy().as_ref().into()),
+                );
+            }
             if let Some(platform) = std::env::var_os("VYOM_CEF_OZONE_PLATFORM") {
                 command_line.append_switch_with_value(
                     Some(&"ozone-platform".into()),
@@ -104,7 +129,11 @@ wrap_render_handler! {
     struct PageRendererBuilder { renderer: PageRenderer }
     impl RenderHandler {
         fn view_rect(&self, _browser: Option<&mut cef::Browser>, rect: Option<&mut Rect>) {
-            if let Some(rect) = rect { rect.width = 640; rect.height = 360; }
+            let packed = self.renderer.shared.content_size.load(Ordering::Acquire);
+            if let Some(rect) = rect {
+                rect.width = (packed >> 32).max(1) as i32;
+                rect.height = (packed as u32).max(1) as i32;
+            }
         }
 
         #[cfg(all(target_os = "linux", feature = "accelerated_osr"))]
@@ -130,24 +159,41 @@ wrap_render_handler! {
             // CEF reuses accelerated paint buffers as soon as this callback returns. cef-rs
             // imports the external DMA-BUF and synchronously copies it to this device's owned
             // texture, waiting for the copy submission before `import_texture` returns.
+            let import_started = Instant::now();
             let imported = gpu.with(|device, queue| unsafe { handle.import_texture(device, queue) });
+            let import_us = import_started.elapsed().as_micros().min(u64::MAX as u128) as u64;
+            self.renderer.shared.import_time_us.fetch_add(import_us, Ordering::Relaxed);
+            self.renderer.shared.import_max_us.fetch_max(import_us, Ordering::Relaxed);
             let Some(Ok(texture)) = imported else {
                 eprintln!("RUNE_CEF_GPU_IMPORT_FAILED device_lost={}", gpu.is_lost());
                 return;
             };
 
             let id = self.renderer.shared.next_frame.fetch_add(1, Ordering::Relaxed) + 1;
-            let frame = CefFrame { id, texture: Arc::new(texture) };
+            // Discard a frame if Rune replaced or lost the device during the callback.
+            let current_key = self.renderer.shared.gpu.lock().unwrap_or_else(|e| e.into_inner())
+                .as_ref().map(GpuHandle::key);
+            if current_key != Some(gpu.key()) || gpu.is_lost() {
+                eprintln!("RUNE_CEF_GPU_IMPORT_DISCARDED stale_device_key={:?} current_device_key={current_key:?}", gpu.key());
+                return;
+            }
+            let frame = CefFrame { id, device_key: gpu.key(), texture: Arc::new(texture) };
             *self.renderer.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = Some(frame);
+            self.renderer.shared.first_frame_received.store(true, Ordering::Release);
             self.renderer.shared.dirty.store(true, Ordering::Release);
             if id == 1 || id % 60 == 0 {
+                let callback_thread = std::thread::current().id();
+                let on_pump_thread = *self.renderer.shared.pump_thread_id.lock().unwrap_or_else(|e| e.into_inner())
+                    == Some(callback_thread);
                 eprintln!(
-                    "RUNE_CEF_GPU_IMPORT_OK frame={id} capture_counter={} modifier={} dimensions={}x{} renderer_device_key={:?} copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false",
+                    "RUNE_CEF_GPU_IMPORT_OK frame={id} capture_counter={} modifier={} dimensions={}x{} renderer_device_key={:?} import_us={} import_max_us={} cef_callback_thread={callback_thread:?} on_rune_message_pump_thread={on_pump_thread} copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false",
                     info.extra.capture_counter,
                     info.modifier,
                     info.extra.coded_size.width,
                     info.extra.coded_size.height,
                     gpu.key(),
+                    import_us,
+                    self.renderer.shared.import_max_us.load(Ordering::Relaxed),
                 );
             }
             if let Some(waker) = self.renderer.shared.waker.lock().unwrap_or_else(|e| e.into_inner()).clone() {
@@ -208,6 +254,11 @@ impl RuneCefCompositor {
         let key = frame.device_key();
         if self.device_key == Some(key) {
             return;
+        }
+        if let Some(old_key) = self.device_key {
+            eprintln!("RUNE_RENDERER_DEVICE_REPLACED old={old_key:?} new={key:?}; invalidating previous-device frame");
+            *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
+            self.shared.dirty.store(true, Ordering::Release);
         }
         let layout = frame
             .device
@@ -318,9 +369,25 @@ impl Compositor<State> for RuneCefCompositor {
     }
 
     fn render(&mut self, frame: &mut Frame<'_, State>) {
+        let scale = frame.rt.input_scale().max(0.01);
+        let width = (frame.size.0 as f32 / scale).round().max(1.0) as u32;
+        let height = (frame.size.1 as f32 / scale).round().max(1.0) as u32;
+        let packed = (u64::from(width) << 32) | u64::from(height);
+        if self.shared.content_size.swap(packed, Ordering::AcqRel) != packed {
+            self.shared.resize_requested.store(true, Ordering::Release);
+            self.shared.dirty.store(true, Ordering::Release);
+            eprintln!("RUNE_CEF_VIEWPORT_RESIZE width={width} height={height} input_scale={scale:.3} physical={}x{}", frame.size.0, frame.size.1);
+        }
         if let Some(gpu) = frame.gpu_handle() {
             let mut shared_gpu = self.shared.gpu.lock().unwrap_or_else(|e| e.into_inner());
-            if shared_gpu.as_ref().is_none_or(|old| old.key() != gpu.key()) {
+            if gpu.is_lost() {
+                eprintln!("RUNE_RENDERER_DEVICE_LOST key={:?}; invalidating imported frame", gpu.key());
+                *shared_gpu = None;
+                *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
+            } else if shared_gpu.as_ref().is_none_or(|old| old.key() != gpu.key()) {
+                if shared_gpu.as_ref().is_some_and(|old| old.key() != gpu.key()) {
+                    *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
+                }
                 eprintln!(
                     "RUNE_RENDERER_DEVICE_READY key={:?} external_dmabuf_feature={}",
                     gpu.key(),
@@ -330,6 +397,13 @@ impl Compositor<State> for RuneCefCompositor {
                         .contains(wgpu::Features::VULKAN_EXTERNAL_MEMORY_DMA_BUF)
                 );
                 *shared_gpu = Some(gpu);
+            }
+        } else {
+            let mut shared_gpu = self.shared.gpu.lock().unwrap_or_else(|e| e.into_inner());
+            if shared_gpu.as_ref().is_some_and(GpuHandle::is_lost) {
+                eprintln!("RUNE_RENDERER_DEVICE_LOST handle_unavailable=true; invalidating imported frame");
+                *shared_gpu = None;
+                *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
             }
         }
         self.prepare_device(frame);
@@ -341,6 +415,7 @@ impl Compositor<State> for RuneCefCompositor {
             .lock()
             .unwrap_or_else(|e| e.into_inner())
             .as_ref()
+            .filter(|f| f.device_key == frame.device_key())
             .map(|f| (f.id, f.texture.clone()))
         else {
             return;
@@ -430,7 +505,6 @@ impl Compositor<State> for RuneCefCompositor {
                 frame.size.0, frame.size.1
             );
         }
-        self.shared.last_encoded.store(id, Ordering::Release);
     }
 
     fn release_gpu(&mut self) {
@@ -441,6 +515,7 @@ impl Compositor<State> for RuneCefCompositor {
         self.bind_group = None;
         self.bound_texture = None;
         *self.shared.gpu.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        *self.shared.frame.lock().unwrap_or_else(|e| e.into_inner()) = None;
     }
 }
 
@@ -467,6 +542,8 @@ fn init() -> State {
 
 fn setup(state: &mut State, waker: Waker) {
     *state.shared.waker.lock().unwrap_or_else(|e| e.into_inner()) = Some(waker);
+    state.shared.content_size.store((960_u64 << 32) | 600, Ordering::Release);
+    state.shared.initial_external_frame.store(true, Ordering::Release);
     let app = CEF_APP
         .with(|slot| slot.borrow_mut().take())
         .expect("CEF initialized before Rune");
@@ -483,7 +560,11 @@ fn setup(state: &mut State, waker: Waker) {
         shared: state.shared.clone(),
     });
     let mut client = PageClientBuilder::new(renderer, life_span);
-    let html = "data:text/html,<html><body style='background:%2316202c;color:white;font:32px sans-serif'><h1>Vyom Rune accelerated CEF</h1><p id='frame'>Actual CEF GPU frame 0</p><script>let n=0;setInterval(()=>document.getElementById('frame').textContent='Actual CEF GPU frame '+(++n),100)</script></body></html>";
+    let html = if std::env::var_os("VYOM_CEF_STATIC_PAGE").is_some() {
+        "data:text/html,<html><body style='background:%2316202c;color:white;font:32px sans-serif'><h1>Vyom Rune static CEF page</h1><p>Idle measurement fixture</p></body></html>"
+    } else {
+        "data:text/html,<html><body style='background:%2316202c;color:white;font:32px sans-serif'><h1>Vyom Rune accelerated CEF</h1><p id='frame'>Actual CEF GPU frame 0</p><script>let n=0;setInterval(()=>document.getElementById('frame').textContent='Actual CEF GPU frame '+(++n),100)</script></body></html>"
+    };
     let browser = browser_host_create_browser_sync(
         Some(&window),
         Some(&mut client),
@@ -501,24 +582,63 @@ fn setup(state: &mut State, waker: Waker) {
 }
 
 fn poll(state: &mut State, _now: f64, tx: &mut Tx) -> bool {
-    // CEF requests wake this pump early; the 33ms cap is its documented maximum regular
-    // interval when no schedule callback arrives. A pump alone never redraws Rune.
+    let pump_started = Instant::now();
+    let current_thread = std::thread::current().id();
+    *state.shared.pump_thread_id.lock().unwrap_or_else(|e| e.into_inner()) = Some(current_thread);
+    if state.shared.resize_requested.swap(false, Ordering::AcqRel) {
+        if let Some(host) = state.browser.as_mut().and_then(|browser| browser.handle.host()) {
+            host.was_resized();
+        }
+    }
+    // External begin frames drive animated content. Static content relies on CEF's message
+    // pump and avoids repeatedly forcing captures.
     if let Some(host) = state
         .browser
         .as_mut()
         .and_then(|browser| browser.handle.host())
     {
-        host.send_external_begin_frame();
+        let now = Instant::now();
+        let due = state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner())
+            .is_none_or(|last| now.duration_since(last) >= Duration::from_millis(33));
+        let initial = state.shared.initial_external_frame.swap(false, Ordering::AcqRel);
+        let animated = std::env::var_os("VYOM_CEF_STATIC_PAGE").is_none();
+        let needs_frames = animated || !state.shared.first_frame_received.load(Ordering::Acquire);
+        if initial || (needs_frames && due) {
+            host.send_external_begin_frame();
+            state.shared.external_frames.fetch_add(1, Ordering::Relaxed);
+            *state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner()) = Some(now);
+        }
     }
     do_message_loop_work();
+    let pump_us = pump_started.elapsed().as_micros().min(u64::MAX as u128) as u64;
+    state.shared.pump_time_us.fetch_add(pump_us, Ordering::Relaxed);
+    let pumps = state.shared.pump_calls.fetch_add(1, Ordering::Relaxed) + 1;
+    if pumps % 300 == 0 {
+        eprintln!("RUNE_CEF_PUMP_STATS calls={pumps} avg_pump_us={} scheduled_callbacks={} external_begin_frames={} import_total_us={} import_max_us={}",
+            state.shared.pump_time_us.load(Ordering::Relaxed) / pumps,
+            state.shared.scheduled_pump_calls.load(Ordering::Relaxed),
+            state.shared.external_frames.load(Ordering::Relaxed),
+            state.shared.import_time_us.load(Ordering::Relaxed),
+            state.shared.import_max_us.load(Ordering::Relaxed));
+    }
     if !state.shared.closing.load(Ordering::Acquire) {
-        let delay = state
-            .shared
-            .scheduled_pump_ms
-            .swap(u64::MAX, Ordering::AcqRel)
-            .min(33)
-            .max(1);
-        tx.wake_after(Duration::from_millis(delay));
+        let scheduled = state.shared.scheduled_pump_ms.swap(u64::MAX, Ordering::AcqRel);
+        let needs_frames = std::env::var_os("VYOM_CEF_STATIC_PAGE").is_none()
+            || !state.shared.first_frame_received.load(Ordering::Acquire);
+        let animation_delay = if needs_frames {
+            let last = *state.shared.last_external_frame.lock().unwrap_or_else(|e| e.into_inner());
+            Some(last.map_or(Duration::ZERO, |at| Duration::from_millis(33).saturating_sub(at.elapsed())))
+        } else {
+            None
+        };
+        let delay = animation_delay.into_iter().map(|d| d.as_millis().min(u64::MAX as u128) as u64)
+            .chain((scheduled != u64::MAX).then_some(scheduled))
+            .min();
+        if let Some(delay) = delay {
+            // CEF supplies the due time through OnScheduleMessagePumpWork. Animated
+            // windowless pages also request the next external frame at 30 fps.
+            tx.wake_after(Duration::from_millis(delay.max(1)));
+        }
     }
     state.shared.dirty.swap(false, Ordering::AcqRel)
 }
@@ -575,6 +695,15 @@ fn on_close(state: &mut State, _tx: &mut Tx) {
         }
     }
     state.app.take();
+    let pumps = state.shared.pump_calls.load(Ordering::Relaxed);
+    eprintln!("RUNE_CEF_PUMP_FINAL calls={pumps} avg_pump_us={} scheduled_callbacks={} external_begin_frames={} imports={} import_total_us={} import_max_us={} static_page={}",
+        if pumps == 0 { 0 } else { state.shared.pump_time_us.load(Ordering::Relaxed) / pumps },
+        state.shared.scheduled_pump_calls.load(Ordering::Relaxed),
+        state.shared.external_frames.load(Ordering::Relaxed),
+        state.shared.next_frame.load(Ordering::Relaxed),
+        state.shared.import_time_us.load(Ordering::Relaxed),
+        state.shared.import_max_us.load(Ordering::Relaxed),
+        std::env::var_os("VYOM_CEF_STATIC_PAGE").is_some());
 }
 
 fn view(_state: &State, _cx: &mut Cx<State>) -> El {
@@ -605,6 +734,7 @@ fn main() {
         no_sandbox: false as _,
         windowless_rendering_enabled: true as _,
         external_message_pump: true as _,
+        remote_debugging_port: 0,
         ..Default::default()
     };
     assert_eq!(

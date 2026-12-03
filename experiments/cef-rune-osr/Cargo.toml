@@ -24,7 +24,5 @@ libc = "0.2"
 # Rune requires these exact workspace-patched revisions; pin to the same Rune commit.
 [patch.crates-io]
 parley_engine = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
-naga = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
-wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
 winit = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
 sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }

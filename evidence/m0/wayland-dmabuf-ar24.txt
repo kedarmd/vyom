@@ -1,0 +1,9 @@
+interface: 'zwp_linux_dmabuf_v1',                        version:  5, name: 72
+	main device: 0xE280 (/dev/dri/card1 or /dev/dri/renderD128)
+		target device: 0xE280 (/dev/dri/card1 or /dev/dri/renderD128)
+		flags: none
+		0x34325241 = 'AR24'; 0x0000000000000000 = LINEAR
+		0x34325241 = 'AR24'; 0x0100000000000001 = INTEL_X_TILED
+		0x34325241 = 'AR24'; 0x0100000000000002 = INTEL_Y_TILED
+		0x34325241 = 'AR24'; 0x0100000000000004 = INTEL_Y_TILED_CCS
+		0x34325241 = 'AR24'; 0x00ffffffffffffff = INVALID

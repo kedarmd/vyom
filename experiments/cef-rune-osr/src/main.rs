@@ -426,6 +426,7 @@ fn main() -> std::process::ExitCode {
         no_sandbox: false as _,
         windowless_rendering_enabled: true as _,
         external_message_pump: true as _,
+        remote_debugging_port: 0,
         ..Default::default()
     };
     assert_eq!(

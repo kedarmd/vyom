@@ -1,0 +1,24 @@
+   Compiling vyom-cef-rune-osr v0.1.0 (/home/kedarmd/dev/vyom/experiments/cef-rune-osr)
+    Finished `dev` profile [unoptimized] target(s) in 9.01s
+     Running `/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef`
+RUNE_CEF_PUMP_SCHEDULED count=1 delay_ms=0
+rune: first frame took 10984 ms (setup 10849 ms, init 0 ms, first view 5 ms, window and GPU 130 ms); the slowest is setup in `main` before `run`: start slow work from `on_ready`. (debug builds only; RUNE_PERF_WARN=0 silences)
+rune: `poll` blocked 49 ms (CPU 8 ms) on the main thread: move IO off it with `rune::Latest` or a thread. (debug builds only; RUNE_PERF_WARN=0 silences)
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1
+[872690:872690:1203/183349.313117:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1
+rune: GPU "Intel(R) UHD Graphics (ICL GT1)" (wgpu; Vulkan, IntegratedGpu, 0000:00:02.0): the compositor's GPU; compositor on 0000:00:02.0
+[873284:873338:1203/183349.462373:ERROR:components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.cc:939] Unable to allocate frame for first frame capture: OOM?
+RUNE_CEF_VIEWPORT_RESIZE width=1267 height=1386 input_scale=1.000 physical=1267x1386
+RUNE_RENDERER_DEVICE_READY key=DeviceKey(0) external_dmabuf_feature=true
+RUNE_CEF_PUMP_STATS calls=300 avg_pump_us=1099 scheduled_callbacks=159 external_begin_frames=86 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=600 avg_pump_us=649 scheduled_callbacks=264 external_begin_frames=185 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=900 avg_pump_us=485 scheduled_callbacks=367 external_begin_frames=287 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=1200 avg_pump_us=407 scheduled_callbacks=490 external_begin_frames=400 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=1500 avg_pump_us=365 scheduled_callbacks=588 external_begin_frames=501 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=1800 avg_pump_us=320 scheduled_callbacks=689 external_begin_frames=600 import_total_us=0 import_max_us=0
+RUNE_TEST_AUTOCLOSE requested_after_secs=22
+RUNE_CEF_ON_BEFORE_CLOSE observed
+RUNE_CEF_BROWSER_REFERENCE_RELEASED after=OnBeforeClose
+RUNE_GPU_DRAIN_COMPLETE frame=0
