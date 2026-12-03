@@ -1,0 +1,10 @@
+root_pid=787360
+renderer_callbacks=3 callback_namespace_pids=[1, 1, 1]
+remote_debugging_switch_present=False
+host_pid=787907 NSpid=787907 36 1 NoNewPrivs=1 Seccomp=2 argv=/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack
+host_pid=787850 NSpid=787850 15 1 NoNewPrivs=1 Seccomp=2 argv=/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack
+host_pid=787849 NSpid=787849 14 1 NoNewPrivs=1 Seccomp=2 argv=/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack
+host_pid=787812 NSpid=787812 4 1 NoNewPrivs=1 Seccomp=2 argv=/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack
+PASS renderer callback correlates with seccomp-filtered PID namespace process count=4
+PASS remote debugging disabled in process tree
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1

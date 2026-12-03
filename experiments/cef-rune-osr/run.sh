@@ -16,4 +16,4 @@ case "$mode" in
   accelerated) cargo_args=(); target_args=(--bin vyom-cef-rune-osr) ;;
   *) echo "VYOM_CEF_MODE must be cpu, accelerated, or rune" >&2; exit 2 ;;
 esac
-nice -n 10 ionice -c2 -n7 cargo run --manifest-path experiments/cef-rune-osr/Cargo.toml "${cargo_args[@]}" "${target_args[@]}" -- "$@"
+nice -n 10 ionice -c2 -n7 cargo run --locked --manifest-path experiments/cef-rune-osr/Cargo.toml "${cargo_args[@]}" "${target_args[@]}" -- "$@"

@@ -2,7 +2,7 @@ use cef::{
     self, BrowserProcessHandler, ImplBrowserProcessHandler, WrapBrowserProcessHandler, rc::Rc, *,
 };
 use cef::{ImplRequestContextHandler, RequestContextHandler, WrapRequestContextHandler};
-use std::cell::RefCell;
+use std::{cell::RefCell, sync::Arc};
 
 #[derive(Clone)]
 pub struct OsrApp {}
@@ -63,10 +63,6 @@ wrap_app! {
                     Some(&"gpu_init=2,gpu_process_host=2,gpu_data_manager_impl_private=2,shared_image_factory=2,gpu_memory_buffer_factory_native_pixmap=2,gl_surface_egl=2,egl_util=2,gmb_video_frame_pool_context_provider_impl=2,mappable_shared_image_video_frame_pool=2,renderable_mappable_shared_image_video_frame_pool=2,frame_sink_video_capturer_impl=2".into()),
                 );
             }
-            command_line.append_switch_with_value(
-                Some(&"remote-debugging-port".into()),
-                Some(&"9229".into()),
-            );
         }
 
         fn browser_process_handler(&self) -> Option<cef::BrowserProcessHandler> {
@@ -129,6 +125,7 @@ pub struct OsrRenderHandler {
     size: std::rc::Rc<RefCell<winit::dpi::LogicalSize<f32>>>,
     _device: wgpu::Device,
     _queue: wgpu::Queue,
+    redraw: Arc<dyn Fn() + Send + Sync>,
 }
 
 impl OsrRenderHandler {
@@ -137,6 +134,7 @@ impl OsrRenderHandler {
         _queue: wgpu::Queue,
         device_scale_factor: f32,
         size: winit::dpi::LogicalSize<f32>,
+        redraw: Arc<dyn Fn() + Send + Sync>,
     ) -> (Self, std::rc::Rc<RefCell<winit::dpi::LogicalSize<f32>>>) {
         let size = std::rc::Rc::new(RefCell::new(size));
         (
@@ -145,6 +143,7 @@ impl OsrRenderHandler {
                 device_scale_factor,
                 _device,
                 _queue,
+                redraw,
             },
             size,
         )
@@ -315,6 +314,7 @@ wrap_render_handler! {
             TEXTURE.with_borrow_mut(|texture| {
                 texture.replace(bind_group);
             });
+            (self.handler.redraw)();
         }
 
         #[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
@@ -443,6 +443,7 @@ wrap_render_handler! {
             TEXTURE.with_borrow_mut(|texture| {
                 texture.replace(bind_group);
             });
+            (self.handler.redraw)();
         }
     }
 }
@@ -457,21 +458,46 @@ thread_local! {
     pub static TEXTURE: RefCell<Option<wgpu::BindGroup>> = const { RefCell::new(None) };
 }
 
+#[derive(Clone)]
+pub(crate) struct BrowserLifeSpan {
+    pub closed: Arc<std::sync::atomic::AtomicBool>,
+}
+
+wrap_life_span_handler! {
+    pub(crate) struct LifeSpanHandlerBuilder { life_span: BrowserLifeSpan }
+    impl LifeSpanHandler {
+        fn on_before_close(&self, _browser: Option<&mut Browser>) {
+            self.life_span.closed.store(true, std::sync::atomic::Ordering::Release);
+            eprintln!("CEF_ON_BEFORE_CLOSE observed");
+        }
+    }
+}
+
 wrap_client! {
     pub(crate) struct ClientBuilder {
         render_handler: RenderHandler,
+        life_span_handler: LifeSpanHandler,
     }
 
     impl Client {
         fn render_handler(&self) -> Option<cef::RenderHandler> {
             Some(self.render_handler.clone())
         }
+        fn life_span_handler(&self) -> Option<cef::LifeSpanHandler> {
+            Some(self.life_span_handler.clone())
+        }
     }
 }
 
 impl ClientBuilder {
-    pub(crate) fn build(render_handler: OsrRenderHandler) -> Client {
-        Self::new(RenderHandlerBuilder::build(render_handler))
+    pub(crate) fn build(
+        render_handler: OsrRenderHandler,
+        closed: Arc<std::sync::atomic::AtomicBool>,
+    ) -> Client {
+        Self::new(
+            RenderHandlerBuilder::build(render_handler),
+            LifeSpanHandlerBuilder::new(BrowserLifeSpan { closed }),
+        )
     }
 }
 

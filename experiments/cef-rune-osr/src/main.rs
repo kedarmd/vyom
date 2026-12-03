@@ -1,7 +1,15 @@
 mod webrender;
 
 use cef::{args::Args, *};
-use std::{cell::RefCell, process::ExitCode, sync::Arc, thread::sleep, time::Duration};
+use std::{
+    cell::RefCell,
+    process::ExitCode,
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    },
+    time::{Duration, Instant},
+};
 use wgpu::{Backends, CurrentSurfaceTexture, util::DeviceExt};
 use winit::{
     application::ApplicationHandler,
@@ -236,12 +244,14 @@ impl State {
 struct App {
     state: Option<State>,
     browser: Option<Browser>,
+    closing_since: Option<Instant>,
 }
 
 struct Browser {
     browser: cef::Browser,
     size: std::rc::Rc<RefCell<winit::dpi::LogicalSize<f32>>>,
     fixed_view_size: bool,
+    closed: Arc<AtomicBool>,
 }
 
 impl App {
@@ -249,6 +259,7 @@ impl App {
         App {
             state: None,
             browser: None,
+            closing_since: None,
         }
     }
 }
@@ -298,11 +309,14 @@ impl ApplicationHandler for App {
             "CEF_OSR_VIEW_REQUEST size={}x{} fixed={fixed_view_size}",
             view_size.width, view_size.height
         );
+        let redraw_window = window.clone();
+        let redraw: Arc<dyn Fn() + Send + Sync> = Arc::new(move || redraw_window.request_redraw());
         let (render_handler, browser_size) = OsrRenderHandler::new(
             self.state.as_ref().unwrap().device.clone(),
             self.state.as_ref().unwrap().queue.clone(),
             device_scale_factor as _,
             view_size,
+            redraw,
         );
 
         let browser_settings = BrowserSettings {
@@ -316,9 +330,10 @@ impl ApplicationHandler for App {
             )),
         );
 
+        let closed = Arc::new(AtomicBool::new(false));
         let browser = cef::browser_host_create_browser_sync(
             Some(&window_info),
-            Some(&mut ClientBuilder::build(render_handler)),
+            Some(&mut ClientBuilder::build(render_handler, closed.clone())),
             Some(&"data:text/html,<html><body style='background:%2316202c;color:white;font:32px sans-serif'><h1>Vyom CEF OSR fixture</h1><p id='frame'>Actual CEF rendered content, frame 0</p><script>let n=0;setInterval(()=>document.getElementById('frame').textContent='Actual CEF rendered content, frame '+(++n),100)</script></body></html>".into()),
             Some(&browser_settings),
             None,
@@ -330,24 +345,26 @@ impl ApplicationHandler for App {
             browser: browser.unwrap(),
             size: browser_size,
             fixed_view_size,
+            closed,
         });
 
         window.request_redraw();
     }
 
-    fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
+    fn window_event(&mut self, _event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
         let state = self.state.as_mut().unwrap();
         match event {
             WindowEvent::CloseRequested => {
-                event_loop.exit();
+                if self.closing_since.is_none() {
+                    self.closing_since = Some(Instant::now());
+                    if let Some(host) = self.browser.as_mut().and_then(|b| b.browser.host()) {
+                        host.close_browser(true as _);
+                    }
+                    eprintln!("CEF_BROWSER_CLOSE_REQUESTED");
+                }
             }
             WindowEvent::RedrawRequested => {
-                #[cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))]
-                if let Some(host) = self.browser.as_mut().and_then(|b| b.browser.host()) {
-                    host.send_external_begin_frame();
-                }
                 state.render();
-                state.get_window().request_redraw();
             }
             WindowEvent::Resized(size) => {
                 state.resize(size);
@@ -423,21 +440,76 @@ fn main() -> std::process::ExitCode {
 
     let mut event_loop = EventLoop::new().unwrap();
 
-    event_loop.set_control_flow(ControlFlow::Poll);
+    event_loop.set_control_flow(ControlFlow::Wait);
 
     let mut app = App::new();
+    let mut exit_requested = false;
+    let auto_close_after = std::env::var("VYOM_CEF_AUTOCLOSE_SECS").ok().map(|value| {
+        value
+            .parse::<u64>()
+            .expect("VYOM_CEF_AUTOCLOSE_SECS must be an integer")
+    });
+    let event_loop_started = Instant::now();
     let ret = loop {
-        do_message_loop_work();
-        let timeout = Some(Duration::ZERO);
-        let status = event_loop.pump_app_events(timeout, &mut app);
-
-        if let PumpStatus::Exit(exit_code) = status {
-            break ExitCode::from(exit_code as u8);
+        if !exit_requested
+            && app.closing_since.is_none()
+            && auto_close_after
+                .is_some_and(|seconds| event_loop_started.elapsed() >= Duration::from_secs(seconds))
+            && let Some(host) = app.browser.as_mut().and_then(|b| b.browser.host())
+        {
+            host.close_browser(true as _);
+            app.closing_since = Some(Instant::now());
+            exit_requested = true;
+            eprintln!(
+                "CEF_TEST_AUTOCLOSE requested_after_secs={}",
+                auto_close_after.unwrap()
+            );
         }
+        if let Some(host) = app
+            .browser
+            .as_mut()
+            .and_then(|browser| browser.browser.host())
+        {
+            host.send_external_begin_frame();
+        }
+        do_message_loop_work();
+        let status = event_loop.pump_app_events(Some(Duration::from_millis(16)), &mut app);
 
-        sleep(Duration::from_millis(1000 / 17));
+        if app
+            .browser
+            .as_ref()
+            .is_some_and(|browser| browser.closed.load(Ordering::Acquire))
+        {
+            app.browser.take();
+            eprintln!("CEF_BROWSER_REFERENCE_RELEASED after=OnBeforeClose");
+            break ExitCode::SUCCESS;
+        }
+        if app
+            .closing_since
+            .is_some_and(|started| started.elapsed() >= Duration::from_secs(5))
+        {
+            eprintln!("CEF_BROWSER_CLOSE_TIMEOUT timeout_ms=5000; exiting without cef::shutdown");
+            std::process::exit(70);
+        }
+        if let PumpStatus::Exit(exit_code) = status {
+            if !exit_requested {
+                exit_requested = true;
+                if let Some(host) = app.browser.as_mut().and_then(|b| b.browser.host()) {
+                    host.close_browser(true as _);
+                    app.closing_since = Some(Instant::now());
+                    eprintln!("CEF_EVENT_LOOP_EXIT_CLOSE_REQUESTED exit_code={exit_code}");
+                } else {
+                    break ExitCode::from(exit_code as u8);
+                }
+            }
+        }
     };
+    app.browser.take();
+    webrender::TEXTURE.with_borrow_mut(|texture| {
+        texture.take();
+    });
     cef::shutdown();
+    eprintln!("CEF_SHUTDOWN_COMPLETE");
     ret
 }
 

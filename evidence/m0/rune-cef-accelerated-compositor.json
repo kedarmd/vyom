@@ -1,0 +1,47 @@
+[
+  {
+    "address": "0x55f21a587600",
+    "mapped": true,
+    "hidden": false,
+    "visible": true,
+    "acceptsInput": true,
+    "at": [
+      1285,
+      46
+    ],
+    "size": [
+      1267,
+      1386
+    ],
+    "workspace": {
+      "address": "2",
+      "id": 2,
+      "type": "normal",
+      "name": "2"
+    },
+    "floating": false,
+    "monitor": 1,
+    "class": "",
+    "title": "Vyom Rune accelerated CEF",
+    "initialClass": "",
+    "initialTitle": "Vyom Rune accelerated CEF",
+    "pid": 787360,
+    "xwayland": false,
+    "pinned": false,
+    "pinFullscreened": false,
+    "fullscreen": 0,
+    "fullscreenClient": 0,
+    "fullscreenHandler": "default",
+    "allowedOverFullscreen": true,
+    "grouped": [],
+    "tags": [],
+    "swallowing": "0x0",
+    "focusHistoryID": 1,
+    "inhibitingIdle": false,
+    "xdgTag": "",
+    "xdgDescription": "",
+    "contentType": "none",
+    "tearingHint": false,
+    "stableId": "18000070"
+  }
+]
