@@ -3,10 +3,43 @@
 <title>Vyom media fixture</title>
 <h1>Local video + audio fixture</h1>
 <p>Both tracks are generated locally. Use Play and verify video motion and audible tone.</p>
-<video id="media" controls width="640" src="media-fixture.mp4"></video>
-<p id="status">Not started</p>
+<video id="media" controls width="640"></video>
+<pre id="status">Not started</pre>
 <script>
   const media = document.querySelector('#media');
-  media.addEventListener('playing', () => document.querySelector('#status').textContent = `Playing; audio=${media.audioTracks?.length ?? 'track count unavailable'}`);
-  media.addEventListener('error', () => document.querySelector('#status').textContent = `Media error ${media.error?.code ?? 'unknown'}`);
+  const status = document.querySelector('#status');
+  media.src = new URLSearchParams(location.search).get('src') || 'media-fixture.mp4';
+  const events = [];
+  let videoFrames = 0;
+  const snapshot = () => {
+    const quality = media.getVideoPlaybackQuality?.();
+    const state = {
+      currentSrc: media.currentSrc,
+      currentTime: Number(media.currentTime.toFixed(2)),
+      duration: Number.isFinite(media.duration) ? Number(media.duration.toFixed(2)) : null,
+      paused: media.paused,
+      readyState: media.readyState,
+      networkState: media.networkState,
+      videoWidth: media.videoWidth,
+      videoHeight: media.videoHeight,
+      error: media.error ? { code: media.error.code, message: media.error.message } : null,
+      audioTracks: media.audioTracks?.length ?? 'API unavailable',
+      videoFrames,
+      totalVideoFrames: quality?.totalVideoFrames ?? null,
+      droppedVideoFrames: quality?.droppedVideoFrames ?? null,
+      events: events.slice(-12),
+    };
+    status.textContent = JSON.stringify(state, null, 2);
+    const title = `Vyom media ${state.currentTime}s ready=${state.readyState} frames=${videoFrames} total=${state.totalVideoFrames ?? 'na'} dropped=${state.droppedVideoFrames ?? 'na'} audio=${state.audioTracks} error=${state.error?.code ?? 0}`;
+    if (document.title !== title) document.title = title;
+  };
+  for (const name of ['loadstart', 'loadedmetadata', 'loadeddata', 'canplay', 'play', 'playing', 'waiting', 'stalled', 'suspend', 'ended', 'error']) {
+    media.addEventListener(name, () => { events.push(name); snapshot(); });
+  }
+  if ('requestVideoFrameCallback' in media) {
+    const nextFrame = () => media.requestVideoFrameCallback(() => { videoFrames++; snapshot(); nextFrame(); });
+    nextFrame();
+  }
+  setInterval(snapshot, 500);
+  snapshot();
 </script>

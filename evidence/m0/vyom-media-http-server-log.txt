@@ -1,0 +1,9 @@
+Agent's 2026-12-03 loopback HTTP fixture logs (127.0.0.1:8765):
+
+[23:35:09] GET /experiments/cef-rune-osr/fixtures/media.html HTTP/1.1 -> 200
+[23:35:09] GET /experiments/cef-rune-osr/fixtures/media-fixture.mp4 HTTP/1.1 -> 200
+
+[23:43:14] GET /experiments/cef-rune-osr/fixtures/media.html?src=vyom-f08-1080p-5m.mp4 HTTP/1.1 -> 200
+[23:43:15] GET /experiments/cef-rune-osr/fixtures/vyom-f08-1080p-5m.mp4 HTTP/1.1 -> 200
+
+The F08 client then closed the response while the Python test server was copying the large file, logging ConnectionResetError. The page had already reported CEF media error code 4 with currentTime 0, readyState 0 and no decoded frames. This is an attempted no-play result, not a five-minute playback measurement.

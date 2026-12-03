@@ -1,0 +1,11 @@
+Agent observation, 2026-12-03, while the local VP9/Opus fixture played:
+
+Command: pactl list sink-inputs
+
+Sink Input #467
+application.name = "Chromium"
+application.process.binary = "rune_cef"
+media.name = "Playback"
+pulse.corked = "false"
+
+The generated WebM contains one Opus audio stream. This confirms an active, uncorked PipeWire stream attributed to the app during playback. It does not establish that the agent perceptually heard the test tone.
