@@ -18,6 +18,7 @@ struct Shared {
     frames: Mutex<Vec<Option<CefFrame>>>,
     popup_frames: Mutex<Vec<Option<CefFrame>>>,
     addresses: Mutex<Vec<String>>,
+    selected_text: Mutex<Vec<String>>,
     popup_state: Mutex<Vec<(bool, Rect)>>,
     waker: Mutex<Option<Waker>>,
     dirty: AtomicBool,
@@ -181,6 +182,19 @@ wrap_render_handler! {
             states[self.renderer.tab].1 = rect.clone();
             eprintln!("RUNE_CEF_POPUP_SIZE tab={} x={} y={} width={} height={}", self.renderer.tab, rect.x, rect.y, rect.width, rect.height);
             self.renderer.shared.dirty.store(true, Ordering::Release);
+        }
+
+        fn on_text_selection_changed(
+            &self,
+            _browser: Option<&mut cef::Browser>,
+            selected_text: Option<&CefString>,
+            _selected_range: Option<&Range>,
+        ) {
+            let text = selected_text.map(|text| text.to_string()).unwrap_or_default();
+            let mut selections = self.renderer.shared.selected_text.lock().unwrap_or_else(|e| e.into_inner());
+            if selections.len() <= self.renderer.tab { selections.resize(self.renderer.tab + 1, String::new()); }
+            selections[self.renderer.tab] = text.clone();
+            eprintln!("RUNE_CEF_SELECTION_CHANGED tab={} bytes={}", self.renderer.tab, text.len());
         }
 
         #[cfg(all(target_os = "linux", feature = "accelerated_osr"))]
@@ -931,6 +945,16 @@ fn capture_browser_key(state: &mut State, event: &rune::KeyEvent, tx: &mut Tx) -
             }
         });
         return true;
+    }
+    if event.is_command('c') {
+        let selected = state.shared.selected_text.lock().unwrap_or_else(|e| e.into_inner())
+            .get(state.active_tab).cloned().unwrap_or_default();
+        if !selected.is_empty() {
+            eprintln!("RUNE_CEF_CLIPBOARD_COPY_OUT bytes={}", selected.len());
+            tx.copy(selected);
+        } else {
+            eprintln!("RUNE_CEF_CLIPBOARD_COPY_OUT_EMPTY");
+        }
     }
     send_browser_key(&host, event);
     eprintln!("RUNE_CEF_KEY tab={} key={:?} code={} shift={} ctrl={} alt={} logo={}", state.active_tab, event.key, code, event.mods.shift, event.mods.ctrl, event.mods.alt, event.mods.logo);

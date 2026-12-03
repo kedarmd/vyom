@@ -102,7 +102,7 @@ To isolate CEF's GPU video decoder from OSR presentation during media diagnosis,
 
 The application-level stabilization findings, all 23 owner scenarios with distinct result attribution, reproducible build commands, post-change resource sample, media codec comparison, F08 no-play sample and owner retest checklist are in [the checkpoint report](../../evidence/m0/interactive-stabilization-report.md). VP9/Opus local playback works for the 10-second fixture; H.264/AAC and full M0/security readiness remain unresolved.
 
-For web-content Ctrl+V, the app reads the native clipboard asynchronously through Rune and sends the resulting UTF-16 text to the focused CEF field. This direction passed the local application fixture check. Copying a web selection back to the native Wayland clipboard remains unresolved; see the report for the live failure evidence.
+For web-content Ctrl+V, the app reads the native clipboard asynchronously through Rune and sends the resulting UTF-16 text to the focused CEF field. For Ctrl+C, CEF's `on_text_selection_changed` callback updates per-tab selected text and Rune writes the active tab's selection through `Tx::copy` to the native clipboard. Both directions passed local application checks: selected web text was read by `wl-paste`, then pasted into a Rune address field and a separate native Zenity entry. See the report for screenshots and runtime logs.
 
 ### Reproduction
 
