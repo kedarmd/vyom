@@ -1,0 +1,137 @@
+    Finished `dev` profile [unoptimized] target(s) in 0.78s
+     Running `/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef`
+RUNE_CEF_PUMP_SCHEDULED count=1 delay_ms=0
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-youtube-check"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-youtube-check"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-youtube-check"
+rune: first frame took 1587 ms (setup 1357 ms, init 0 ms, first view 41 ms, window and GPU 189 ms); the slowest is setup in `main` before `run`: start slow work from `on_ready`. (debug builds only; RUNE_PERF_WARN=0 silences)
+rune: `poll` blocked 33 ms (CPU 3 ms) on the main thread: move IO off it with `rune::Latest` or a thread. (debug builds only; RUNE_PERF_WARN=0 silences)
+[1412169:1412169:1203/230523.999431:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-youtube-check"
+rune: GPU "Intel(R) UHD Graphics (ICL GT1)" (wgpu; Vulkan, IntegratedGpu, 0000:00:02.0): the compositor's GPU; compositor on 0000:00:02.0
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-youtube-check"
+RUNE_CEF_VIEWPORT_RESIZE width=1251 height=1282 input_scale=1.000 physical=1267x1386
+RUNE_RENDERER_DEVICE_READY key=DeviceKey(0) external_dmabuf_feature=true
+RUNE_CEF_PAGE_TITLE tab=1 title="httpbin.org/forms/post"
+RUNE_CEF_PAGE_TITLE tab=0 title="Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film - YouTube"
+RUNE_CEF_GPU_IMPORT_OK frame=1 capture_counter=0 modifier=72057594037927937 dimensions=944x496 renderer_device_key=DeviceKey(0) import_us=4147 import_max_us=4147 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-youtube-check"
+RUNE_CEF_PUMP_STATS calls=300 avg_pump_us=2050 loading=[true, false] scheduled_callbacks=206 external_begin_frames=91 import_total_us=99990 import_max_us=31975
+RUNE_CEF_PAGE_TITLE tab=0 title="Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film - YouTube"
+RUNE_CEF_PUMP_STATS calls=600 avg_pump_us=1601 loading=[true, false] scheduled_callbacks=385 external_begin_frames=188 import_total_us=161312 import_max_us=31975
+RUNE_CEF_PAGE_TITLE tab=0 title="Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film - YouTube"
+RUNE_CEF_PAGE_TITLE tab=0 title="Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film - YouTube"
+RUNE_CEF_PAGE_TITLE tab=0 title="YouTube"
+RUNE_CEF_PAGE_TITLE tab=0 title="Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film - YouTube"
+RUNE_CEF_PUMP_STATS calls=900 avg_pump_us=1368 loading=[false, false] scheduled_callbacks=561 external_begin_frames=292 import_total_us=253594 import_max_us=31975
+RUNE_CEF_GPU_IMPORT_OK frame=60 capture_counter=41 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=10279 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=60
+RUNE_CEF_PUMP_STATS calls=1200 avg_pump_us=1321 loading=[false, false] scheduled_callbacks=733 external_begin_frames=395 import_total_us=435236 import_max_us=31975
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_HAND) link=true
+RUNE_CEF_POINTER_CLICK_DOWN tab=0 x=424 y=307
+RUNE_CEF_POINTER_CLICK_UP tab=0 x=424 y=307
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_POINTER) link=false
+RUNE_CEF_GPU_IMPORT_OK frame=120 capture_counter=101 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=3293 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=120 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=120
+RUNE_CEF_PUMP_STATS calls=1500 avg_pump_us=1526 loading=[false, false] scheduled_callbacks=938 external_begin_frames=511 import_total_us=853377 import_max_us=31975
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_NONE) link=false
+RUNE_CEF_PUMP_SCHEDULED count=1000 delay_ms=0
+RUNE_CEF_GPU_IMPORT_OK frame=180 capture_counter=161 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=5316 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=180 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=180
+RUNE_CEF_GPU_IMPORT_OK frame=240 capture_counter=221 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2507 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=240 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=240 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=240
+RUNE_CEF_PUMP_STATS calls=1800 avg_pump_us=1811 loading=[false, false] scheduled_callbacks=1126 external_begin_frames=627 import_total_us=1512799 import_max_us=31975
+RUNE_CEF_GPU_IMPORT_OK frame=300 capture_counter=281 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=3359 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=300 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=300 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=300
+RUNE_CEF_PUMP_STATS calls=2100 avg_pump_us=1942 loading=[false, false] scheduled_callbacks=1263 external_begin_frames=724 import_total_us=1962463 import_max_us=31975
+RUNE_CEF_GPU_IMPORT_OK frame=360 capture_counter=341 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2406 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=360 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=360
+RUNE_CEF_GPU_IMPORT_OK frame=420 capture_counter=401 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6539 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=420 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=420
+RUNE_CEF_PUMP_STATS calls=2400 avg_pump_us=2061 loading=[false, false] scheduled_callbacks=1401 external_begin_frames=825 import_total_us=2502568 import_max_us=31975
+RUNE_CEF_GPU_IMPORT_OK frame=480 capture_counter=461 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2512 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=480 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=480
+RUNE_CEF_GPU_IMPORT_OK frame=540 capture_counter=521 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2590 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=540 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=540
+RUNE_CEF_PUMP_STATS calls=2700 avg_pump_us=2239 loading=[false, false] scheduled_callbacks=1551 external_begin_frames=940 import_total_us=3177575 import_max_us=31975
+RUNE_CEF_GPU_IMPORT_OK frame=600 capture_counter=581 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6555 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=600 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=600
+RUNE_CEF_GPU_IMPORT_OK frame=660 capture_counter=641 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6613 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=660 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=660
+RUNE_CEF_PUMP_STATS calls=3000 avg_pump_us=2405 loading=[false, false] scheduled_callbacks=1710 external_begin_frames=1062 import_total_us=3927819 import_max_us=31975
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_POINTER) link=false
+RUNE_CEF_GPU_IMPORT_OK frame=720 capture_counter=701 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=5865 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=720 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=720
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_NONE) link=false
+RUNE_CEF_GPU_IMPORT_OK frame=780 capture_counter=761 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6076 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=780 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=780
+RUNE_CEF_PUMP_STATS calls=3300 avg_pump_us=2468 loading=[false, false] scheduled_callbacks=1865 external_begin_frames=1170 import_total_us=4538328 import_max_us=31975
+RUNE_CEF_GPU_IMPORT_OK frame=840 capture_counter=821 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2896 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=840 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=840
+RUNE_CEF_GPU_IMPORT_OK frame=900 capture_counter=881 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=6712 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=900 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=900
+RUNE_CEF_PUMP_SCHEDULED count=2000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=3600 avg_pump_us=2604 loading=[false, false] scheduled_callbacks=2035 external_begin_frames=1303 import_total_us=5330330 import_max_us=31975
+RUNE_CEF_GPU_IMPORT_OK frame=960 capture_counter=941 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=3812 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=960 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=960
+RUNE_CEF_GPU_IMPORT_OK frame=1020 capture_counter=1001 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=9187 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1020 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1020
+RUNE_CEF_PUMP_STATS calls=3900 avg_pump_us=2667 loading=[false, false] scheduled_callbacks=2196 external_begin_frames=1418 import_total_us=5977435 import_max_us=31975
+RUNE_CEF_GPU_IMPORT_OK frame=1080 capture_counter=1061 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=2187 import_max_us=31975 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1080 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1080
+RUNE_CEF_PUMP_STATS calls=4200 avg_pump_us=2579 loading=[false, false] scheduled_callbacks=2333 external_begin_frames=1527 import_total_us=6226242 import_max_us=31975
+RUNE_CEF_PUMP_STATS calls=4500 avg_pump_us=2432 loading=[false, false] scheduled_callbacks=2513 external_begin_frames=1627 import_total_us=6226242 import_max_us=31975
+RUNE_CEF_PUMP_STATS calls=4800 avg_pump_us=2299 loading=[false, false] scheduled_callbacks=2666 external_begin_frames=1747 import_total_us=6226242 import_max_us=31975
+RUNE_CEF_PUMP_STATS calls=5100 avg_pump_us=2178 loading=[false, false] scheduled_callbacks=2809 external_begin_frames=1871 import_total_us=6226242 import_max_us=31975
+RUNE_CEF_PUMP_STATS calls=5400 avg_pump_us=2070 loading=[false, false] scheduled_callbacks=2966 external_begin_frames=2006 import_total_us=6226242 import_max_us=31975
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_POINTER) link=false
+RUNE_CEF_PUMP_SCHEDULED count=3000 delay_ms=0
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_NONE) link=false
+RUNE_CEF_PUMP_STATS calls=5700 avg_pump_us=1984 loading=[false, false] scheduled_callbacks=3118 external_begin_frames=2135 import_total_us=6303235 import_max_us=31975
+RUNE_CEF_PUMP_STATS calls=6000 avg_pump_us=1897 loading=[false, false] scheduled_callbacks=3273 external_begin_frames=2257 import_total_us=6303235 import_max_us=31975
+RUNE_CEF_PUMP_STATS calls=6300 avg_pump_us=1817 loading=[false, false] scheduled_callbacks=3418 external_begin_frames=2399 import_total_us=6303235 import_max_us=31975
+RUNE_CEF_PUMP_STATS calls=6600 avg_pump_us=1742 loading=[false, false] scheduled_callbacks=3564 external_begin_frames=2533 import_total_us=6303235 import_max_us=31975
+RUNE_CEF_PUMP_STATS calls=6900 avg_pump_us=1677 loading=[false, false] scheduled_callbacks=3714 external_begin_frames=2658 import_total_us=6303235 import_max_us=31975
+RUNE_CEF_PUMP_STATS calls=7200 avg_pump_us=1615 loading=[false, false] scheduled_callbacks=3866 external_begin_frames=2786 import_total_us=6303235 import_max_us=31975
+RUNE_CEF_PUMP_SCHEDULED count=4000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=7500 avg_pump_us=1561 loading=[false, false] scheduled_callbacks=4010 external_begin_frames=2927 import_total_us=6303235 import_max_us=31975
+RUNE_TEST_AUTOCLOSE requested_after_secs=110
+RUNE_CEF_ON_BEFORE_CLOSE observed
+RUNE_CEF_ON_BEFORE_CLOSE observed
+RUNE_CEF_BROWSER_REFERENCES_RELEASED after=OnBeforeClose tabs=2
+RUNE_GPU_DRAIN_COMPLETE frame=1109
+RUNE_CEF_PUMP_FINAL calls=7519 avg_pump_us=1557 scheduled_callbacks=4019 external_begin_frames=2936 imports=1109 import_total_us=6303235 import_max_us=31975 static_page=false
