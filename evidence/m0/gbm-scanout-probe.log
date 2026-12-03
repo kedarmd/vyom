@@ -1,0 +1,8 @@
+/dev/dri/renderD128 driver=drm
+  RENDERING supported=1 allocation=PASS plane_count=1 modifier=0xb
+  SCANOUT supported=1 allocation=PASS plane_count=1 modifier=0x100000000000001
+  SCANOUT|RENDERING supported=1 allocation=PASS plane_count=1 modifier=0x100000000000001
+/dev/dri/card1 driver=drm
+  RENDERING supported=1 allocation=PASS plane_count=1 modifier=0xb
+  SCANOUT supported=1 allocation=PASS plane_count=1 modifier=0x100000000000001
+  SCANOUT|RENDERING supported=1 allocation=PASS plane_count=1 modifier=0x100000000000001

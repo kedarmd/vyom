@@ -319,7 +319,7 @@ impl ApplicationHandler for App {
         let browser = cef::browser_host_create_browser_sync(
             Some(&window_info),
             Some(&mut ClientBuilder::build(render_handler)),
-            Some(&"data:text/html,<html><body style='background:%2316202c;color:white;font:32px sans-serif'><h1>Vyom CEF OSR fixture</h1><p>Actual CEF rendered content</p></body></html>".into()),
+            Some(&"data:text/html,<html><body style='background:%2316202c;color:white;font:32px sans-serif'><h1>Vyom CEF OSR fixture</h1><p id='frame'>Actual CEF rendered content, frame 0</p><script>let n=0;setInterval(()=>document.getElementById('frame').textContent='Actual CEF rendered content, frame '+(++n),100)</script></body></html>".into()),
             Some(&browser_settings),
             None,
             context.as_mut(),

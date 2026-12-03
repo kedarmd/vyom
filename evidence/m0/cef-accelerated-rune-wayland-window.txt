@@ -1,0 +1,15 @@
+Runtime env: XDG_SESSION_TYPE=wayland WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 VYOM_CEF_OZONE_PLATFORM=x11
+{
+  "class": "",
+  "title": "winit window",
+  "xwayland": false,
+  "at": [
+    1285,
+    46
+  ],
+  "size": [
+    1267,
+    1386
+  ],
+  "monitor": 1
+}

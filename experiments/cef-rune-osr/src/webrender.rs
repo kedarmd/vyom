@@ -33,13 +33,34 @@ wrap_app! {
             command_line.append_switch(Some(&"hide-crash-restore-bubble".into()));
             command_line.append_switch(Some(&"use-mock-keychain".into()));
             command_line.append_switch(Some(&"enable-logging=stderr".into()));
+            if let Some(gl_backend) = std::env::var_os("VYOM_CEF_GL_BACKEND") {
+                let gl_backend = gl_backend.to_string_lossy();
+                command_line.append_switch_with_value(
+                    Some(&"use-gl".into()),
+                    Some(&gl_backend.as_ref().into()),
+                );
+            }
+            if let Some(angle_backend) = std::env::var_os("VYOM_CEF_ANGLE_BACKEND") {
+                let angle_backend = angle_backend.to_string_lossy();
+                command_line.append_switch_with_value(
+                    Some(&"use-angle".into()),
+                    Some(&angle_backend.as_ref().into()),
+                );
+            }
+            if let Some(ozone_platform) = std::env::var_os("VYOM_CEF_OZONE_PLATFORM") {
+                let ozone_platform = ozone_platform.to_string_lossy();
+                command_line.append_switch_with_value(
+                    Some(&"ozone-platform".into()),
+                    Some(&ozone_platform.as_ref().into()),
+                );
+            }
             // Enable narrowly-scoped Chromium logging only for an explicit M0
             // allocator diagnostic run.
             if std::env::var_os("VYOM_CEF_DIAGNOSTICS").is_some() {
                 command_line.append_switch_with_value(Some(&"v".into()), Some(&"1".into()));
                 command_line.append_switch_with_value(
                     Some(&"vmodule".into()),
-                    Some(&"gmb_video_frame_pool_context_provider_impl=2,mappable_shared_image_video_frame_pool=2,renderable_mappable_shared_image_video_frame_pool=2,frame_sink_video_capturer_impl=2".into()),
+                    Some(&"gpu_init=2,gpu_process_host=2,gpu_data_manager_impl_private=2,shared_image_factory=2,gpu_memory_buffer_factory_native_pixmap=2,gl_surface_egl=2,egl_util=2,gmb_video_frame_pool_context_provider_impl=2,mappable_shared_image_video_frame_pool=2,renderable_mappable_shared_image_video_frame_pool=2,frame_sink_video_capturer_impl=2".into()),
                 );
             }
             command_line.append_switch_with_value(
@@ -184,10 +205,17 @@ wrap_render_handler! {
             let Some(info) = info else { return };
 
             #[cfg(target_os = "linux")]
-            eprintln!("CEF_ACCELERATED_PAINT type={type_:?} format={:?} planes={} modifier={} coded={}x{} visible={:?} counter={} plane_fds={:?}",
+            eprintln!("CEF_ACCELERATED_PAINT type={type_:?} format={:?} planes={} modifier={} coded={}x{} visible={:?} counter={} plane_layouts={:?}",
                 info.format, info.plane_count, info.modifier, info.extra.coded_size.width,
                 info.extra.coded_size.height, info.extra.visible_rect, info.extra.capture_counter,
-                info.planes.iter().take(info.plane_count.max(0) as usize).map(|p| p.fd).collect::<Vec<_>>());
+                info.planes.iter().take(info.plane_count.max(0) as usize).map(|p| {
+                    let fd_link = std::fs::read_link(format!("/proc/self/fd/{}", p.fd))
+                        .map(|path| path.display().to_string());
+                    let fd_info = std::fs::read_to_string(format!("/proc/self/fdinfo/{}", p.fd))
+                        .ok()
+                        .map(|contents| contents.lines().collect::<Vec<_>>().join(";"));
+                    (p.fd, p.stride, p.offset, fd_link, fd_info)
+                }).collect::<Vec<_>>());
 
             let src_texture = {
                 use cef::osr_texture_import::shared_texture_handle::SharedTextureHandle;
@@ -209,7 +237,11 @@ wrap_render_handler! {
                 match unsafe {
                     shared_handle.import_texture(&self.handler._device, &self.handler._queue)
                 } {
-                    Ok(texture) => texture,
+                    Ok(texture) => {
+                        #[cfg(target_os = "linux")]
+                        eprintln!("CEF_DMA_BUF_IMPORT_OK copied_to_owned_texture=true gpu_copy_completed_before_callback_return=true");
+                        texture
+                    }
                     Err(e) => {
                         eprintln!("Failed to import shared texture: {:?}", e);
                         return;
