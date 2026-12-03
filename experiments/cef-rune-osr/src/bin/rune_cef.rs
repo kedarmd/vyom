@@ -13,6 +13,16 @@ struct CefFrame {
 }
 
 #[derive(Default)]
+struct FrameTiming {
+    first: Option<Instant>,
+    last: Option<Instant>,
+    count: u64,
+    interval_sum_us: u64,
+    interval_max_us: u64,
+    intervals_us: Vec<u64>,
+}
+
+#[derive(Default)]
 struct Shared {
     gpu: Mutex<Option<GpuHandle>>,
     frames: Mutex<Vec<Option<CefFrame>>>,
@@ -43,9 +53,12 @@ struct Shared {
     active_tab: AtomicU64,
     address_focused: AtomicBool,
     web_focused: AtomicBool,
+    focus_context: AtomicU64,
     pointer_down: AtomicBool,
     wheel_events: AtomicU64,
-    link_cursor: AtomicBool,
+    cursor_type: AtomicU64,
+    frame_timing: Mutex<Vec<FrameTiming>>,
+    wheel_event_at: Mutex<Vec<Option<Instant>>>,
 }
 
 thread_local! { static CEF_APP: RefCell<Option<cef::App>> = const { RefCell::new(None) }; }
@@ -89,9 +102,8 @@ wrap_render_process_handler! {
             let pid_namespace = std::fs::read_link("/proc/self/ns/pid")
                 .map(|path| path.to_string_lossy().into_owned())
                 .unwrap_or_else(|_| "unavailable".to_owned());
-            let process_args = std::env::args().collect::<Vec<_>>().join(" ");
-            eprintln!("RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace={} pid_namespace={} process_args={:?}",
-                std::process::id(), pid_namespace, process_args);
+            eprintln!("RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace={} pid_namespace={}",
+                std::process::id(), pid_namespace);
         }
     }
 }
@@ -195,7 +207,6 @@ wrap_render_handler! {
             let mut selections = self.renderer.shared.selected_text.lock().unwrap_or_else(|e| e.into_inner());
             if selections.len() <= self.renderer.tab { selections.resize(self.renderer.tab + 1, String::new()); }
             selections[self.renderer.tab] = text.clone();
-            eprintln!("RUNE_CEF_SELECTION_CHANGED tab={} bytes={}", self.renderer.tab, text.len());
         }
 
         #[cfg(all(target_os = "linux", feature = "accelerated_osr"))]
@@ -231,6 +242,28 @@ wrap_render_handler! {
                 return;
             };
 
+            let (delivery_count, interval_mean_us, interval_max_us) = {
+                let mut timings = self.renderer.shared.frame_timing.lock().unwrap_or_else(|e| e.into_inner());
+                if timings.len() <= self.renderer.tab { timings.resize_with(self.renderer.tab + 1, FrameTiming::default); }
+                let timing = &mut timings[self.renderer.tab];
+                let delivered = Instant::now();
+                timing.first.get_or_insert(delivered);
+                if let Some(previous) = timing.last {
+                    let interval = delivered.duration_since(previous).as_micros().min(u64::MAX as u128) as u64;
+                    timing.interval_sum_us += interval;
+                    timing.interval_max_us = timing.interval_max_us.max(interval);
+                    timing.intervals_us.push(interval);
+                }
+                timing.last = Some(delivered);
+                timing.count += 1;
+                if timing.count == 1 || timing.count % 60 == 0 {
+                    let n = timing.count.saturating_sub(1).min(60).max(1);
+                    let values = (timing.count, timing.interval_sum_us / n, timing.interval_max_us);
+                    timing.interval_sum_us = 0;
+                    timing.interval_max_us = 0;
+                    values
+                } else { (timing.count, 0, 0) }
+            };
             let id = self.renderer.shared.next_frame.fetch_add(1, Ordering::Relaxed) + 1;
             // Discard a frame if Rune replaced or lost the device during the callback.
             let current_key = self.renderer.shared.gpu.lock().unwrap_or_else(|e| e.into_inner())
@@ -238,6 +271,14 @@ wrap_render_handler! {
             if current_key != Some(gpu.key()) || gpu.is_lost() {
                 eprintln!("RUNE_CEF_GPU_IMPORT_DISCARDED stale_device_key={:?} current_device_key={current_key:?}", gpu.key());
                 return;
+            }
+            let wheel_latency_us = {
+                let mut events = self.renderer.shared.wheel_event_at.lock().unwrap_or_else(|e| e.into_inner());
+                if events.len() <= self.renderer.tab { events.resize(self.renderer.tab + 1, None); }
+                events[self.renderer.tab].take().map(|at| Instant::now().duration_since(at).as_micros().min(u64::MAX as u128) as u64)
+            };
+            if let Some(latency) = wheel_latency_us {
+                eprintln!("RUNE_CEF_WHEEL_TO_FRAME tab={} elapsed_us={latency} stage=osr_callback_not_display_presentation", self.renderer.tab);
             }
             let frame = CefFrame { id, device_key: gpu.key(), texture: Arc::new(texture) };
             let frames_mutex = if is_popup { &self.renderer.shared.popup_frames } else { &self.renderer.shared.frames };
@@ -247,12 +288,12 @@ wrap_render_handler! {
             drop(frames);
             self.renderer.shared.first_frame_received.store(true, Ordering::Release);
             self.renderer.shared.dirty.store(true, Ordering::Release);
-            if id == 1 || id % 60 == 0 {
+            if delivery_count == 1 || delivery_count % 60 == 0 {
                 let callback_thread = std::thread::current().id();
                 let on_pump_thread = *self.renderer.shared.pump_thread_id.lock().unwrap_or_else(|e| e.into_inner())
                     == Some(callback_thread);
                 eprintln!(
-                    "RUNE_CEF_GPU_IMPORT_OK frame={id} capture_counter={} modifier={} dimensions={}x{} renderer_device_key={:?} import_us={} import_max_us={} cef_callback_thread={callback_thread:?} on_rune_message_pump_thread={on_pump_thread} copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false",
+                    "RUNE_CEF_GPU_IMPORT_OK frame={id} capture_counter={} modifier={} dimensions={}x{} renderer_device_key={:?} import_us={} import_max_us={} delivery_interval_mean_us={} delivery_interval_max_us={} tab={} cef_callback_thread={callback_thread:?} on_rune_message_pump_thread={on_pump_thread} copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false",
                     info.extra.capture_counter,
                     info.modifier,
                     info.extra.coded_size.width,
@@ -260,6 +301,9 @@ wrap_render_handler! {
                     gpu.key(),
                     import_us,
                     self.renderer.shared.import_max_us.load(Ordering::Relaxed),
+                    interval_mean_us,
+                    interval_max_us,
+                    self.renderer.tab,
                 );
             }
             if let Some(waker) = self.renderer.shared.waker.lock().unwrap_or_else(|e| e.into_inner()).clone() {
@@ -294,9 +338,7 @@ struct PageDisplayHandler {
 wrap_display_handler! {
     struct PageDisplayHandlerBuilder { display: PageDisplayHandler }
     impl DisplayHandler {
-        fn on_title_change(&self, _browser: Option<&mut cef::Browser>, title: Option<&CefString>) {
-            if let Some(title) = title { eprintln!("RUNE_CEF_PAGE_TITLE tab={} title={:?}", self.display.tab, title.to_string()); }
-        }
+        fn on_title_change(&self, _browser: Option<&mut cef::Browser>, _title: Option<&CefString>) {}
         fn on_cursor_change(
             &self,
             _browser: Option<&mut cef::Browser>,
@@ -304,9 +346,8 @@ wrap_display_handler! {
             type_: CursorType,
             _custom_cursor_info: Option<&CursorInfo>,
         ) -> std::os::raw::c_int {
-            let link = type_ == CursorType::HAND;
-            eprintln!("RUNE_CEF_CURSOR tab={} type={type_:?} link={link}", self.display.tab);
-            if self.display.shared.link_cursor.swap(link, Ordering::AcqRel) != link {
+            let old_cursor = self.display.shared.cursor_type.swap(u64::from(type_.get_raw()), Ordering::AcqRel);
+            if old_cursor != u64::from(type_.get_raw()) {
                 self.display.shared.dirty.store(true, Ordering::Release);
                 if let Some(waker) = self.display.shared.waker.lock().unwrap_or_else(|e| e.into_inner()).clone() { waker(); }
             }
@@ -601,17 +642,17 @@ impl Compositor<State> for RuneCefCompositor {
         let page_top = CONTENT_TOP * frame.rt.input_scale().max(0.01);
         let available_width = (frame.size.0 as f32 - (CONTENT_LEFT + CONTENT_RIGHT) * frame.rt.input_scale().max(0.01)).max(1.0);
         let available_height = (frame.size.1 as f32 - (CONTENT_TOP + CONTENT_BOTTOM) * frame.rt.input_scale().max(0.01)).max(1.0);
-        let scale = (available_width / source.width as f32)
-            .min(available_height / source.height as f32);
-        let width = source.width as f32 * scale;
-        let height = source.height as f32 * scale;
-        pass.set_viewport(
-            page_left + (available_width - width) * 0.5,
-            page_top + (available_height - height) * 0.5,
-            width,
-            height,
-            0.0,
-            1.0,
+        // Scale the most recently imported frame to the current content rectangle while
+        // CEF catches up to a resize. This avoids stale-size letterboxing and keeps the
+        // displayed page aligned with Rune's page-local input coordinates.
+        let scale_x = available_width / source.width as f32;
+        let scale_y = available_height / source.height as f32;
+        pass.set_viewport(page_left, page_top, available_width, available_height, 0.0, 1.0);
+        pass.set_scissor_rect(
+            page_left.max(0.0) as u32,
+            page_top.max(0.0) as u32,
+            available_width.min(frame.size.0 as f32 - page_left).max(1.0) as u32,
+            available_height.min(frame.size.1 as f32 - page_top).max(1.0) as u32,
         );
         pass.draw(0..3, 0..1);
         let popup = self.shared.popup_state.lock().unwrap_or_else(|e| e.into_inner())
@@ -634,10 +675,10 @@ impl Compositor<State> for RuneCefCompositor {
                 self.bound_popup_texture = Some(popup_texture.clone());
             }
             pass.set_viewport(
-                page_left + rect.x.max(0) as f32 * scale,
-                page_top + rect.y.max(0) as f32 * scale,
-                rect.width.max(1) as f32 * scale,
-                rect.height.max(1) as f32 * scale,
+                page_left + rect.x as f32 * scale_x,
+                page_top + rect.y as f32 * scale_y,
+                rect.width.max(1) as f32 * scale_x,
+                rect.height.max(1) as f32 * scale_y,
                 0.0, 1.0,
             );
             pass.set_bind_group(0, &self.popup_bind_group.as_ref().unwrap().1, &[]);
@@ -725,7 +766,9 @@ fn setup(state: &mut State, waker: Waker) {
         external_begin_frame_enabled: state.external_begin_frames as _,
         ..Default::default()
     };
-    eprintln!("RUNE_CEF_FRAME_MODE mode={} external_begin_frame_enabled={} windowless_frame_rate=30", if state.external_begin_frames { "external" } else { "cef-managed" }, state.external_begin_frames);
+    let frame_rate = std::env::var("VYOM_CEF_FRAME_RATE").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(30);
+    assert!((1..=60).contains(&frame_rate), "VYOM_CEF_FRAME_RATE must be from 1 through 60");
+    eprintln!("RUNE_CEF_FRAME_MODE mode={} external_begin_frame_enabled={} windowless_frame_rate={frame_rate}", if state.external_begin_frames { "external" } else { "cef-managed" }, state.external_begin_frames);
     let first_url = std::env::var("VYOM_CEF_START_URL").unwrap_or_else(|_| "https://example.com".to_owned());
     for (tab, url) in [first_url.as_str(), "https://httpbin.org/forms/post"].iter().enumerate() {
         let renderer = PageRendererBuilder::new(PageRenderer { shared: state.shared.clone(), tab });
@@ -734,7 +777,7 @@ fn setup(state: &mut State, waker: Waker) {
         let mut client = PageClientBuilder::new(renderer, life_span, display);
         let browser = browser_host_create_browser_sync(
             Some(&window), Some(&mut client), Some(&(*url).into()),
-            Some(&BrowserSettings { windowless_frame_rate: 30, ..Default::default() }), None, None,
+            Some(&BrowserSettings { windowless_frame_rate: frame_rate as _, ..Default::default() }), None, None,
         ).expect("CEF tab creation failed");
         state.browsers.push(Browser { handle: browser });
     }
@@ -859,6 +902,18 @@ fn on_close(state: &mut State, _tx: &mut Tx) {
         }
     }
     state.app.take();
+    {
+        let timings = state.shared.frame_timing.lock().unwrap_or_else(|e| e.into_inner());
+        for (tab, timing) in timings.iter().enumerate() {
+            let elapsed = timing.first.zip(timing.last).map(|(first, last)| last.duration_since(first).as_secs_f64()).unwrap_or(0.0);
+            let mut intervals = timing.intervals_us.clone();
+            intervals.sort_unstable();
+            let percentile = |p: f64| intervals.get(((intervals.len().saturating_sub(1) as f64 * p).ceil() as usize).min(intervals.len().saturating_sub(1))).copied().unwrap_or(0);
+            let mean = if intervals.is_empty() { 0 } else { intervals.iter().sum::<u64>() / intervals.len() as u64 };
+            let fps = if elapsed > 0.0 { timing.count.saturating_sub(1) as f64 / elapsed } else { 0.0 };
+            eprintln!("RUNE_CEF_FRAME_DELIVERY_FINAL tab={tab} callbacks={} observed_fps={fps:.2} interval_mean_us={mean} interval_p50_us={} interval_p95_us={} interval_max_us={}", timing.count, percentile(0.50), percentile(0.95), intervals.last().copied().unwrap_or(0));
+        }
+    }
     let pumps = state.shared.pump_calls.load(Ordering::Relaxed);
     eprintln!("RUNE_CEF_PUMP_FINAL calls={pumps} avg_pump_us={} scheduled_callbacks={} external_begin_frames={} imports={} import_total_us={} import_max_us={} static_page={}",
         if pumps == 0 { 0 } else { state.shared.pump_time_us.load(Ordering::Relaxed) / pumps },
@@ -1071,6 +1126,42 @@ fn cef_wheel_input(event: rune::WheelEvent) -> cef::WheelInputEvent {
     }
 }
 
+fn cursor_from_cef(raw: u32) -> Cursor {
+    let is = |kind: CursorType| kind.get_raw() == raw;
+    if is(CursorType::HAND) { Cursor::Pointer }
+    else if is(CursorType::IBEAM) || is(CursorType::VERTICALTEXT) { Cursor::Text }
+    else if is(CursorType::CROSS) { Cursor::Crosshair }
+    else if is(CursorType::WAIT) { Cursor::Wait }
+    else if is(CursorType::PROGRESS) { Cursor::Progress }
+    else if is(CursorType::HELP) { Cursor::Help }
+    else if is(CursorType::NOTALLOWED) || is(CursorType::NODROP) || is(CursorType::DND_NONE) { Cursor::NotAllowed }
+    else if is(CursorType::MOVE) || is(CursorType::DND_MOVE) { Cursor::Move }
+    else if is(CursorType::MIDDLEPANNING) || is(CursorType::MIDDLE_PANNING_VERTICAL) || is(CursorType::MIDDLE_PANNING_HORIZONTAL) { Cursor::AllScroll }
+    else if is(CursorType::NONE) { Cursor::Hidden }
+    else if is(CursorType::GRAB) { Cursor::Grab }
+    else if is(CursorType::GRABBING) { Cursor::Grabbing }
+    else if is(CursorType::ALIAS) || is(CursorType::DND_LINK) { Cursor::Alias }
+    else if is(CursorType::COPY) || is(CursorType::DND_COPY) { Cursor::Copy }
+    else if is(CursorType::CELL) { Cursor::Cell }
+    else if is(CursorType::ZOOMIN) { Cursor::ZoomIn }
+    else if is(CursorType::ZOOMOUT) { Cursor::ZoomOut }
+    else if is(CursorType::COLUMNRESIZE) { Cursor::ResizeColumn }
+    else if is(CursorType::ROWRESIZE) { Cursor::ResizeRow }
+    else if is(CursorType::NORTHSOUTHRESIZE) { Cursor::ResizeNs }
+    else if is(CursorType::EASTWESTRESIZE) { Cursor::ResizeEw }
+    else if is(CursorType::NORTHWESTSOUTHEASTRESIZE) { Cursor::ResizeNwse }
+    else if is(CursorType::NORTHEASTSOUTHWESTRESIZE) { Cursor::ResizeNesw }
+    else if is(CursorType::NORTHRESIZE) { Cursor::ResizeN }
+    else if is(CursorType::EASTRESIZE) { Cursor::ResizeE }
+    else if is(CursorType::SOUTHRESIZE) { Cursor::ResizeS }
+    else if is(CursorType::WESTRESIZE) { Cursor::ResizeW }
+    else { Cursor::Default }
+}
+
+fn clipboard_context_matches(source_tab: usize, active_tab: usize, source_epoch: u64, current_epoch: u64, web_focused: bool, address_focused: bool) -> bool {
+    source_tab == active_tab && source_epoch == current_epoch && web_focused && !address_focused
+}
+
 fn capture_browser_key(state: &mut State, event: &rune::KeyEvent, tx: &mut Tx) -> bool {
     if tx.text_focused() || state.shared.address_focused.load(Ordering::Acquire) { return false; }
     if event.is_command('l') {
@@ -1086,13 +1177,24 @@ fn capture_browser_key(state: &mut State, event: &rune::KeyEvent, tx: &mut Tx) -
         // CEF's X11-Ozone clipboard does not reliably bridge to the native
         // Wayland clipboard in this host. Read via Rune's Wayland clipboard
         // backend, then commit into the focused CEF input after the async read.
-        tx.read_clipboard(|state: &mut State, content, _tx| {
-            eprintln!("RUNE_CEF_CLIPBOARD_PASTE bytes={}", content.text().len());
-            if let Some(host) = state.browsers.get(state.active_tab).and_then(|browser| browser.handle.host()) {
-                let text = content.text().to_owned();
-                if !text.is_empty() {
-                    send_browser_text(&host, &text);
-                    state.shared.initial_external_frame.store(true, Ordering::Release);
+        let source_tab = state.active_tab;
+        let source_context = state.shared.focus_context.load(Ordering::Acquire);
+        tx.read_clipboard(move |state: &mut State, content, _tx| {
+            let same_context = clipboard_context_matches(
+                source_tab,
+                state.active_tab,
+                source_context,
+                state.shared.focus_context.load(Ordering::Acquire),
+                state.shared.web_focused.load(Ordering::Acquire),
+                state.shared.address_focused.load(Ordering::Acquire),
+            );
+            if same_context {
+                if let Some(host) = state.browsers.get(source_tab).and_then(|browser| browser.handle.host()) {
+                    let text = content.text().to_owned();
+                    if !text.is_empty() {
+                        send_browser_text(&host, &text);
+                        state.shared.initial_external_frame.store(true, Ordering::Release);
+                    }
                 }
             }
         });
@@ -1102,14 +1204,10 @@ fn capture_browser_key(state: &mut State, event: &rune::KeyEvent, tx: &mut Tx) -
         let selected = state.shared.selected_text.lock().unwrap_or_else(|e| e.into_inner())
             .get(state.active_tab).cloned().unwrap_or_default();
         if !selected.is_empty() {
-            eprintln!("RUNE_CEF_CLIPBOARD_COPY_OUT bytes={}", selected.len());
             tx.copy(selected);
-        } else {
-            eprintln!("RUNE_CEF_CLIPBOARD_COPY_OUT_EMPTY");
         }
     }
     send_browser_key(&host, event);
-    eprintln!("RUNE_CEF_KEY tab={} key={:?} code={} shift={} ctrl={} alt={} logo={}", state.active_tab, event.key, code, event.mods.shift, event.mods.ctrl, event.mods.alt, event.mods.logo);
     state.shared.initial_external_frame.store(true, Ordering::Release);
     true
 }
@@ -1172,8 +1270,8 @@ fn encode_query_component(value: &str) -> String {
 
 fn view(state: &State, _: &mut Cx<State>) -> El {
     let tabs = row().w_full().h(36.0).gap(6.0)
-        .child(el().key("tab-1").size(96.0, 32.0).child(text("Tab 1")).on_press(|s: &mut State| { s.active_tab = 0; s.shared.active_tab.store(0, Ordering::Release); s.shared.initial_external_frame.store(true, Ordering::Release); }))
-        .child(el().key("tab-2").size(96.0, 32.0).child(text("Tab 2")).on_press(|s: &mut State| { s.active_tab = 1; s.shared.active_tab.store(1, Ordering::Release); s.shared.initial_external_frame.store(true, Ordering::Release); }));
+        .child(el().key("tab-1").size(96.0, 32.0).child(text("Tab 1")).on_press(|s: &mut State| { s.active_tab = 0; s.shared.active_tab.store(0, Ordering::Release); s.shared.focus_context.fetch_add(1, Ordering::AcqRel); s.shared.initial_external_frame.store(true, Ordering::Release); }))
+        .child(el().key("tab-2").size(96.0, 32.0).child(text("Tab 2")).on_press(|s: &mut State| { s.active_tab = 1; s.shared.active_tab.store(1, Ordering::Release); s.shared.focus_context.fetch_add(1, Ordering::AcqRel); s.shared.initial_external_frame.store(true, Ordering::Release); }));
     let controls = row().w_full().h(44.0).gap(5.0)
         .child(el().key("back").size(38.0, 38.0).child(text("←")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.go_back(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
         .child(el().key("forward").size(38.0, 38.0).child(text("→")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.go_forward(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
@@ -1183,14 +1281,16 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
             .on_submit(|s: &mut State, _| navigate(s))
             .on_focus_change(|s: &mut State, focused, _| {
                 s.shared.address_focused.store(focused, Ordering::Release);
+                s.shared.focus_context.fetch_add(1, Ordering::AcqRel);
                 if focused { s.shared.web_focused.store(false, Ordering::Release); }
                 if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus((!focused) as _); }
             }));
     col().w_full().h_full().padding(8.0).gap(4.0).child(tabs).child(controls).child(
         el().key("page-area").label("Web page").w_full().grow(1.0).hit().focusable(true)
-            .cursor(if state.shared.link_cursor.load(Ordering::Acquire) { Cursor::Pointer } else { Cursor::Default })
+            .cursor(cursor_from_cef(state.shared.cursor_type.load(Ordering::Acquire) as u32))
             .on_focus_change(|s: &mut State, focused, _| {
                 s.shared.web_focused.store(focused, Ordering::Release);
+                s.shared.focus_context.fetch_add(1, Ordering::AcqRel);
                 if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) { host.set_focus(focused as _); }
             })
             .on_pointer_move_local(|s: &mut State, p, _| {
@@ -1214,6 +1314,7 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
                     Phase::Down => {
                         tx.focus("page-area", true);
                         s.shared.web_focused.store(true, Ordering::Release);
+                        s.shared.focus_context.fetch_add(1, Ordering::AcqRel);
                         host.set_focus(true as _);
                         s.shared.pointer_down.store(true, Ordering::Release);
                         host.send_mouse_click_event(Some(&mouse), MouseButtonType::LEFT, false as _, drag.clicks.min(i32::MAX as u32) as i32);
@@ -1231,6 +1332,11 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
             .on_wheel(|s: &mut State, e, _| {
                 let count = s.shared.wheel_events.fetch_add(1, Ordering::Relaxed) + 1;
                 if let Some(host) = s.browsers.get(s.active_tab).and_then(|b| b.handle.host()) {
+                    {
+                        let mut events = s.shared.wheel_event_at.lock().unwrap_or_else(|e| e.into_inner());
+                        if events.len() <= s.active_tab { events.resize(s.active_tab + 1, None); }
+                        events[s.active_tab] = Some(Instant::now());
+                    }
                     if count <= 20 {
                         eprintln!("RUNE_CEF_WHEEL_INPUT count={count} tab={} x={:.2} y={:.2} dx={:.3} dy={:.3} precise={} notch={} phase={:?} momentum={}", s.active_tab, e.x, e.y, e.dx, e.dy, e.precise, e.notch, e.phase, e.momentum);
                     }
@@ -1324,13 +1430,30 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::{cef_text_key_code, cef_wheel_input, encode_query_component};
+    use super::{cef_text_key_code, cef_wheel_input, clipboard_context_matches, cursor_from_cef, encode_query_component};
 
     #[test]
     fn query_component_encodes_reserved_and_unicode_bytes() {
         assert_eq!(encode_query_component("red fox + blue"), "red%20fox%20%2B%20blue");
         assert_eq!(encode_query_component("café"), "caf%C3%A9");
         assert_eq!(encode_query_component("a/b?c=d"), "a%2Fb%3Fc%3Dd");
+    }
+
+    #[test]
+    fn asynchronous_clipboard_result_requires_unchanged_tab_and_web_focus() {
+        assert!(clipboard_context_matches(1, 1, 7, 7, true, false));
+        assert!(!clipboard_context_matches(1, 0, 7, 7, true, false));
+        assert!(!clipboard_context_matches(1, 1, 7, 8, true, false));
+        assert!(!clipboard_context_matches(1, 1, 7, 7, false, false));
+        assert!(!clipboard_context_matches(1, 1, 7, 7, true, true));
+    }
+
+    #[test]
+    fn cef_cursor_types_map_to_supported_rune_cursors() {
+        assert_eq!(cursor_from_cef(cef::CursorType::HAND.get_raw()), rune::Cursor::Pointer);
+        assert_eq!(cursor_from_cef(cef::CursorType::IBEAM.get_raw()), rune::Cursor::Text);
+        assert_eq!(cursor_from_cef(cef::CursorType::NORTHSOUTHRESIZE.get_raw()), rune::Cursor::ResizeNs);
+        assert_eq!(cursor_from_cef(cef::CursorType::NONE.get_raw()), rune::Cursor::Hidden);
     }
 
     #[test]

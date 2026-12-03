@@ -1,0 +1,9 @@
+F08 controlled VP9/Opus playback: agent run on 2026-12-04
+
+Artifact: cache-only 101,380,381-byte WebM; ffprobe duration 300.008 s, VP9 1920x1080 at 30/1 fps, Opus 48 kHz mono. SHA-256 `95fe31781f42e056eb04a3517dfaeb529795e34a760bba4a9ab16aafca51bbac`.
+CEF: 158.0.6 / Chromium 158.0.8127.89; CEF-managed OSR; configured 30 fps cap; Rune native Wayland with CEF X11 Ozone diagnostic backend; accelerated OSR imports into Rune-owned GPU textures; sandbox enabled; isolated profile; no remote debugging.
+Input: local HTTP fixture returned 200. A real Rune-window pointer click started playback.
+Page result: duration 300.01 s; ended event observed; readyState 4; networkState 1; video dimensions 1920x1080; media error null; requestVideoFrameCallback count 9001; totalVideoFrames 9004; droppedVideoFrames 0 (0% reported drops).
+Audio: 55.73 s PipeWire monitor capture of the built-in analog-stereo sink; 440 Hz peak at 2 s, 8 s and 14 s; RMS 0.08838 in each window. This proves digital sink routing; it is not a human listening assessment.
+Resources (first 60 s of playback): 11 processes median (11); PSS 589,860–631,476 KiB (median 621,193 KiB); aggregate CPU median 132.4%, range 0–208.4% of one core; MemAvailable 3.54–3.68 GiB. This is a single diagnostic sample, not a benchmark.
+Decode/GPU limits: the requested CEF media vmodule emitted no selected video/audio decoder line, and Intel GPU activity tools/sysfs counters were unavailable in this environment. CPU/GPU decode path therefore remains unknown; no hardware decode claim is made. The separate CEF accelerated-frame import/compositor path is confirmed in the runtime log.
