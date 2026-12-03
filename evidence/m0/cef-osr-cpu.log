@@ -1,0 +1,9 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running `/home/kedarmd/.cache/vyom-dev/target/vyom-osr/debug/vyom-cef-rune-osr`
+
+DevTools listening on ws://127.0.0.1:9229/devtools/browser/eecdf2fb-812a-4ab9-8dc4-9a14e6015035
+[214956:214956:1203/130742.228331:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[214872:214872:1203/130743.075968:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+CEF_CPU_PAINT type=PaintElementType(PET_VIEW) size=1267x1386
+launch process zygote
+launch process zygote

@@ -1,0 +1,21 @@
+[package]
+name = "vyom-cef-rune-osr"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+default = ["accelerated_osr"]
+accelerated_osr = ["cef/accelerated_osr"]
+
+[dependencies]
+cef = { git = "https://github.com/tauri-apps/cef-rs", rev = "32107920c9e9a4ffcd30a8a9bd7243f40d875122", features = ["sandbox"] }
+wgpu = "30"
+env_logger = "0.11"
+pollster = "0.4"
+tokio = { version = "1", features = ["full"] }
+winit = "0.30"
+bytemuck = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
