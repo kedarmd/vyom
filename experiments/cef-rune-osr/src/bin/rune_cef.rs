@@ -892,6 +892,19 @@ fn send_browser_key(host: &BrowserHost, event: &rune::KeyEvent) {
     host.send_key_event(Some(&key));
 }
 
+fn send_browser_text(host: &BrowserHost, text: &str) {
+    for unit in text.encode_utf16() {
+        host.send_key_event(Some(&cef::KeyEvent {
+            type_: KeyEventType::CHAR,
+            windows_key_code: unit as i32,
+            native_key_code: unit as i32,
+            character: unit,
+            unmodified_character: unit,
+            ..Default::default()
+        }));
+    }
+}
+
 fn capture_browser_key(state: &mut State, event: &rune::KeyEvent, tx: &mut Tx) -> bool {
     if tx.text_focused() || state.shared.address_focused.load(Ordering::Acquire) { return false; }
     if event.is_command('l') {
@@ -903,6 +916,22 @@ fn capture_browser_key(state: &mut State, event: &rune::KeyEvent, tx: &mut Tx) -
     let Some(host) = state.browsers.get(state.active_tab).and_then(|browser| browser.handle.host()) else { return false; };
     let code = cef_key_code(&event.key);
     if code == 0 { return false; }
+    if event.is_command('v') {
+        // CEF's X11-Ozone clipboard does not reliably bridge to the native
+        // Wayland clipboard in this host. Read via Rune's Wayland clipboard
+        // backend, then commit into the focused CEF input after the async read.
+        tx.read_clipboard(|state: &mut State, content, _tx| {
+            eprintln!("RUNE_CEF_CLIPBOARD_PASTE bytes={}", content.text().len());
+            if let Some(host) = state.browsers.get(state.active_tab).and_then(|browser| browser.handle.host()) {
+                let text = content.text().to_owned();
+                if !text.is_empty() {
+                    send_browser_text(&host, &text);
+                    state.shared.initial_external_frame.store(true, Ordering::Release);
+                }
+            }
+        });
+        return true;
+    }
     send_browser_key(&host, event);
     eprintln!("RUNE_CEF_KEY tab={} key={:?} code={} shift={} ctrl={} alt={} logo={}", state.active_tab, event.key, code, event.mods.shift, event.mods.ctrl, event.mods.alt, event.mods.logo);
     state.shared.initial_external_frame.store(true, Ordering::Release);
