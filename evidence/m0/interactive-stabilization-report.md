@@ -15,6 +15,8 @@ The review findings were plausible symptom contributors, not assumed root causes
 
 Owner results below are the pre-change observations in [the preserved owner record](interactive-stabilization-owner-results.md). The agent column is independently executed evidence after changes. “Not tested” means no post-change validation, not a failure. No result below is presented as owner validation of this patch.
 
+The owner's later 60 FPS validation is recorded separately in [the V3 owner results](interactive-stabilization-owner-results-2026-12-04-v3.md): resizing, post-resize clicks, cursor and clipboard PASS; scrolling/momentum/responsiveness PARTIAL; YouTube FAIL. Scrolling improvements remain insufficiently smooth, so further frame-pacing work stays in the performance checkpoint.
+
 | # | Scenario | Owner baseline | Agent after changes |
 |---:|---|---|---|
 | 1 | Wikipedia navigation using the address bar | Owner manual PASS | Agent manual PASS ([capture](vyom-wikipedia-link-agent-check.png)) |

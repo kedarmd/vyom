@@ -1,0 +1,21 @@
+CEF / cef-rs extension API audit
+Date: 2026-12-04
+
+CEF distribution archive metadata:
+  ~/.cache/vyom-dev/cef/cef_binary_158.0.6/archive.json
+  cef_binary_158.0.6+g23f1736+chromium-158.0.8127.89_linux64_minimal.tar.bz2
+  SHA-1 ec558d6b418d5e31c8ee630f53c3983128d1cbe0
+
+cef-rs pin (Cargo.lock):
+  https://github.com/tauri-apps/cef-rs?rev=32107920c9e9a4ffcd30a8a9bd7243f40d875122
+
+Pinned CEF headers contain CefRegisterExtension / cef_register_extension for CEF V8 JavaScript bindings. Upstream's JavaScript integration page says this distinct feature is deprecated in M154:
+  https://github.com/chromiumembedded/cef/blob/master/docs/javascript_integration.md#extensions
+
+No Chrome WebExtensions LoadExtension, extension object/handler, enumeration, or removal declaration was found in CEF 158 public headers or the pinned cef-rs x86_64 Linux bindings. A broader case-insensitive search found `cef_get_extensions_for_mime_type`, which only maps MIME types to filename extensions and is unrelated. `CefRegisterExtension` is also absent from the pinned high-level cef-rs bindings.
+
+The public API omission is not equivalent to runtime absence: CEF/Chromium 158 loaded the unpacked MV3 fixture through `--load-extension=/absolute/path`. The CDP results are preserved in:
+  vyom-extension-smoke-v2-runtime.log (MV2 marker absent; no extension targets)
+  vyom-extension-smoke-v3-runtime.log (MV3 marker present; service worker and popup workflows succeeded)
+
+The MV3 loader is therefore available through Chromium's startup switch. Dynamic API-based installation, packaged install, automatic management UI, and permission prompt controls remain absent. Vyom now has an opt-in Rune control for a configured extension action URL. Runtime testing used a fresh profile and the synthetic loopback site; it did not access owner credentials or profiles.

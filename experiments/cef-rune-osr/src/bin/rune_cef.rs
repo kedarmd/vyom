@@ -727,6 +727,7 @@ struct State {
     active_tab: usize,
     loading_state: Vec<bool>,
     external_begin_frames: bool,
+    extension_action_url: Option<String>,
     app: Option<cef::App>,
 }
 
@@ -737,6 +738,9 @@ struct Browser {
 fn init() -> State {
     let frame_mode = std::env::var("VYOM_CEF_FRAME_MODE").unwrap_or_else(|_| "cef".to_owned());
     assert!(frame_mode == "external" || frame_mode == "cef", "VYOM_CEF_FRAME_MODE must be external or cef");
+    let extension_action_url = std::env::var("VYOM_CEF_EXTENSION_ACTION_URL")
+        .ok()
+        .filter(|url| valid_extension_action_url(url));
     State {
         shared: SHARED
             .get()
@@ -747,7 +751,29 @@ fn init() -> State {
         active_tab: 0,
         loading_state: vec![false, false],
         external_begin_frames: frame_mode == "external",
+        extension_action_url,
         app: None,
+    }
+}
+
+fn valid_extension_action_url(url: &str) -> bool {
+    let Some(rest) = url.strip_prefix("chrome-extension://") else { return false; };
+    let Some((extension_id, path)) = rest.split_once('/') else { return false; };
+    extension_id.len() == 32
+        && extension_id.bytes().all(|byte| (b'a'..=b'p').contains(&byte))
+        && !path.is_empty()
+        && !url.chars().any(char::is_control)
+}
+
+fn open_extension_action(state: &mut State) {
+    let Some(url) = state.extension_action_url.clone() else { return; };
+    let active_tab = state.active_tab;
+    if let Some(frame) = state.browsers.get(active_tab).and_then(|browser| browser.handle.main_frame()) {
+        frame.load_url(Some(&url.as_str().into()));
+        state.urls[active_tab].text = url.clone();
+        state.shared.addresses.lock().unwrap_or_else(|error| error.into_inner())[active_tab] = url;
+        state.shared.dirty.store(true, Ordering::Release);
+        state.shared.initial_external_frame.store(true, Ordering::Release);
     }
 }
 
@@ -1276,6 +1302,11 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
         .child(el().key("back").size(38.0, 38.0).child(text("←")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.go_back(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
         .child(el().key("forward").size(38.0, 38.0).child(text("→")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.go_forward(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
         .child(el().key("reload").size(38.0, 38.0).child(text("↻")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.reload(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
+        .child(if state.extension_action_url.is_some() {
+            el().key("extension-action").label("Open extension action popup").size(104.0, 38.0).child(text("Extension")).on_press(|s: &mut State| open_extension_action(s))
+        } else {
+            el().key("extension-action-hidden").size(0.0, 0.0)
+        })
         .child(text_input(&state.urls[state.active_tab], tok::type_::BODY).key("address").label("Address").single_line().grow(1.0).h(38.0)
             .on_edit(|s: &mut State| &mut s.urls[s.active_tab])
             .on_submit(|s: &mut State, _| navigate(s))
@@ -1430,13 +1461,21 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::{cef_text_key_code, cef_wheel_input, clipboard_context_matches, cursor_from_cef, encode_query_component};
+    use super::{cef_text_key_code, cef_wheel_input, clipboard_context_matches, cursor_from_cef, encode_query_component, valid_extension_action_url};
 
     #[test]
     fn query_component_encodes_reserved_and_unicode_bytes() {
         assert_eq!(encode_query_component("red fox + blue"), "red%20fox%20%2B%20blue");
         assert_eq!(encode_query_component("café"), "caf%C3%A9");
         assert_eq!(encode_query_component("a/b?c=d"), "a%2Fb%3Fc%3Dd");
+    }
+
+    #[test]
+    fn extension_action_url_accepts_only_chrome_extension_urls() {
+        assert!(valid_extension_action_url("chrome-extension://hojifojjnbinebmnplghicbiipbipkbn/popup.html"));
+        assert!(!valid_extension_action_url("https://example.com/popup.html"));
+        assert!(!valid_extension_action_url("chrome-extension://short/popup.html"));
+        assert!(!valid_extension_action_url("chrome-extension://hojifojjnbinebmnplghicbiipbipkbn/\npopup.html"));
     }
 
     #[test]
