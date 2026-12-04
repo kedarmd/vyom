@@ -29,7 +29,29 @@ VYOM_CEF_EXTENSION_ACTION_URL="chrome-extension://EXTENSION_ID/popup.html" \
   --load-extension="$PWD/experiments/cef-rune-osr/fixtures/extensions/minimal-v3"
 ```
 
-The Rune `Extension` button navigates the active CEF view to that configured action page so its workflow can be exercised. It does not yet draw a separate toolbar bubble or manage installed extensions. The URL is ignored unless it has a valid `chrome-extension://` origin.
+The Rune `Extension` button navigates the active CEF view to that configured extension page. In Alloy windowless mode it cannot create a Chrome action popup context. It does not draw a separate toolbar bubble or manage installed extensions. The URL is ignored unless it has a valid `chrome-extension://` origin.
+
+## Retest the source-built extensions on this development machine
+
+Start the synthetic site in one terminal:
+
+```bash
+python -m http.server 8766 --bind 127.0.0.1 \
+  --directory experiments/cef-rune-osr/fixtures/extensions/test-page
+```
+
+In another terminal, run Dark Reader (official source build) against that white test page. Its action page is reachable through the Rune `Extension` button, but will replace the page because CEF Alloy does not supply an action-popup window:
+
+```bash
+VYOM_CEF_MODE=rune \
+VYOM_CEF_PROFILE="$HOME/.cache/vyom-dev/profiles/dark-reader-retest" \
+VYOM_CEF_START_URL="http://127.0.0.1:8766/" \
+VYOM_CEF_EXTENSION_ACTION_URL="chrome-extension://pifmopmoconphmpamlhceelilahhbndi/ui/popup/index.html" \
+./experiments/cef-rune-osr/run.sh \
+  --load-extension="$HOME/.cache/vyom-dev/sources/extensions/darkreader/build/debug/chrome-mv3"
+```
+
+The source checkouts and generated builds are outside the repository under `~/.cache/vyom-dev/sources/extensions/`. The same pattern works for SponsorBlock by using its `dist/` directory and `chrome-extension://ipodmdbmnojoochfnbmbihafefjagocl/popup.html`; use the unsigned public YouTube video only. React Developer Tools uses its `packages/react-devtools-extensions/chrome/build/unpacked` directory and the controlled app on port 8767; its DevTools panel cannot attach in this host mode. Do not use a real password vault or signed-in profile; Bitwarden has no completed build in this cache.
 
 ## React Developer Tools fixture
 

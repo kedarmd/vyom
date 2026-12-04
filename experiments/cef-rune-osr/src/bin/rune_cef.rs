@@ -1303,7 +1303,7 @@ fn view(state: &State, _: &mut Cx<State>) -> El {
         .child(el().key("forward").size(38.0, 38.0).child(text("→")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.go_forward(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
         .child(el().key("reload").size(38.0, 38.0).child(text("↻")).on_press(|s: &mut State| { if let Some(b) = s.browsers.get(s.active_tab) { b.handle.reload(); s.shared.initial_external_frame.store(true, Ordering::Release); } }))
         .child(if state.extension_action_url.is_some() {
-            el().key("extension-action").label("Open extension action popup").size(104.0, 38.0).child(text("Extension")).on_press(|s: &mut State| open_extension_action(s))
+            el().key("extension-action").label("Open configured extension page").size(104.0, 38.0).child(text("Extension")).on_press(|s: &mut State| open_extension_action(s))
         } else {
             el().key("extension-action-hidden").size(0.0, 0.0)
         })

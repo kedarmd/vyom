@@ -27,6 +27,10 @@ Pinned window-mode constraint:
   CEF maintainer issue #3685 states Chrome extension APIs are supported with
   Chrome style browsers/windows only and that Alloy extension APIs were removed:
     https://github.com/chromiumembedded/cef/issues/3685
+  Issue #3859 confirms that extension functionality requiring Chrome UI
+  (including toolbars) is unsupported in Alloy-style browsers, and that
+  chrome://extensions is blocked there:
+    https://github.com/chromiumembedded/cef/issues/3859
   Issue #3450 discusses the lack of programmatic extension management and the
   removal of the earlier CefExtension API:
     https://github.com/chromiumembedded/cef/issues/3450

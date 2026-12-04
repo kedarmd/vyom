@@ -14,9 +14,9 @@ Raw sanitized CDP output: [first run](vyom-youtube-diagnostic-v3-runtime.log), [
 
 ## Bounded comparison and limitations
 
-Zen is installed and an owner Zen process was active. That process uses the owner's ordinary browser session, so it was not attached to or inspected. No isolated Zen session was compared: no geckodriver or browser automation library is installed in this workspace, and there was no safe UI automation path available here. The comparison is **not run**, rather than a Zen pass/fail.
+Zen 1.24.3b was available. A fresh profile opened the same unsigned public video and was controlled locally through its Marionette endpoint; the owner's normal profile was not opened or inspected. The page loaded at 854×480 and buffered 20.001 seconds, but stayed paused at 0:00 for the 80-second observation. A real pointer action failed inside Zen's Wayland event dispatch (`NS_ERROR_FAILURE`), and a programmatic `video.play()` attempt was rejected with `NotAllowedError`. No video element error or player interruption appeared. This is an **inconclusive comparison**, not evidence that Zen playback passes or fails: unlike the CEF run, playback did not start. No codec could be selected/observed because no frame was decoded. See [Zen comparison evidence](zen-youtube-diagnostic-v3.md) and [raw Marionette log](zen-youtube-diagnostic-v3-runtime.log).
 
-The prior failure has not been reproduced in either fresh V3 run, including across the 30–40 second failure window. It remains unresolved across the earlier runs and the owner V3 FAIL. No codec switch, engine replacement, Chromium build, or binary installation was performed. Both temporary profiles were removed after capture. This completes the bounded diagnostic; further media/frame investigation is deferred.
+The prior failure has not been reproduced in either fresh CEF V3 run, including across the 30–40 second failure window. It remains unresolved across the earlier runs and the owner V3 FAIL. The Zen comparison could not establish a playback result because Zen's player remained paused after the input dispatch failed. No codec switch, engine replacement, Chromium build, or binary installation was performed. Both temporary profiles were removed after capture. This completes the bounded diagnostic; further media/frame investigation is deferred.
 
 ## Reproduction
 
