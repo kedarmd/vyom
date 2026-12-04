@@ -1,4 +1,5 @@
 /target/
+/experiments/cef-rune-osr/target/
 **/*.rs.bk
 .env
 .env.*

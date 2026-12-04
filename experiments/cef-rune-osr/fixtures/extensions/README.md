@@ -40,18 +40,33 @@ python -m http.server 8766 --bind 127.0.0.1 \
   --directory experiments/cef-rune-osr/fixtures/extensions/test-page
 ```
 
-In another terminal, run Dark Reader (official source build) against that white test page. Its action page is reachable through the Rune `Extension` button, but will replace the page because CEF Alloy does not supply an action-popup window:
+In another terminal, start the official Dark Reader build with temporary loopback-only CDP debugging and discover its unpacked ID from the running service-worker target:
 
 ```bash
 VYOM_CEF_MODE=rune \
-VYOM_CEF_PROFILE="$HOME/.cache/vyom-dev/profiles/dark-reader-retest" \
+VYOM_CEF_PROFILE="$HOME/.cache/vyom-dev/profiles/dark-reader-id-discovery" \
 VYOM_CEF_START_URL="http://127.0.0.1:8766/" \
-VYOM_CEF_EXTENSION_ACTION_URL="chrome-extension://pifmopmoconphmpamlhceelilahhbndi/ui/popup/index.html" \
+VYOM_CEF_DEVTOOLS_PORT=19380 \
 ./experiments/cef-rune-osr/run.sh \
   --load-extension="$HOME/.cache/vyom-dev/sources/extensions/darkreader/build/debug/chrome-mv3"
 ```
 
-The source checkouts and generated builds are outside the repository under `~/.cache/vyom-dev/sources/extensions/`. The same pattern works for SponsorBlock by using its `dist/` directory and `chrome-extension://ipodmdbmnojoochfnbmbihafefjagocl/popup.html`; use the unsigned public YouTube video only. React Developer Tools uses its `packages/react-devtools-extensions/chrome/build/unpacked` directory and the controlled app on port 8767; its DevTools panel cannot attach in this host mode. Do not use a real password vault or signed-in profile; Bitwarden has no completed build in this cache.
+In a third terminal, list IDs by runtime extension target, then stop the first run and relaunch it with the discovered ID if you want to navigate to the settings page:
+
+```bash
+node evidence/m0/cdp-extension-ids.js 19380
+# Copy the ID for Dark Reader from the output:
+export EXTENSION_ID='<copied runtime-discovered ID>'
+VYOM_CEF_MODE=rune \
+VYOM_CEF_PROFILE="$HOME/.cache/vyom-dev/profiles/dark-reader-retest" \
+VYOM_CEF_START_URL="http://127.0.0.1:8766/" \
+VYOM_CEF_DEVTOOLS_PORT=19380 \
+VYOM_CEF_EXTENSION_ACTION_URL="chrome-extension://${EXTENSION_ID}/ui/popup/index.html" \
+./experiments/cef-rune-osr/run.sh \
+  --load-extension="$HOME/.cache/vyom-dev/sources/extensions/darkreader/build/debug/chrome-mv3"
+```
+
+The Rune `Extension` button navigates the active CEF view to the configured settings URL; it replaces the active page and is not a floating action popup. CEF Alloy does not supply Chrome's action context. The source checkouts and generated builds are outside the repository under `~/.cache/vyom-dev/sources/extensions/`. Do not hardcode IDs for unpacked extensions: discover the loaded extension's ID from its `service_worker`/`background_page` target via CDP, then form the extension URL. `evidence/m0/cdp-extension-smoke.js` does this for the deterministic fixture. The same pattern applies to SponsorBlock's `dist/` directory; use only the unsigned public YouTube video. React Developer Tools uses its `packages/react-devtools-extensions/chrome/build/unpacked` directory and the controlled app on port 8767; its DevTools panel cannot attach in this host mode. Do not use a real password vault or signed-in profile; Bitwarden's official artifact has been provenance checked but not run because this host has no demonstrated actual action context.
 
 ## React Developer Tools fixture
 

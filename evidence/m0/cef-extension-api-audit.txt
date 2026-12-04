@@ -14,6 +14,10 @@ Pinned CEF headers contain CefRegisterExtension / cef_register_extension for CEF
 
 No Chrome WebExtensions LoadExtension, extension object/handler, enumeration, or removal declaration was found in CEF 158 public headers or the pinned cef-rs x86_64 Linux bindings. A broader case-insensitive search found `cef_get_extensions_for_mime_type`, which only maps MIME types to filename extensions and is unrelated. `CefRegisterExtension` is also absent from the pinned high-level cef-rs bindings.
 
+The pinned CEF 158 public API does expose the supported mixed-style Views building blocks under the Chrome bootstrap: `CefBrowserView::CreateBrowserView` accepts a `CefRequestContext`, `CefBrowserViewDelegate::GetBrowserRuntimeStyle` selects the browser style, and `CefWindowDelegate::GetWindowRuntimeStyle` selects the top-level window style. The API comment for `CefBrowserView::GetChromeToolbar` says the Chrome toolbar exists only for Chrome style. These APIs demonstrate a supported Chrome/Alloy host composition, but they do not convert an Alloy windowless browser or a normal extension URL tab into a Chrome action-popup context. The pinned cef-rs bindings include the Views interfaces, but Vyom's Rune OSR host does not currently create a Chrome-style CEF Views window.
+
+`CefPermissionHandler::OnShowPermissionPrompt` is a supported API for website permission prompts. Its pinned header says Chrome-style default handling displays Chrome UI and Alloy-style default handling returns `CEF_PERMISSION_RESULT_IGNORE`. This is not the `chrome.permissions.request()` extension host-permission workflow; no CEF permission-handler callback for extension host permissions was found.
+
 The public API omission is not equivalent to runtime absence: CEF/Chromium 158 loaded the unpacked MV3 fixture through `--load-extension=/absolute/path`. The CDP results are preserved in:
   vyom-extension-smoke-v2-runtime.log (MV2 marker absent; no extension targets)
   vyom-extension-smoke-v3-runtime.log (MV3 marker present; service worker and popup workflows succeeded)
@@ -40,3 +44,29 @@ service workers, while the Alloy windowless host does not supply Chrome's native
 action popup, active-window permission prompt, or DevTools panel integration.
 The Rune action button is only a configured navigation affordance; it does not
 emulate these Chrome contexts. No engine or rendering-path change was made.
+
+## Separate extension surface runtime evidence (2026-12-05)
+
+With an isolated profile, the deterministic fixture's `popup.html` was opened in
+a separate CDP-created browser window. The new surface had the same
+`chrome.runtime.id`, read the content script's `chrome.storage.local` values,
+and sent a successful message to the same service worker. Its
+`chrome.tabs.query({})` returned the source website tab, but
+`chrome.tabs.query({active:true,lastFocusedWindow:true})` returned only the
+extension page in its own window. This is a normal extension page, not an action
+popup with originating-tab association. It preserved the source page and closed
+cleanly.
+
+The fixture uses required origin `http://127.0.0.1/*` and optional origin
+`http://optional.vyom.test/*`. Before any consent, no static content script ran
+on the optional origin, and the service worker's actual
+`chrome.scripting.executeScript` request for the recorded source tab was denied
+by Chromium with “Extension manifest must request permission to access this
+host.” Interactive grant, denial, removal/revocation and post-revocation
+enforcement were not performed because a valid user-activated action context
+could not be created. See `vyom-extension-permission-checkpoint-runtime.log`.
+
+The test is bounded and dynamically identifies the unpacked fixture by
+`chrome.runtime.getManifest().name`; it does not depend on the path-derived
+unpacked extension ID. The script returns status 2 for the reproduced
+integration blocker and status 1 for assertion/timeout errors.

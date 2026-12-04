@@ -1472,10 +1472,10 @@ mod tests {
 
     #[test]
     fn extension_action_url_accepts_only_chrome_extension_urls() {
-        assert!(valid_extension_action_url("chrome-extension://hojifojjnbinebmnplghicbiipbipkbn/popup.html"));
+        assert!(valid_extension_action_url("chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/popup.html"));
         assert!(!valid_extension_action_url("https://example.com/popup.html"));
         assert!(!valid_extension_action_url("chrome-extension://short/popup.html"));
-        assert!(!valid_extension_action_url("chrome-extension://hojifojjnbinebmnplghicbiipbipkbn/\npopup.html"));
+        assert!(!valid_extension_action_url("chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/\npopup.html"));
     }
 
     #[test]
