@@ -1,0 +1,62 @@
+    Finished `dev` profile [unoptimized] target(s) in 0.79s
+     Running `/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef`
+RUNE_CEF_PUMP_SCHEDULED count=1 delay_ms=0
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-rune-resize-validation"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-rune-resize-validation"
+rune: first frame took 1478 ms (setup 1362 ms, init 0 ms, first view 5 ms, window and GPU 110 ms); the slowest is setup in `main` before `run`: start slow work from `on_ready`. (debug builds only; RUNE_PERF_WARN=0 silences)
+[935262:935262:1203/190435.402358:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-rune-resize-validation"
+rune: GPU "Intel(R) UHD Graphics (ICL GT1)" (wgpu; Vulkan, IntegratedGpu, 0000:00:02.0): the compositor's GPU; compositor on 0000:00:02.0
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_VIEWPORT_RESIZE width=1087 height=1386 input_scale=1.000 physical=1087x1386
+RUNE_RENDERER_DEVICE_READY key=DeviceKey(0) external_dmabuf_feature=true
+RUNE_CEF_GPU_IMPORT_OK frame=1 capture_counter=9 modifier=72057594037927937 dimensions=1087x1386 renderer_device_key=DeviceKey(0) import_us=9211 import_max_us=9211 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1087x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1
+rune: `poll` blocked 14 ms (CPU 2 ms) on the main thread: move IO off it with `rune::Latest` or a thread. (debug builds only; RUNE_PERF_WARN=0 silences)
+RUNE_CEF_VIEWPORT_RESIZE width=1267 height=1386 input_scale=1.000 physical=1267x1386
+RUNE_CEF_PUMP_STATS calls=300 avg_pump_us=1609 scheduled_callbacks=159 external_begin_frames=86 import_total_us=180039 import_max_us=15427
+RUNE_CEF_PUMP_STATS calls=600 avg_pump_us=1440 scheduled_callbacks=278 external_begin_frames=183 import_total_us=455594 import_max_us=15427
+RUNE_CEF_GPU_IMPORT_OK frame=60 capture_counter=69 modifier=72057594037927937 dimensions=1267x1386 renderer_device_key=DeviceKey(0) import_us=6868 import_max_us=15427 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=60
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=60 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=900 avg_pump_us=1281 scheduled_callbacks=405 external_begin_frames=277 import_total_us=670529 import_max_us=15427
+RUNE_CEF_GPU_IMPORT_OK frame=120 capture_counter=129 modifier=72057594037927937 dimensions=1267x1386 renderer_device_key=DeviceKey(0) import_us=7584 import_max_us=15427 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=120 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=120 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=120
+RUNE_COMPOSITOR_FRAME_ENCODED frame=120 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=120 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=1200 avg_pump_us=1195 scheduled_callbacks=535 external_begin_frames=375 import_total_us=905657 import_max_us=20948
+RUNE_CEF_PUMP_STATS calls=1500 avg_pump_us=1153 scheduled_callbacks=662 external_begin_frames=468 import_total_us=1137538 import_max_us=20948
+RUNE_CEF_GPU_IMPORT_OK frame=180 capture_counter=189 modifier=72057594037927937 dimensions=1267x1386 renderer_device_key=DeviceKey(0) import_us=2479 import_max_us=20948 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=180 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=180 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=180
+RUNE_COMPOSITOR_FRAME_ENCODED frame=180 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_STATS calls=1800 avg_pump_us=1120 scheduled_callbacks=785 external_begin_frames=571 import_total_us=1376532 import_max_us=20948
+RUNE_CEF_PUMP_STATS calls=2100 avg_pump_us=1077 scheduled_callbacks=901 external_begin_frames=668 import_total_us=1579779 import_max_us=20948
+RUNE_CEF_GPU_IMPORT_OK frame=240 capture_counter=249 modifier=72057594037927937 dimensions=1267x1386 renderer_device_key=DeviceKey(0) import_us=12681 import_max_us=20948 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=240 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=240 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=240
+RUNE_COMPOSITOR_FRAME_ENCODED frame=240 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=240 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_CEF_PUMP_SCHEDULED count=1000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=2400 avg_pump_us=1067 scheduled_callbacks=1021 external_begin_frames=763 import_total_us=1826089 import_max_us=20948
+RUNE_TEST_AUTOCLOSE requested_after_secs=30
+RUNE_CEF_ON_BEFORE_CLOSE observed
+RUNE_CEF_BROWSER_REFERENCE_RELEASED after=OnBeforeClose
+RUNE_GPU_DRAIN_COMPLETE frame=290
+RUNE_CEF_PUMP_FINAL calls=2567 avg_pump_us=1062 scheduled_callbacks=1095 external_begin_frames=817 imports=290 import_total_us=1946918 import_max_us=20948 static_page=false

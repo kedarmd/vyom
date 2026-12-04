@@ -1,0 +1,26 @@
+/dev/dri/renderD128 driver=drm format=AR24 flags=SCANOUT|RENDERING
+  size=640x360 requested_modifier=0x0100000000000001 allocation=PASS returned_modifier=0x0100000000000001
+  size=640x360 requested_modifier=0x0100000000000002 allocation=PASS returned_modifier=0x0100000000000002
+  size=640x360 requested_modifier=0x0100000000000004 allocation=PASS returned_modifier=0x0100000000000004
+  size=640x360 requested_modifier=0x0000000000000000 allocation=PASS returned_modifier=0x0000000000000000
+  size=960x600 requested_modifier=0x0100000000000001 allocation=PASS returned_modifier=0x0100000000000001
+  size=960x600 requested_modifier=0x0100000000000002 allocation=PASS returned_modifier=0x0100000000000002
+  size=960x600 requested_modifier=0x0100000000000004 allocation=PASS returned_modifier=0x0100000000000004
+  size=960x600 requested_modifier=0x0000000000000000 allocation=PASS returned_modifier=0x0000000000000000
+  size=1267x1386 requested_modifier=0x0100000000000001 allocation=PASS returned_modifier=0x0100000000000001
+  size=1267x1386 requested_modifier=0x0100000000000002 allocation=PASS returned_modifier=0x0100000000000002
+  size=1267x1386 requested_modifier=0x0100000000000004 allocation=PASS returned_modifier=0x0100000000000004
+  size=1267x1386 requested_modifier=0x0000000000000000 allocation=PASS returned_modifier=0x0000000000000000
+/dev/dri/card1 driver=drm format=AR24 flags=SCANOUT|RENDERING
+  size=640x360 requested_modifier=0x0100000000000001 allocation=PASS returned_modifier=0x0100000000000001
+  size=640x360 requested_modifier=0x0100000000000002 allocation=PASS returned_modifier=0x0100000000000002
+  size=640x360 requested_modifier=0x0100000000000004 allocation=PASS returned_modifier=0x0100000000000004
+  size=640x360 requested_modifier=0x0000000000000000 allocation=PASS returned_modifier=0x0000000000000000
+  size=960x600 requested_modifier=0x0100000000000001 allocation=PASS returned_modifier=0x0100000000000001
+  size=960x600 requested_modifier=0x0100000000000002 allocation=PASS returned_modifier=0x0100000000000002
+  size=960x600 requested_modifier=0x0100000000000004 allocation=PASS returned_modifier=0x0100000000000004
+  size=960x600 requested_modifier=0x0000000000000000 allocation=PASS returned_modifier=0x0000000000000000
+  size=1267x1386 requested_modifier=0x0100000000000001 allocation=PASS returned_modifier=0x0100000000000001
+  size=1267x1386 requested_modifier=0x0100000000000002 allocation=PASS returned_modifier=0x0100000000000002
+  size=1267x1386 requested_modifier=0x0100000000000004 allocation=PASS returned_modifier=0x0100000000000004
+  size=1267x1386 requested_modifier=0x0000000000000000 allocation=PASS returned_modifier=0x0000000000000000

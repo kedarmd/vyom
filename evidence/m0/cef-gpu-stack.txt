@@ -1,0 +1,12 @@
+CEF/Chromium: Chrome/158.0.8127.89
+GPU: Google Inc. (Intel) | ANGLE (Intel, Mesa Intel(R) UHD Graphics (ICL GT1), OpenGL ES 3.2 Mesa 26.3.1-arch3.5)
+Driver: Mesa 26.3.1
+displayType: ANGLE_OPENGL
+hardwareSupportsVulkan: false
+canSupportThreadedTextureMailbox: false
+feature.gpu_compositing: enabled
+feature.opengl: enabled_on
+feature.vulkan: disabled_off
+feature.webgpu: enabled
+EGL DMA-BUF import: true
+EGL DMA-BUF modifiers: true

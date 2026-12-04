@@ -1,0 +1,21 @@
+Portable-key implementation follow-up (application-level)
+
+Build: current working tree after routing Rune text and named keys through CEF
+158 KeyboardInputEvent snapshots and cef_windows_key_code_from_dom_code_and_key.
+Input was sent through the focused Rune-native Wayland window using wtype and
+uinput; no DOM event injection was used.
+
+Observed output from the focused run:
+AZ09 !@#$%^&*()_+-={}[]:;<>.?/
+é日本語🙂
+PASTE_FROM_NATIVE_42
+
+The first two exact strings were selected in the web input, copied with Ctrl+C,
+and read using wl-paste. The third value was placed on the native Wayland
+clipboard, pasted with Ctrl+V into a focused page input, selected and copied
+back using Ctrl+C/wl-paste. A later repeat was invalid because two prototype
+windows were open and the injector's pointer target was ambiguous; that repeat
+is not counted as a pass or a product failure. The earlier complete runtime
+trace and copied result files remain in vyom-input-portable-key-runtime.log,
+vyom-input-special-portable-key-result.txt, and
+vyom-input-unicode-portable-key-result.txt.

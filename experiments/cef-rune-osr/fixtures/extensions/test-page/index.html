@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyom extension fixture page</title>
+<style>html, body { background: #fff !important; color: #111 !important; } a { color: #00e !important; }</style>
+<h1>Vyom extension fixture</h1>
+<p>This controlled loopback page is the host-permission target for the MV2/MV3 extension fixtures.</p>
+<p id="status">Waiting for extension content script.</p>
+<script>
+  const status = document.querySelector('#status');
+  const observer = new MutationObserver(() => {
+    if (document.documentElement.dataset.vyomExtensionFixture) {
+      status.textContent = `Content script observed: ${document.documentElement.dataset.vyomExtensionFixture}`;
+    }
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-vyom-extension-fixture'] });
+</script>

@@ -1,0 +1,684 @@
+[555201:555201:1203/155326.572758:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555201:555201:1203/155326.572955:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555201:555201:1203/155326.577569:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+
+DevTools listening on ws://127.0.0.1:9229/devtools/browser/07cdd600-5adf-41b2-b0b3-8f29eb2bf4f5
+CEF_OSR_VIEW_REQUEST size=640x360 fixed=true
+[555285:555285:1203/155327.079416:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555285:555285:1203/155327.080183:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555285:555285:1203/155327.086751:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555299:555299:1203/155327.242175:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555299:555299:1203/155327.242381:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555299:555299:1203/155327.245653:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555309:555309:1203/155327.378373:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555309:555309:1203/155327.378582:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555309:555309:1203/155327.384217:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555319:555319:1203/155327.458833:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555319:555319:1203/155327.459142:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555319:555319:1203/155327.463770:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555351:555351:1203/155327.528181:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555351:555351:1203/155327.528460:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555351:555351:1203/155327.532375:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555366:555366:1203/155327.596811:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555366:555366:1203/155327.597267:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555366:555366:1203/155327.600979:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555156:555156:1203/155327.652926:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+[555389:555389:1203/155327.667611:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555389:555389:1203/155327.667785:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555389:555389:1203/155327.670872:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555399:555399:1203/155327.736619:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555399:555399:1203/155327.736788:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555399:555399:1203/155327.740113:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555410:555410:1203/155327.803868:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555410:555410:1203/155327.804103:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555410:555410:1203/155327.806677:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555427:555427:1203/155327.871443:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555427:555427:1203/155327.871620:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555427:555427:1203/155327.874372:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555437:555437:1203/155327.937247:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555437:555437:1203/155327.937440:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555437:555437:1203/155327.939841:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555447:555447:1203/155328.001738:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555447:555447:1203/155328.001939:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555447:555447:1203/155328.004489:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555457:555457:1203/155328.066376:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555457:555457:1203/155328.066531:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555457:555457:1203/155328.069312:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555467:555467:1203/155328.130766:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555467:555467:1203/155328.130932:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555467:555467:1203/155328.134498:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555477:555477:1203/155328.193134:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555477:555477:1203/155328.193357:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555477:555477:1203/155328.196633:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555487:555487:1203/155328.256763:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555487:555487:1203/155328.256959:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555487:555487:1203/155328.259896:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555497:555497:1203/155328.321413:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555497:555497:1203/155328.321652:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555497:555497:1203/155328.324170:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555507:555507:1203/155328.385352:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555507:555507:1203/155328.385572:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555507:555507:1203/155328.388386:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555517:555517:1203/155328.450054:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555517:555517:1203/155328.450198:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555517:555517:1203/155328.453540:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555532:555532:1203/155328.513795:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555532:555532:1203/155328.514046:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555532:555532:1203/155328.516505:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555542:555542:1203/155328.575022:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555542:555542:1203/155328.575185:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555542:555542:1203/155328.578308:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555552:555552:1203/155328.673510:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555552:555552:1203/155328.674034:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555552:555552:1203/155328.686414:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555562:555562:1203/155328.725485:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555562:555562:1203/155328.725671:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555562:555562:1203/155328.729449:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555572:555572:1203/155328.790080:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555572:555572:1203/155328.790220:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555572:555572:1203/155328.792948:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555582:555582:1203/155328.855515:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555582:555582:1203/155328.855745:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555582:555582:1203/155328.858766:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555599:555599:1203/155328.917510:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555599:555599:1203/155328.917647:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555599:555599:1203/155328.920355:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555609:555609:1203/155328.982457:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555609:555609:1203/155328.982705:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555609:555609:1203/155328.985635:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555619:555619:1203/155329.043253:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555619:555619:1203/155329.043488:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555619:555619:1203/155329.047169:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555629:555629:1203/155329.107287:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555629:555629:1203/155329.107547:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555629:555629:1203/155329.110599:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555639:555639:1203/155329.170949:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555639:555639:1203/155329.171098:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555639:555639:1203/155329.173529:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555650:555650:1203/155329.233364:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555650:555650:1203/155329.233546:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555650:555650:1203/155329.236437:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555660:555660:1203/155329.295566:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555660:555660:1203/155329.295830:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555660:555660:1203/155329.298687:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555670:555670:1203/155329.359101:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555670:555670:1203/155329.359333:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555670:555670:1203/155329.363813:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555680:555680:1203/155329.422813:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555680:555680:1203/155329.423018:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555680:555680:1203/155329.425893:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555690:555690:1203/155329.486871:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555690:555690:1203/155329.487068:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555690:555690:1203/155329.490867:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555724:555724:1203/155329.552502:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555724:555724:1203/155329.552677:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555724:555724:1203/155329.555348:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555736:555736:1203/155329.618399:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555736:555736:1203/155329.618585:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555736:555736:1203/155329.621231:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555747:555747:1203/155329.685446:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555747:555747:1203/155329.685666:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555747:555747:1203/155329.688684:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+launch process zygote
+[555765:555765:1203/155329.746571:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555765:555765:1203/155329.746807:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555765:555765:1203/155329.749855:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555775:555775:1203/155329.809281:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555775:555775:1203/155329.809459:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555775:555775:1203/155329.813160:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555786:555786:1203/155329.875001:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555786:555786:1203/155329.875175:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555786:555786:1203/155329.878626:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+launch process zygote
+[555812:555812:1203/155329.939951:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555812:555812:1203/155329.940134:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555812:555812:1203/155329.943008:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555822:555822:1203/155330.005862:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555822:555822:1203/155330.006052:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555822:555822:1203/155330.008797:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555832:555832:1203/155330.068388:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555832:555832:1203/155330.068562:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555832:555832:1203/155330.071251:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555842:555842:1203/155330.130091:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555842:555842:1203/155330.130305:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555842:555842:1203/155330.133513:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555856:555856:1203/155330.194204:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555856:555856:1203/155330.194410:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555856:555856:1203/155330.196879:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555866:555866:1203/155330.258291:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555866:555866:1203/155330.258448:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555866:555866:1203/155330.261603:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555876:555876:1203/155330.322494:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555876:555876:1203/155330.322647:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555876:555876:1203/155330.325261:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555886:555886:1203/155330.386998:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555886:555886:1203/155330.387180:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555886:555886:1203/155330.389667:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555896:555896:1203/155330.451244:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555896:555896:1203/155330.451405:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555896:555896:1203/155330.453674:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555910:555910:1203/155330.512350:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555910:555910:1203/155330.512570:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555910:555910:1203/155330.516612:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555920:555920:1203/155330.575215:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555920:555920:1203/155330.575437:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555920:555920:1203/155330.578396:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555931:555931:1203/155330.638710:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555931:555931:1203/155330.638932:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555931:555931:1203/155330.641824:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555941:555941:1203/155330.702142:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555941:555941:1203/155330.702359:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555941:555941:1203/155330.705161:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555951:555951:1203/155330.765358:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555951:555951:1203/155330.765591:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555951:555951:1203/155330.768625:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555961:555961:1203/155330.826149:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555961:555961:1203/155330.826366:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555961:555961:1203/155330.829025:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555971:555971:1203/155330.889779:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555971:555971:1203/155330.889946:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555971:555971:1203/155330.892682:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555983:555983:1203/155330.954057:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555983:555983:1203/155330.954219:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555983:555983:1203/155330.956731:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555998:555998:1203/155331.017782:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[555998:555998:1203/155331.017953:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[555998:555998:1203/155331.020648:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556008:556008:1203/155331.079430:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556008:556008:1203/155331.079619:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556008:556008:1203/155331.083105:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556018:556018:1203/155331.142582:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556018:556018:1203/155331.142802:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556018:556018:1203/155331.145510:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556028:556028:1203/155331.205598:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556028:556028:1203/155331.205734:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556028:556028:1203/155331.208405:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556038:556038:1203/155331.270660:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556038:556038:1203/155331.270854:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556038:556038:1203/155331.273821:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556049:556049:1203/155331.334668:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556049:556049:1203/155331.334872:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556049:556049:1203/155331.337504:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556059:556059:1203/155331.395528:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556059:556059:1203/155331.395759:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556059:556059:1203/155331.399948:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556069:556069:1203/155331.459876:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556069:556069:1203/155331.460014:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556069:556069:1203/155331.462777:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556100:556100:1203/155331.526963:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556100:556100:1203/155331.527187:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556100:556100:1203/155331.532205:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556121:556121:1203/155331.587333:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556121:556121:1203/155331.587500:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556121:556121:1203/155331.590448:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556131:556131:1203/155331.652900:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556131:556131:1203/155331.653122:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556131:556131:1203/155331.656322:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556144:556144:1203/155331.715845:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556144:556144:1203/155331.716046:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556144:556144:1203/155331.719458:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556154:556154:1203/155331.776996:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556154:556154:1203/155331.777155:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556154:556154:1203/155331.779794:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556164:556164:1203/155331.840381:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556164:556164:1203/155331.840562:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556164:556164:1203/155331.843454:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556175:556175:1203/155331.904108:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556175:556175:1203/155331.904251:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556175:556175:1203/155331.906974:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556185:556185:1203/155331.966888:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556185:556185:1203/155331.967108:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556185:556185:1203/155331.969908:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556203:556203:1203/155332.028722:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556203:556203:1203/155332.028948:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556203:556203:1203/155332.032687:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556213:556213:1203/155332.089908:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556213:556213:1203/155332.090074:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556213:556213:1203/155332.092851:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556223:556223:1203/155332.154507:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556223:556223:1203/155332.154701:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556223:556223:1203/155332.157274:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556233:556233:1203/155332.217813:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556233:556233:1203/155332.218082:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556233:556233:1203/155332.221735:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556243:556243:1203/155332.280153:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556243:556243:1203/155332.280424:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556243:556243:1203/155332.283804:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556253:556253:1203/155332.343274:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556253:556253:1203/155332.343530:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556253:556253:1203/155332.346605:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556263:556263:1203/155332.406279:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556263:556263:1203/155332.406465:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556263:556263:1203/155332.409312:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556273:556273:1203/155332.468689:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556273:556273:1203/155332.468837:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556273:556273:1203/155332.471264:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556287:556287:1203/155332.532168:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556287:556287:1203/155332.532336:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556287:556287:1203/155332.535429:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556297:556297:1203/155332.594210:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556297:556297:1203/155332.594441:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556297:556297:1203/155332.597792:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556307:556307:1203/155332.657974:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556307:556307:1203/155332.658140:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556307:556307:1203/155332.660885:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556317:556317:1203/155332.721542:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556317:556317:1203/155332.721713:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556317:556317:1203/155332.724369:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556328:556328:1203/155332.785135:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556328:556328:1203/155332.785325:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556328:556328:1203/155332.788077:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556338:556338:1203/155332.848802:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556338:556338:1203/155332.849164:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556338:556338:1203/155332.852583:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556348:556348:1203/155332.910325:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556348:556348:1203/155332.910559:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556348:556348:1203/155332.913302:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556358:556358:1203/155332.974708:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556358:556358:1203/155332.974867:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556358:556358:1203/155332.977592:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556374:556374:1203/155333.038687:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556374:556374:1203/155333.038874:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556374:556374:1203/155333.041496:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556385:556385:1203/155333.099969:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556385:556385:1203/155333.100165:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556385:556385:1203/155333.103235:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556395:556395:1203/155333.161328:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556395:556395:1203/155333.161485:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556395:556395:1203/155333.164561:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556405:556405:1203/155333.224882:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556405:556405:1203/155333.225105:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556405:556405:1203/155333.227714:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556415:556415:1203/155333.288735:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556415:556415:1203/155333.288943:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556415:556415:1203/155333.292279:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556425:556425:1203/155333.351756:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556425:556425:1203/155333.351954:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556425:556425:1203/155333.354742:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556435:556435:1203/155333.415375:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556435:556435:1203/155333.415623:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556435:556435:1203/155333.419282:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556446:556446:1203/155333.477494:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556446:556446:1203/155333.477685:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556446:556446:1203/155333.480539:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556468:556468:1203/155333.544041:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556468:556468:1203/155333.544192:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556468:556468:1203/155333.547021:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556492:556492:1203/155333.607206:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556492:556492:1203/155333.607358:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556492:556492:1203/155333.609823:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556502:556502:1203/155333.669838:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556502:556502:1203/155333.670097:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556502:556502:1203/155333.672971:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556512:556512:1203/155333.734095:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556512:556512:1203/155333.734296:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556512:556512:1203/155333.737509:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556525:556525:1203/155333.801382:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556525:556525:1203/155333.801556:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556525:556525:1203/155333.804744:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556535:556535:1203/155333.863615:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556535:556535:1203/155333.863841:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556535:556535:1203/155333.867659:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556545:556545:1203/155333.927330:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556545:556545:1203/155333.927523:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556545:556545:1203/155333.930316:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556555:556555:1203/155333.990891:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556555:556555:1203/155333.991125:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556555:556555:1203/155333.993758:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556567:556567:1203/155334.055145:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556567:556567:1203/155334.055302:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556567:556567:1203/155334.057887:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556582:556582:1203/155334.118153:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556582:556582:1203/155334.118394:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556582:556582:1203/155334.122461:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556598:556598:1203/155334.179921:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556598:556598:1203/155334.180136:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556598:556598:1203/155334.184528:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556610:556610:1203/155334.242331:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556610:556610:1203/155334.242464:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556610:556610:1203/155334.245253:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556639:556639:1203/155334.308317:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556639:556639:1203/155334.308466:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556639:556639:1203/155334.310861:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556654:556654:1203/155334.371239:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556654:556654:1203/155334.371444:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556654:556654:1203/155334.374497:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556665:556665:1203/155334.435340:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556665:556665:1203/155334.435537:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556665:556665:1203/155334.439584:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556688:556688:1203/155334.497999:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556688:556688:1203/155334.498247:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556688:556688:1203/155334.503708:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556716:556716:1203/155334.560415:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556716:556716:1203/155334.560592:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556716:556716:1203/155334.563319:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556729:556729:1203/155334.621860:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556729:556729:1203/155334.622074:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556729:556729:1203/155334.625042:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556740:556740:1203/155334.685434:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556740:556740:1203/155334.685656:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556740:556740:1203/155334.688889:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556750:556750:1203/155334.746544:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556750:556750:1203/155334.746734:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556750:556750:1203/155334.750420:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556760:556760:1203/155334.811528:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556760:556760:1203/155334.811729:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556760:556760:1203/155334.814505:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556771:556771:1203/155334.874246:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556771:556771:1203/155334.874494:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556771:556771:1203/155334.877365:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556781:556781:1203/155334.937661:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556781:556781:1203/155334.937815:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556781:556781:1203/155334.940491:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556791:556791:1203/155335.002127:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556791:556791:1203/155335.002307:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556791:556791:1203/155335.005837:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556801:556801:1203/155335.063094:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556801:556801:1203/155335.063252:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556801:556801:1203/155335.066359:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556818:556818:1203/155335.126896:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556818:556818:1203/155335.127129:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556818:556818:1203/155335.129600:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556828:556828:1203/155335.190226:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556828:556828:1203/155335.190385:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556828:556828:1203/155335.193007:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556838:556838:1203/155335.254575:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556838:556838:1203/155335.254793:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556838:556838:1203/155335.257816:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556848:556848:1203/155335.315516:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556848:556848:1203/155335.315762:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556848:556848:1203/155335.319661:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556858:556858:1203/155335.380757:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556858:556858:1203/155335.380975:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556858:556858:1203/155335.383901:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556868:556868:1203/155335.442332:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556868:556868:1203/155335.442509:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556868:556868:1203/155335.445177:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556878:556878:1203/155335.505862:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556878:556878:1203/155335.506070:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556878:556878:1203/155335.508600:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556911:556911:1203/155335.569745:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556911:556911:1203/155335.570027:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556911:556911:1203/155335.574077:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556925:556925:1203/155335.630554:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556925:556925:1203/155335.630719:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556925:556925:1203/155335.634056:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556935:556935:1203/155335.695188:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556935:556935:1203/155335.695337:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556935:556935:1203/155335.698141:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556945:556945:1203/155335.759589:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556945:556945:1203/155335.759727:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556945:556945:1203/155335.762722:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556955:556955:1203/155335.822410:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556955:556955:1203/155335.822587:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556955:556955:1203/155335.825348:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556965:556965:1203/155335.886276:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556965:556965:1203/155335.886487:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556965:556965:1203/155335.889733:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556975:556975:1203/155335.948024:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556975:556975:1203/155335.948209:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556975:556975:1203/155335.951550:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556985:556985:1203/155336.010527:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556985:556985:1203/155336.010704:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556985:556985:1203/155336.013515:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[556995:556995:1203/155336.072864:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[556995:556995:1203/155336.073077:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[556995:556995:1203/155336.075797:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557010:557010:1203/155336.133848:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557010:557010:1203/155336.134008:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557010:557010:1203/155336.137121:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557022:557022:1203/155336.197810:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557022:557022:1203/155336.198015:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557022:557022:1203/155336.201403:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557033:557033:1203/155336.261028:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557033:557033:1203/155336.261288:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557033:557033:1203/155336.263821:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557043:557043:1203/155336.324925:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557043:557043:1203/155336.325107:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557043:557043:1203/155336.327762:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557053:557053:1203/155336.389889:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557053:557053:1203/155336.390108:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557053:557053:1203/155336.393279:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557063:557063:1203/155336.452029:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557063:557063:1203/155336.452227:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557063:557063:1203/155336.455746:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557073:557073:1203/155336.514361:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557073:557073:1203/155336.514517:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557073:557073:1203/155336.517871:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557088:557088:1203/155336.579610:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557088:557088:1203/155336.579777:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557088:557088:1203/155336.582695:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557100:557100:1203/155336.643497:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557100:557100:1203/155336.643837:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557100:557100:1203/155336.646709:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557111:557111:1203/155336.707107:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557111:557111:1203/155336.707286:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557111:557111:1203/155336.710178:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557121:557121:1203/155336.771823:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557121:557121:1203/155336.771990:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557121:557121:1203/155336.774770:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557131:557131:1203/155336.835223:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557131:557131:1203/155336.835623:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557131:557131:1203/155336.840495:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557141:557141:1203/155336.898132:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557141:557141:1203/155336.898306:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557141:557141:1203/155336.901136:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557152:557152:1203/155336.961750:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557152:557152:1203/155336.961918:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557152:557152:1203/155336.964304:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557163:557163:1203/155337.026026:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557163:557163:1203/155337.026189:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557163:557163:1203/155337.028206:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557180:557180:1203/155337.090182:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557180:557180:1203/155337.090389:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557180:557180:1203/155337.092780:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557192:557192:1203/155337.153364:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557192:557192:1203/155337.153564:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557192:557192:1203/155337.157484:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557207:557207:1203/155337.215745:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557207:557207:1203/155337.215931:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557207:557207:1203/155337.219411:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557222:557222:1203/155337.279185:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557222:557222:1203/155337.279325:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557222:557222:1203/155337.281825:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557261:557261:1203/155337.345696:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557261:557261:1203/155337.345866:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557261:557261:1203/155337.350033:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557271:557271:1203/155337.413270:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557271:557271:1203/155337.413530:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557271:557271:1203/155337.416437:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557310:557310:1203/155337.478754:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557310:557310:1203/155337.478900:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557310:557310:1203/155337.481466:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557361:557361:1203/155337.545679:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557361:557361:1203/155337.545906:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557361:557361:1203/155337.549808:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557381:557381:1203/155337.604220:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557381:557381:1203/155337.604424:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557381:557381:1203/155337.608351:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557392:557392:1203/155337.669356:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557392:557392:1203/155337.669707:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557392:557392:1203/155337.674032:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557402:557402:1203/155337.734716:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557402:557402:1203/155337.734932:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557402:557402:1203/155337.738979:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557412:557412:1203/155337.802565:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557412:557412:1203/155337.803262:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557412:557412:1203/155337.807002:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557422:557422:1203/155337.863495:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557422:557422:1203/155337.863661:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557422:557422:1203/155337.866183:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557432:557432:1203/155337.930285:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557432:557432:1203/155337.930486:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557432:557432:1203/155337.934917:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557453:557453:1203/155337.994130:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557453:557453:1203/155337.994272:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557453:557453:1203/155337.996440:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557463:557463:1203/155338.058210:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557463:557463:1203/155338.058390:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557463:557463:1203/155338.061316:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557473:557473:1203/155338.119975:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557473:557473:1203/155338.120206:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557473:557473:1203/155338.123196:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557483:557483:1203/155338.183748:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557483:557483:1203/155338.183940:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557483:557483:1203/155338.188164:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557500:557500:1203/155338.245082:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557500:557500:1203/155338.245258:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557500:557500:1203/155338.248069:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557510:557510:1203/155338.311154:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557510:557510:1203/155338.311302:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557510:557510:1203/155338.313720:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557521:557521:1203/155338.376140:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557521:557521:1203/155338.376297:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557521:557521:1203/155338.378868:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557531:557531:1203/155338.437214:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557531:557531:1203/155338.437421:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557531:557531:1203/155338.440506:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557541:557541:1203/155338.498494:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557541:557541:1203/155338.498666:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557541:557541:1203/155338.501498:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557555:557555:1203/155338.563604:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557555:557555:1203/155338.563765:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557555:557555:1203/155338.566341:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557565:557565:1203/155338.628486:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557565:557565:1203/155338.628655:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557565:557565:1203/155338.631463:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557575:557575:1203/155338.692750:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557575:557575:1203/155338.692892:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557575:557575:1203/155338.695505:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557585:557585:1203/155338.756767:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557585:557585:1203/155338.757038:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557585:557585:1203/155338.760452:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557595:557595:1203/155338.817976:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557595:557595:1203/155338.818189:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557595:557595:1203/155338.821645:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557605:557605:1203/155338.881520:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557605:557605:1203/155338.881690:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557605:557605:1203/155338.884379:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557615:557615:1203/155338.946141:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557615:557615:1203/155338.946298:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557615:557615:1203/155338.949679:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557625:557625:1203/155339.010829:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557625:557625:1203/155339.010970:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557625:557625:1203/155339.013466:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557636:557636:1203/155339.071929:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557636:557636:1203/155339.072157:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557636:557636:1203/155339.074974:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557646:557646:1203/155339.132677:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557646:557646:1203/155339.132848:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557646:557646:1203/155339.136339:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557656:557656:1203/155339.196852:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557656:557656:1203/155339.197009:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557656:557656:1203/155339.199383:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557673:557673:1203/155339.261414:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557673:557673:1203/155339.261572:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557673:557673:1203/155339.263639:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557683:557683:1203/155339.325706:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557683:557683:1203/155339.325917:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557683:557683:1203/155339.328191:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557693:557693:1203/155339.388418:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557693:557693:1203/155339.388609:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557693:557693:1203/155339.391535:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557703:557703:1203/155339.449439:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557703:557703:1203/155339.449658:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557703:557703:1203/155339.452554:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557716:557716:1203/155339.517561:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557716:557716:1203/155339.517788:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557716:557716:1203/155339.523919:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557748:557748:1203/155339.581806:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557748:557748:1203/155339.582244:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557748:557748:1203/155339.585056:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557759:557759:1203/155339.645185:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557759:557759:1203/155339.645345:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557759:557759:1203/155339.648491:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557769:557769:1203/155339.708590:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557769:557769:1203/155339.708760:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557769:557769:1203/155339.711625:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557780:557780:1203/155339.770893:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557780:557780:1203/155339.771257:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557780:557780:1203/155339.775115:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557790:557790:1203/155339.834816:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557790:557790:1203/155339.835092:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557790:557790:1203/155339.838343:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557800:557800:1203/155339.897181:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557800:557800:1203/155339.897393:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557800:557800:1203/155339.900039:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557810:557810:1203/155339.961011:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557810:557810:1203/155339.961176:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557810:557810:1203/155339.964123:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557820:557820:1203/155340.025315:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557820:557820:1203/155340.025542:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557820:557820:1203/155340.029039:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557830:557830:1203/155340.087369:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557830:557830:1203/155340.087595:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557830:557830:1203/155340.091251:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557840:557840:1203/155340.150454:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557840:557840:1203/155340.150634:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557840:557840:1203/155340.153612:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557850:557850:1203/155340.214099:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557850:557850:1203/155340.214319:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557850:557850:1203/155340.217120:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557866:557866:1203/155340.279581:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557866:557866:1203/155340.279771:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557866:557866:1203/155340.282873:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557877:557877:1203/155340.341624:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557877:557877:1203/155340.341873:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557877:557877:1203/155340.344973:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557887:557887:1203/155340.403278:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557887:557887:1203/155340.403486:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557887:557887:1203/155340.406933:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557898:557898:1203/155340.466310:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557898:557898:1203/155340.466462:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557898:557898:1203/155340.469253:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557912:557912:1203/155340.530100:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557912:557912:1203/155340.530258:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557912:557912:1203/155340.532496:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557922:557922:1203/155340.592901:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557922:557922:1203/155340.593120:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557922:557922:1203/155340.595648:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557932:557932:1203/155340.654679:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557932:557932:1203/155340.655077:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557932:557932:1203/155340.658312:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557942:557942:1203/155340.717234:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557942:557942:1203/155340.717433:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557942:557942:1203/155340.720449:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557952:557952:1203/155340.779798:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557952:557952:1203/155340.779969:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557952:557952:1203/155340.782694:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557962:557962:1203/155340.842544:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557962:557962:1203/155340.842773:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557962:557962:1203/155340.845604:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557972:557972:1203/155340.906511:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557972:557972:1203/155340.906734:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557972:557972:1203/155340.909948:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557982:557982:1203/155340.969090:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557982:557982:1203/155340.969308:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557982:557982:1203/155340.973195:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[557992:557992:1203/155341.032154:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[557992:557992:1203/155341.032300:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[557992:557992:1203/155341.034632:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[558002:558002:1203/155341.096847:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[558002:558002:1203/155341.097050:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[558002:558002:1203/155341.099566:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[558013:558013:1203/155341.160259:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[558013:558013:1203/155341.160415:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[558013:558013:1203/155341.163055:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[558023:558023:1203/155341.222693:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[558023:558023:1203/155341.222843:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[558023:558023:1203/155341.225076:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[558033:558033:1203/155341.284452:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[558033:558033:1203/155341.284598:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[558033:558033:1203/155341.287611:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[558051:558051:1203/155341.348833:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[558051:558051:1203/155341.349012:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[558051:558051:1203/155341.351649:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[558063:558063:1203/155341.411624:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[558063:558063:1203/155341.411765:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[558063:558063:1203/155341.414634:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[558073:558073:1203/155341.476156:ERROR:ui/gl/init/gl_factory.cc:110] Requested GL implementation (gl=egl-gles2,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=opengl),(gl=egl-angle,angle=opengles),(gl=egl-angle,angle=vulkan)].
+[558073:558073:1203/155341.476310:VERBOSE1:gpu/ipc/service/gpu_init.cc:575] gl::init::InitializeStaticGLBindingsOneOff failed
+[558073:558073:1203/155341.479840:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[555203:555219:1203/155341.530084:WARNING:net/extras/sqlite/sqlite_persistent_store_backend_base.cc:182] Failed to post task from FlushAndNotifyInBackground@net/extras/sqlite/sqlite_persistent_store_backend_base.cc:232 to client_task_runner_.
+[555203:555219:1203/155341.530208:WARNING:net/extras/sqlite/sqlite_persistent_store_backend_base.cc:182] Failed to post task from FlushAndNotifyInBackground@net/extras/sqlite/sqlite_persistent_store_backend_base.cc:232 to client_task_runner_.
+launch process utility

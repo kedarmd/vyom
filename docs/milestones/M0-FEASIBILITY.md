@@ -1,6 +1,6 @@
 # M0 — technical feasibility
 
-Status: not started. Goal: prove or falsify Rune + CEF on actual CachyOS/Hyprland before building the product. Use a disposable experiment branch and test profile; do not promote prototype code by default.
+Status: in progress. The Rune + accelerated CEF feasibility prototype is running on CachyOS/Hyprland. The interactive stabilization checkpoint is documented in [the checkpoint report](../../evidence/m0/interactive-stabilization-report.md); it does not close M0 gates or authorize a milestone transition. Goal: prove or falsify Rune + CEF on actual CachyOS/Hyprland before building the product. Use a disposable experiment branch and test profile; do not promote prototype code by default.
 
 ## Setup
 Record OS/kernel/compositor, GPU/driver, resolution/scale, Rust toolchain, Rune commit and matching patches, cef-rs/CEF/Chromium version, sandbox configuration, build/runtime commands. Verify Craft Anything CLI/MCP and source-aware workflow separately; no original Mac runtime available. Pin versions; avoid unsafe system-wide changes. Use synthetic test pages and isolated profiles.

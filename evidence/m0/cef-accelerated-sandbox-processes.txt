@@ -1,0 +1,9 @@
+process=zygote app_no_sandbox_switch=False {'NoNewPrivs': '1', 'Seccomp': '0', 'Seccomp_filters': '0'}
+process=zygote app_no_sandbox_switch=False {'NoNewPrivs': '1', 'Seccomp': '0', 'Seccomp_filters': '0'}
+process=zygote app_no_sandbox_switch=False {'NoNewPrivs': '1', 'Seccomp': '0', 'Seccomp_filters': '0'}
+process=zygote app_no_sandbox_switch=False {'NoNewPrivs': '1', 'Seccomp': '0', 'Seccomp_filters': '0'}
+process=utility app_no_sandbox_switch=False {'NoNewPrivs': '1', 'Seccomp': '0', 'Seccomp_filters': '0'}
+process=zygote app_no_sandbox_switch=False {'NoNewPrivs': '1', 'Seccomp': '2', 'Seccomp_filters': '1'}
+process=zygote app_no_sandbox_switch=False {'NoNewPrivs': '1', 'Seccomp': '2', 'Seccomp_filters': '1'}
+process=zygote app_no_sandbox_switch=False {'NoNewPrivs': '1', 'Seccomp': '2', 'Seccomp_filters': '1'}
+process=zygote app_no_sandbox_switch=False {'NoNewPrivs': '1', 'Seccomp': '2', 'Seccomp_filters': '1'}

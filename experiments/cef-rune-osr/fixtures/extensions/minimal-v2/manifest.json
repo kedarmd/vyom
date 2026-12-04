@@ -1,0 +1,11 @@
+{
+  "manifest_version": 2,
+  "name": "Vyom Extension Capability Fixture MV2",
+  "version": "1.0.0",
+  "description": "Deterministic local fixture for evaluating browser extension capabilities.",
+  "permissions": ["storage", "http://127.0.0.1/*"],
+  "background": { "scripts": ["background.js"], "persistent": false },
+  "content_scripts": [{ "matches": ["http://127.0.0.1/*"], "js": ["content.js"] }],
+  "browser_action": { "default_title": "Vyom fixture", "default_popup": "popup.html" },
+  "options_page": "options.html"
+}

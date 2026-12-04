@@ -1,0 +1,10 @@
+Sandboxed CEF process snapshot (Rune + CEF CPU OSR):
+${CARGO_TARGET_DIR}/debug/rune_cef
+${CARGO_TARGET_DIR}/debug/rune_cef --type=zygote --no-zygote-sandbox --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=${VYOM_CEF_PROFILE}
+${CARGO_TARGET_DIR}/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=${VYOM_CEF_PROFILE}
+${CARGO_TARGET_DIR}/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=${VYOM_CEF_PROFILE}
+${CARGO_TARGET_DIR}/debug/rune_cef --type=zygote --no-zygote-sandbox --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=${VYOM_CEF_PROFILE}
+/proc/self/exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-GB --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=${VYOM_CEF_PROFILE} --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,18415241886206925990,16395441105449917045,524288 --field-trial-handle=3,i,7402202752419144288,1384953082952223775,262144 --disable-features=AutofillActorMode,GlicActorUi,KillOnInvalidNavigationHeaders,LensOverlay --variations-seed-version --pseudonymization-salt-handle=7,i,9405386544443217144,8267195247962704202,4 --trace-process-track-uuid=3190708989122997041
+${CARGO_TARGET_DIR}/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=${VYOM_CEF_PROFILE}
+${CARGO_TARGET_DIR}/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=${VYOM_CEF_PROFILE}
+${CARGO_TARGET_DIR}/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=${VYOM_CEF_PROFILE}

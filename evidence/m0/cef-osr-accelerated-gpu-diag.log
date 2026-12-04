@@ -1,0 +1,9 @@
+[543526:543526:1203/154731.443262:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+
+DevTools listening on ws://127.0.0.1:9229/devtools/browser/b78bfd8a-3451-4bb0-b31a-fadf7e0d0dc1
+CEF_OSR_VIEW_REQUEST size=640x360 fixed=true
+[543479:543479:1203/154732.284394:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+[543526:543575:1203/154732.391957:ERROR:components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.cc:939] Unable to allocate frame for first frame capture: OOM?
+launch process zygote
+launch process zygote
+launch process utility

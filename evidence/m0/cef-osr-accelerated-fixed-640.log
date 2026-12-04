@@ -1,0 +1,4 @@
+[395719:395719:1203/143128.647822:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+DevTools listening on ws://127.0.0.1:9229/devtools/browser/b1604ad2-148d-442d-8a0f-325c8674083a
+CEF_OSR_VIEW_REQUEST size=640x360 fixed=true
+[395719:395770:1203/143129.421154:ERROR:components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.cc:939] Unable to allocate frame for first frame capture: OOM?

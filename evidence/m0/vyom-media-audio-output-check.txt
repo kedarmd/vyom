@@ -1,0 +1,14 @@
+Controlled local media playback evidence
+
+Fixture: experiments/cef-rune-osr/fixtures/media-fixture-vp9-opus.webm
+Playback page: http://127.0.0.1:8765/experiments/cef-rune-osr/fixtures/media.html?src=media-fixture-vp9-opus.webm
+Input: real Rune window pointer click through evidence/m0/uinput_pointer_keyboard.py
+Audio capture: parec -d alsa_output.pci-0000_00_1f.3.analog-stereo.monitor --file-format=wav
+The raw 10.77-second monitor capture was analyzed locally and is not checked in.
+
+CEF page telemetry: currentTime=10.01s; 300 total video frames; 43 dropped frames; readyState=4; media error=0; `audioTracks` API unavailable.
+The active PipeWire sink was Built-in Audio Analog Stereo, with a Chromium playback stream connected to its FL/FR playback ports. Digital loopback capture showed mean level -23.8 dB and max -17.9 dB. FFT peaks in playback windows were 440 Hz at 5s, 7s and 9s (RMS 0.08474, 0.08838, 0.08838 normalized), matching the generated sine track. This establishes signal routing to the system sink; no human perceptual listening judgment was recorded.
+
+The page/render GPU path remained the existing accelerated CEF OSR import into Rune-owned GPU textures. Video decode acceleration versus software decode was not observable from this run; do not infer hardware video decoding from playback.
+
+Runtime trace: vyom-media-audio-output-check-runtime.log

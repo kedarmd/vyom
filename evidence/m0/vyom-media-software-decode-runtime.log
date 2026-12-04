@@ -1,0 +1,60 @@
+   Compiling vyom-cef-rune-osr v0.1.0 (/home/kedarmd/dev/vyom/experiments/cef-rune-osr)
+    Finished `dev` profile [unoptimized] target(s) in 7.11s
+     Running `/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef`
+RUNE_CEF_MEDIA_DIAGNOSTIC software_video_decode=true
+RUNE_CEF_PUMP_SCHEDULED count=1 delay_ms=0
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-media-software"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-media-software"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-media-software"
+rune: first frame took 8344 ms (setup 8091 ms, init 0 ms, first view 33 ms, window and GPU 220 ms); the slowest is setup in `main` before `run`: start slow work from `on_ready`. (debug builds only; RUNE_PERF_WARN=0 silences)
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media fixture"
+[1408053:1408053:1203/230333.268773:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+rune: GPU "Intel(R) UHD Graphics (ICL GT1)" (wgpu; Vulkan, IntegratedGpu, 0000:00:02.0): the compositor's GPU; compositor on 0000:00:02.0
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-media-software"
+RUNE_CEF_PAGE_TITLE tab=0 title="Vyom media fixture"
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_GPU_WAITING_FOR_RENDERER_DEVICE
+RUNE_CEF_VIEWPORT_RESIZE width=1251 height=1282 input_scale=1.000 physical=1267x1386
+RUNE_RENDERER_DEVICE_READY key=DeviceKey(0) external_dmabuf_feature=true
+RUNE_CEF_PAGE_TITLE tab=1 title="httpbin.org/forms/post"
+RUNE_CEF_GPU_IMPORT_OK frame=1 capture_counter=16 modifier=72057594037927937 dimensions=1251x1282 renderer_device_key=DeviceKey(0) import_us=9713 import_max_us=9713 cef_callback_thread=ThreadId(1) on_rune_message_pump_thread=true copied_to_owned_texture=true gpu_copy_waited_before_callback_return=true cpu_readback=false
+RUNE_COMPOSITOR_FRAME_ENCODED frame=1 target=1267x1386 path=gpu_texture_sample cpu_copy=false
+RUNE_COMPOSITOR_QUEUE_COMPLETED frame=1
+RUNE_CEF_PUMP_STATS calls=300 avg_pump_us=1430 loading=[false, false] scheduled_callbacks=176 external_begin_frames=100 import_total_us=120731 import_max_us=9713
+RUNE_CEF_PUMP_STATS calls=600 avg_pump_us=879 loading=[false, false] scheduled_callbacks=314 external_begin_frames=236 import_total_us=120731 import_max_us=9713
+RUNE_CEF_PUMP_STATS calls=900 avg_pump_us=683 loading=[false, false] scheduled_callbacks=456 external_begin_frames=377 import_total_us=120731 import_max_us=9713
+RUNE_CEF_CURSOR tab=0 type=CursorType(CT_POINTER) link=false
+RUNE_CEF_PUMP_STATS calls=1200 avg_pump_us=575 loading=[false, false] scheduled_callbacks=600 external_begin_frames=519 import_total_us=127291 import_max_us=9713
+RUNE_CEF_POINTER_CLICK_DOWN tab=0 x=32 y=217
+RUNE_CEF_POINTER_CLICK_UP tab=0 x=32 y=217
+RUNE_CEF_PUMP_STATS calls=1500 avg_pump_us=489 loading=[false, false] scheduled_callbacks=746 external_begin_frames=662 import_total_us=132734 import_max_us=9713
+RUNE_CEF_PUMP_STATS calls=1800 avg_pump_us=433 loading=[false, false] scheduled_callbacks=892 external_begin_frames=807 import_total_us=132734 import_max_us=9713
+RUNE_CEF_PUMP_SCHEDULED count=1000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=2100 avg_pump_us=422 loading=[false, false] scheduled_callbacks=1029 external_begin_frames=941 import_total_us=132734 import_max_us=9713
+RUNE_CEF_PUMP_STATS calls=2400 avg_pump_us=385 loading=[false, false] scheduled_callbacks=1179 external_begin_frames=1090 import_total_us=132734 import_max_us=9713
+RUNE_CEF_PUMP_STATS calls=2700 avg_pump_us=359 loading=[false, false] scheduled_callbacks=1326 external_begin_frames=1236 import_total_us=132734 import_max_us=9713
+RUNE_CEF_PUMP_STATS calls=3000 avg_pump_us=335 loading=[false, false] scheduled_callbacks=1468 external_begin_frames=1378 import_total_us=132734 import_max_us=9713
+RUNE_CEF_PUMP_STATS calls=3300 avg_pump_us=316 loading=[false, false] scheduled_callbacks=1615 external_begin_frames=1525 import_total_us=132734 import_max_us=9713
+RUNE_CEF_PUMP_STATS calls=3600 avg_pump_us=311 loading=[false, false] scheduled_callbacks=1760 external_begin_frames=1668 import_total_us=132734 import_max_us=9713
+RUNE_CEF_PUMP_STATS calls=3900 avg_pump_us=312 loading=[false, false] scheduled_callbacks=1948 external_begin_frames=1772 import_total_us=132734 import_max_us=9713
+RUNE_CEF_PUMP_SCHEDULED count=2000 delay_ms=0
+RUNE_CEF_PUMP_STATS calls=4200 avg_pump_us=306 loading=[false, false] scheduled_callbacks=2121 external_begin_frames=1903 import_total_us=132734 import_max_us=9713
+RUNE_TEST_AUTOCLOSE requested_after_secs=70
+RUNE_CEF_ON_BEFORE_CLOSE observed
+RUNE_CEF_ON_BEFORE_CLOSE observed
+RUNE_CEF_BROWSER_REFERENCES_RELEASED after=OnBeforeClose tabs=2
+RUNE_GPU_DRAIN_COMPLETE frame=22
+RUNE_CEF_PUMP_FINAL calls=4282 avg_pump_us=306 scheduled_callbacks=2164 external_begin_frames=1939 imports=22 import_total_us=132734 import_max_us=9713 static_page=false

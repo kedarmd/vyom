@@ -1,0 +1,13 @@
+CEF-managed callback delivery comparison: 2026-12-04
+
+Same machine/session, Rune native Wayland with CEF X11 Ozone diagnostic backend, pinned CEF 158.0.6, accelerated OSR, two tabs, active local fixture with rAF/CSS/canvas animation. Each run had a 30-second auto-close. These are callback delivery intervals, not monitor presentation timestamps.
+
+Requested max | Active tab observed | Mean interval | p50 | p95 | max
+30 FPS | 29.95 FPS | 33.389 ms | 33.294 ms | 44.021 ms | 93.387 ms
+60 FPS | 59.90 FPS | 16.692 ms | 16.661 ms | 31.957 ms | 59.679 ms
+
+The 60 FPS cap nearly doubled measured active-tab callback delivery and halved its median interval. The p95 interval still exceeded the provisional 25 ms target, and both runs had long outliers. No sustained CPU/GPU benchmark or compositor presentation feedback was collected. The app keeps the 30 FPS default and exposes 60 FPS for diagnosis; this result alone does not establish smoother physical touchpad scrolling.
+
+The uinput wheel attempt in these two final runs did not reach Rune's wheel handler (`RUNE_CEF_WHEEL_INPUT` and `RUNE_CEF_WHEEL_TO_FRAME` were absent). Prior discrete mouse-wheel page movement remains independently recorded in the stabilization report. Input-to-presentation latency, momentum quality and precision touchpad phase fidelity remain unmeasured; physical touchpad validation is pending owner testing.
+
+Runtime traces: `vyom-frame-rate-30-runtime.log`, `vyom-frame-rate-60-runtime.log`.

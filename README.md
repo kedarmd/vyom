@@ -2,7 +2,7 @@
 
 A minimal, native Linux browser inspired by [Search](https://searchbrowser.app/). Vyom means sky or space.
 
-**Status: planning; M0 not started.** Not a usable browser yet.
+**Status: M0 feasibility in progress; interactive stabilization checkpoint under review.** This Rune + accelerated CEF prototype is not production-ready.
 
 Rust + [Rune](https://github.com/anomalyco/rune) is selected; CEF via cef-rs is the primary engine candidate, subject to feasibility. WPE WebKit is a fallback candidate.
 

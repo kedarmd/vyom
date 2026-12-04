@@ -1,0 +1,7 @@
+Interactive checkpoint hardware availability audit (2026-12-04)
+
+Compositor query: HYPRLAND_INSTANCE_SIGNATURE=11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796278809_1543412522 hyprctl monitors -j
+Result: exactly one enabled monitor, HDMI-A-1, Dell DELL SE2726D, 2560x1440 at scale 1.0. No laptop internal display or second active display was available for a window-move test. Raw JSON is in vyom-checkpoint-audit-monitors.json.
+
+Kernel input inventory: /proc/bus/input/devices
+Result: MSFT0001:01 06CB:CE2D Touchpad is present as event6 (I2C). No physical finger gesture was generated during this agent run. Synthetic uinput wheel checks are separate and do not count as physical touchpad validation.

@@ -1,0 +1,25 @@
+    Finished `dev` profile [unoptimized] target(s) in 1.29s
+     Running `/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef`
+RUNE_CEF_PUMP_SCHEDULED count=1 delay_ms=0
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-rune-native-wayland-final"
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-rune-native-wayland-final"
+rune: first frame took 2398 ms (setup 2289 ms, init 0 ms, first view 4 ms, window and GPU 105 ms); the slowest is setup in `main` before `run`: start slow work from `on_ready`. (debug builds only; RUNE_PERF_WARN=0 silences)
+rune: `poll` blocked 28 ms (CPU 3 ms) on the main thread: move IO off it with `rune::Latest` or a thread. (debug builds only; RUNE_PERF_WARN=0 silences)
+rune: GPU "Intel(R) UHD Graphics (ICL GT1)" (wgpu; Vulkan, IntegratedGpu, 0000:00:02.0): the compositor's GPU; compositor on 0000:00:02.0
+[932627:932627:1203/190320.050563:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+RUNE_CEF_RENDERER_PROCESS_STARTED pid_in_namespace=1 pid_namespace=unavailable process_args="/home/kedarmd/.cache/vyom-dev/target/vyom-rune-osr/debug/rune_cef --type=zygote --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/kedarmd/.cache/vyom-dev/profiles/cef-rune-native-wayland-final"
+[932724:932774:1203/190320.193351:ERROR:components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.cc:939] Unable to allocate frame for first frame capture: OOM?
+RUNE_CEF_VIEWPORT_RESIZE width=1267 height=1386 input_scale=1.000 physical=1267x1386
+RUNE_RENDERER_DEVICE_READY key=DeviceKey(0) external_dmabuf_feature=true
+RUNE_CEF_PUMP_STATS calls=300 avg_pump_us=979 scheduled_callbacks=161 external_begin_frames=93 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=600 avg_pump_us=628 scheduled_callbacks=263 external_begin_frames=194 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=900 avg_pump_us=464 scheduled_callbacks=369 external_begin_frames=298 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=1200 avg_pump_us=373 scheduled_callbacks=469 external_begin_frames=398 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=1500 avg_pump_us=338 scheduled_callbacks=571 external_begin_frames=499 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=1800 avg_pump_us=296 scheduled_callbacks=675 external_begin_frames=599 import_total_us=0 import_max_us=0
+RUNE_CEF_PUMP_STATS calls=2100 avg_pump_us=266 scheduled_callbacks=774 external_begin_frames=698 import_total_us=0 import_max_us=0
+RUNE_TEST_AUTOCLOSE requested_after_secs=25
+RUNE_CEF_ON_BEFORE_CLOSE observed
+RUNE_CEF_BROWSER_REFERENCE_RELEASED after=OnBeforeClose
+RUNE_GPU_DRAIN_COMPLETE frame=0
+RUNE_CEF_PUMP_FINAL calls=2137 avg_pump_us=263 scheduled_callbacks=787 external_begin_frames=710 imports=0 import_total_us=0 import_max_us=0 static_page=false
