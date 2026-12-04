@@ -32,8 +32,8 @@ Official source checkouts are pinned in the local development cache and were not
 | Extension | Source revision | License found | Build status |
 |---|---|---|---|
 | Dark Reader | `darkreader/darkreader` `f75a4919d79e038b90f51ec8baefe2a9fbcd7cb5` (4.9.136) | MIT | MV3 debug extension built successfully. |
-| Bitwarden | `bitwarden/clients` `269c3f45a2757485a8130508210e4e07eb33a15e` (2026.11.1) | OSS browser app GPL-3.0; repository has a separate Bitwarden License area excluded by the OSS build. | OSS MV3 webpack build failed at Node 3 GB heap limit; no account or vault used. |
-| React Developer Tools | `facebook/react` `65cb72f3257a847b44b8f318f9d81b275681f294` (extension manifest 8.0.0) | MIT | Source and lockfile inspected; dependency/build step pending. |
+| Bitwarden | `bitwarden/clients` `269c3f45a2757485a8130508210e4e07eb33a15e` (2026.11.1) | OSS browser app GPL-3.0; repository has a separate Bitwarden License area excluded by the OSS build. | OSS MV3 webpack build: 3 GB heap attempt failed with OOM; 4 GB retry was stopped at ~4 GB process RSS before completion to keep the laptop responsive. No account or vault used. |
+| React Developer Tools | `facebook/react` `65cb72f3257a847b44b8f318f9d81b275681f294` (extension manifest 8.0.0) | MIT | MIT source and lockfile inspected; official `build-for-devtools` failed during the React DOM rollup after initial React packages built (the sparse checkout lacks a full buildable workspace); DevTools extension build/runtime not reached. |
 | SponsorBlock | `ajayyy/SponsorBlock` `d6a79c0b0060f8ec2c563fd5ba4c538e94450b77` | GPL-3.0; source also carries an app-store distribution license file and third-party icon notices. | MV3 build succeeded after including tracked `ci/invidiouslist.json` and the two pinned source submodules. |
 
 | Extension | Required meaningful workflow | Result | Attribution / acquisition source |
