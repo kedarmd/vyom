@@ -30,3 +30,18 @@ VYOM_CEF_EXTENSION_ACTION_URL="chrome-extension://EXTENSION_ID/popup.html" \
 ```
 
 The Rune `Extension` button navigates the active CEF view to that configured action page so its workflow can be exercised. It does not yet draw a separate toolbar bubble or manage installed extensions. The URL is ignored unless it has a valid `chrome-extension://` origin.
+
+## React Developer Tools fixture
+
+The controlled app in `react-app/` renders a React counter with stable component and DOM names. Build it using the React source checkout and its verified `oss-experimental` CI artifact:
+
+```bash
+VYOM_REACT_SOURCE_ROOT="$HOME/.cache/vyom-dev/sources/extensions/react" \
+./experiments/cef-rune-osr/fixtures/extensions/react-app/build.sh
+python -m http.server 8767 --bind 127.0.0.1 \
+  --directory "$HOME/.cache/vyom-dev/fixtures/react-app"
+```
+
+The app uses React revision `65cb72f3257a847b44b8f318f9d81b275681f294`; `build.sh` checks the React CI artifact's `COMMIT_SHA` before bundling. The generated bundle stays in the development cache.
+
+The React DevTools extension is built from the same pinned React source checkout using `yarn --cwd packages/react-devtools-extensions build:chrome`; its unpacked output remains in that checkout's `packages/react-devtools-extensions/chrome/build/unpacked`. Start Vyom with that path in `--load-extension` and load the controlled app to confirm the DevTools hook and renderer start. In the tested Alloy windowless mode this does not attach the actual Components/Profiler panels; opening the extension's `main.html` as an ordinary tab is not an equivalent test. See [runtime evidence](../../../../evidence/m0/react-devtools-runtime.log) and the [compatibility matrix](../../../../evidence/m0/extension-compatibility-matrix.md).

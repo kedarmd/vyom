@@ -19,3 +19,20 @@ The public API omission is not equivalent to runtime absence: CEF/Chromium 158 l
   vyom-extension-smoke-v3-runtime.log (MV3 marker present; service worker and popup workflows succeeded)
 
 The MV3 loader is therefore available through Chromium's startup switch. Dynamic API-based installation, packaged install, automatic management UI, and permission prompt controls remain absent. Vyom now has an opt-in Rune control for a configured extension action URL. Runtime testing used a fresh profile and the synthetic loopback site; it did not access owner credentials or profiles.
+
+Pinned window-mode constraint:
+  cef/include/internal/cef_types_runtime.h (from the exact 158.0.6 distribution above):
+    "Windowless rendering will always use Alloy style."
+  The preserved Vyom accelerated CEF path sets windowless_rendering_enabled=true.
+  CEF maintainer issue #3685 states Chrome extension APIs are supported with
+  Chrome style browsers/windows only and that Alloy extension APIs were removed:
+    https://github.com/chromiumembedded/cef/issues/3685
+  Issue #3450 discusses the lack of programmatic extension management and the
+  removal of the earlier CefExtension API:
+    https://github.com/chromiumembedded/cef/issues/3450
+
+This explains the observed split: command-line startup can load MV3 scripts and
+service workers, while the Alloy windowless host does not supply Chrome's native
+action popup, active-window permission prompt, or DevTools panel integration.
+The Rune action button is only a configured navigation affordance; it does not
+emulate these Chrome contexts. No engine or rendering-path change was made.

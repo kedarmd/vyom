@@ -1,0 +1,3 @@
+{"kind":"react_app_probe","browser":"Chrome/158.0.8127.89","state":{"title":"Vyom React DevTools fixture","counter":"Count: 3","button":"Increment","reactVersion":null,"hookPresent":true,"renderers":[{"id":1,"package":"react-dom","version":"19.3.0-experimental-65cb72f3-20261203"}]}}
+{"kind":"react_extension_targets","targets":[{"id":"admccjkmockfdflocgggjfgdacdodkdf","name":"Gemini in Chrome","url":"chrome-extension://admccjkmockfdflocgggjfgdacdodkdf/background.js"},{"id":"mcdcgpbdghepbamjlhalfgpmbpacpnek","name":"React Developer Tools","url":"chrome-extension://mcdcgpbdghepbamjlhalfgpmbpacpnek/build/background.js"}]}
+{"kind":"react_extension_page_probe","state":{"title":"","body":"","devtoolsApi":"undefined","panelsApi":"undefined"}}
