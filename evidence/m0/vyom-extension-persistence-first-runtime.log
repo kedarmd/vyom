@@ -1,0 +1,7 @@
+{"kind":"extension_fixture_page","version":"Chrome/158.0.8127.89","state":{"title":"Vyom extension fixture page","fixtureMarker":"mv3-content-script-ran","visibleMarker":"Vyom MV3 content script ran","status":"Content script observed: mv3-content-script-ran","bodyBackground":"rgb(255, 255, 255)","htmlBackground":"rgb(255, 255, 255)","extensionStyles":[]}}
+{"kind":"extension_targets","targets":[{"id":"admccjkmockfdflocgggjfgdacdodkdf","name":"Gemini in Chrome","url":"chrome-extension://admccjkmockfdflocgggjfgdacdodkdf/background.js"},{"id":"hojifojjnbinebmnplghicbiipbipkbn","name":"Vyom Extension Capability Fixture MV3","url":"chrome-extension://hojifojjnbinebmnplghicbiipbipkbn/background.js"}]}
+{"kind":"fixture_extension_id","found":true}
+{"kind":"extension_popup_probe","state":{"title":"Vyom fixture","bodyText":"Request loopback accessSave marker{\"lastContentUrl\":\"http://127.0.0.1:8766/\",\"messageReceived\":true}","buttons":["Request loopback access","Save marker"],"storage":"object","permissions":"object","extensionId":"hojifojjnbinebmnplghicbiipbipkbn","permissionState":false,"stored":{"lastContentUrl":"http://127.0.0.1:8766/","messageReceived":true}}}
+{"kind":"extension_permission_request","result":"{\"permissionError\":\"Could not find an active window.\"}"}
+{"kind":"extension_page_after_permission_request","state":{"fixtureMarker":"mv3-content-script-ran","visibleMarker":"Vyom MV3 content script ran"}}
+{"kind":"extension_popup_action","result":"{\"saved\":true,\"reply\":{\"ok\":true,\"kind\":\"popup-action\"}}"}

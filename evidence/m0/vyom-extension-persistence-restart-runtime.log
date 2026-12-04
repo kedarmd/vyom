@@ -1,0 +1,3 @@
+{"kind":"extension_fixture_page","version":"Chrome/158.0.8127.89","state":{"title":"Vyom extension fixture page","fixtureMarker":null,"visibleMarker":null,"status":"Waiting for extension content script.","bodyBackground":"rgb(255, 255, 255)","htmlBackground":"rgb(255, 255, 255)","extensionStyles":[]}}
+{"kind":"extension_targets","targets":[]}
+{"kind":"fixture_extension_id","found":false}
